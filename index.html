@@ -1470,6 +1470,8 @@ body.m .mnav button .si{width:24px;height:24px}
 .avv-zoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .avv-zoom img{max-width:100%;max-height:85vh;border-radius:10px}
 .avv-campo[hidden]{display:none}
+.avv-prev .avv-prev-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.avv-prev .avv-prev-leggi{font-size:13px;font-weight:700;color:#254ed8}
 </style>
 </head>
 <body>
@@ -4818,7 +4820,7 @@ function creaPrivacy(G) {
   const AVV_ST = { visibile: ["Pubblicato", "ok"], futuro: ["Programmato", "info"], scaduto: ["Scaduto", "off"], bozza: ["Bozza", "warn"] };
   let avvF = "attivi", avvEd = null;
   /* foto degli avvisi (2.4.3): fino a 3, ridotte qui (lato lungo 1280 px, JPEG) prima dell'invio; nell'archivio stanno su Drive */
-  const AVV_TESTO_MAX = 1500, AVV_FOTO_MAX = 3, avvFotoCache = new Map();
+  const AVV_TESTO_MAX = 10000, AVV_FOTO_MAX = 3, avvFotoCache = new Map();
   function avvFotoDati(f) {
     if (f.data) return Promise.resolve(f.data);
     if (!avvFotoCache.has(f.id)) avvFotoCache.set(f.id, api("avviso_foto", { foto: f.id }).then(r => r.data || "").catch(() => { avvFotoCache.delete(f.id); return ""; }));
@@ -4889,14 +4891,16 @@ function creaPrivacy(G) {
   function editorAvviso(w, a) {
     const v = { tipo: "Comitato", titolo: "", testo: "", link: "", dal: UI.today(), al: "", evidenza: false, chiuso: "", ...a }; v.foto = avvFotoNorm(v.foto);
     const anteprima = el("div", { class: "avv-prev" });
-    const ridisegna = () => { anteprima.innerHTML = ""; anteprima.append(el("small", { class: "avv-occ c" }, v.tipo.toUpperCase() + (v.dal ? " · dal " + dIt(v.dal) : "")), el("b", {}, v.titolo || "Titolo dell'avviso"), el("span", {}, v.testo || "Testo dell'avviso"));
-      if (v.foto.length) anteprima.append(el("div", { class: "avv-fotos" }, v.foto.map(f => avvFotoImg(f))));
+    const ridisegna = () => { anteprima.innerHTML = ""; anteprima.append(el("small", { class: "avv-occ c" }, v.tipo.toUpperCase() + (v.dal ? " · dal " + dIt(v.dal) : "")), el("b", {}, v.titolo || "Titolo dell'avviso"), el("span", { class: "avv-prev-t" }, v.testo || "Testo dell'avviso"));
+      // come nell'App Cittadino: al massimo 3 righe, le foto si vedono solo aprendo la comunicazione
+      const tl = anteprima.querySelector(".avv-prev-t"); requestAnimationFrame(() => { const oltre = tl.scrollHeight > tl.clientHeight + 2;
+        if (oltre || v.foto.length) anteprima.insertBefore(el("span", { class: "avv-prev-leggi" }, (oltre ? "Leggi tutto" : "Apri la comunicazione") + (v.foto.length ? ` · ${v.foto.length} foto` : "")), tl.nextSibling); });
       if (v.tipo === "Sportello" && v.chiuso) anteprima.append(el("div", { class: "avv-spo" }, el("small", {}, "SPORTELLO DEL COMITATO · CHIUSO"), el("b", {}, giornoLungo(v.chiuso).replace(/^./, c => c.toUpperCase()) + ": sportello chiuso"), el("span", {}, v.testo || "In questa data lo sportello non si tiene."))); };
     const campo = (lab, inp, extra) => el("label", { class: "avv-campo" }, el("span", { class: "lab" }, lab), inp, extra || null);
     const conta = el("small", { class: "muted" });
     const tit = el("input", { id: "avv_titolo", type: "text", maxlength: 80, value: v.titolo, oninput: e => { v.titolo = e.target.value; conta.textContent = `${v.titolo.length}/80`; ridisegna(); } });
     const contaT = el("small", { class: "muted" });
-    const tes = el("textarea", { id: "avv_testo", rows: 7, maxlength: AVV_TESTO_MAX, oninput: e => { v.testo = e.target.value; contaT.textContent = `${v.testo.length}/${AVV_TESTO_MAX}`; ridisegna(); } }); tes.value = v.testo; contaT.textContent = `${v.testo.length}/${AVV_TESTO_MAX}`;
+    const tes = el("textarea", { id: "avv_testo", rows: 10, maxlength: AVV_TESTO_MAX, oninput: e => { v.testo = e.target.value; contaT.textContent = `${v.testo.length}/${AVV_TESTO_MAX}`; ridisegna(); } }); tes.value = v.testo; contaT.textContent = `${v.testo.length}/${AVV_TESTO_MAX}`;
     /* foto */
     const fotoBox = el("div", { class: "avv-fotoed" });
     const fileInp = el("input", { type: "file", id: "avv_foto", accept: "image/jpeg,image/png,image/*", multiple: true, hidden: true, onchange: async e => {
@@ -4927,7 +4931,7 @@ function creaPrivacy(G) {
     w.append(el("section", { class: "sec avv-ed" }, el("h3", {}, a.id ? "Modifica avviso " + a.id : "Nuovo avviso"),
       el("div", { class: "lab" }, "Tipo di avviso"), tipi, boxChiuso,
       campo("Titolo (massimo 80 caratteri)", tit, conta),
-      campo(`Testo (massimo ${AVV_TESTO_MAX} caratteri; nell'app dei cittadini oltre le prime righe compare «Leggi tutto»)`, tes, contaT),
+      campo(`Testo (massimo ${AVV_TESTO_MAX} caratteri; nell'app dei cittadini si vedono le prime 3 righe; «Leggi tutto» apre la comunicazione completa con le foto)`, tes, contaT),
       el("div", { class: "avv-campo" }, el("span", { class: "lab" }, `Foto (facoltative, al massimo ${AVV_FOTO_MAX})`), fotoBox,
         el("small", { class: "muted" }, "JPEG o PNG dal telefono o dal PC: il Gestionale le rimpicciolisce prima di inviarle. Niente volti riconoscibili, targhe o dati personali senza consenso.")),
       campo("Collegamento (facoltativo, deve iniziare con https://)", el("input", { id: "avv_link", type: "url", value: v.link, placeholder: "https://…", oninput: e => { v.link = e.target.value.trim(); } })),

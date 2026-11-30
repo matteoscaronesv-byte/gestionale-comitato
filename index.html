@@ -1458,6 +1458,9 @@ main.mpriv .ptabs{flex-wrap:wrap}
 .avv-prev .avv-occ.c{color:#6d4ed8;font-weight:700}.avv-prev b{font-size:15px;color:#101623}.avv-prev span{font-size:13px;color:#6b7280;white-space:pre-line}
 .avv-vuoto{padding:8px 0}
 body.m .mnav button .si{width:24px;height:24px}
+.avv-chiuso{margin:0;font:600 13px/18px Inter,system-ui,sans-serif;color:#b45309}
+.avv-chbox select{width:100%}
+.avv-spo{margin-top:10px;border-radius:14px;background:#b45309;color:#fff;padding:12px 14px;display:grid;gap:3px}.avv-spo small{font-size:11px;font-weight:700;opacity:.9}.avv-spo b{color:#fff}.avv-spo span{color:#fff;opacity:.95}
 </style>
 </head>
 <body>
@@ -4791,6 +4794,16 @@ function creaPrivacy(G) {
   }
   /* ---------------- avvisi ai cittadini (2.4): li pubblicano i Coordinatori, l'App Cittadino li legge da …/exec?avvisi=1 ---------------- */
   const AVV_TIPI = ["Comitato", "Assemblea", "Sportello", "Lavori", "Viabilità", "Altro"];
+  /* date dello sportello: secondo e ultimo martedì del mese, ore 17-18 (come nell'App Cittadino) */
+  function dateSportello(n) {
+    const out = [], now = new Date();
+    for (let m = 0; m < 14 && out.length < n; m++) { const first = new Date(now.getFullYear(), now.getMonth() + m, 1), mese = first.getMonth(), tue = [];
+      for (let d = new Date(first); d.getMonth() === mese; d.setDate(d.getDate() + 1)) if (d.getDay() === 2) tue.push(new Date(d));
+      [tue[1], tue[tue.length - 1]].forEach(d => { const f = new Date(d); f.setHours(18, 0, 0, 0); const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        if (f > now && out.length < n && !out.some(x => x.iso === iso)) out.push({ iso, d }); }); }
+    return out;
+  }
+  const giornoLungo = (iso) => new Date(iso + "T12:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
   const piuGiorni = (n) => { const d = new Date(Date.now() + n * 864e5); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
   const statoAvv = (a) => { const o = UI.today(); if (a.stato !== "Pubblicato") return "bozza"; if (a.al && a.al < o) return "scaduto"; if (a.dal && a.dal > o) return "futuro"; return "visibile"; };
   const AVV_ST = { visibile: ["Pubblicato", "ok"], futuro: ["Programmato", "info"], scaduto: ["Scaduto", "off"], bozza: ["Bozza", "warn"] };
@@ -4824,7 +4837,8 @@ function creaPrivacy(G) {
     vis.forEach(a => { const s = statoAvv(a), [sl, sc] = AVV_ST[s];
       w.append(el("article", { class: "avv-card" },
         el("div", { class: "avv-top" }, el("span", { class: "avv-occ" }, a.tipo.toUpperCase() + (a.dal ? " · dal " + dIt(a.dal) : "")), a.evidenza ? el("span", { class: "avv-st info" }, "In evidenza") : null, el("span", { class: "avv-st " + sc }, sl)),
-        el("h3", {}, a.titolo), a.testo ? el("p", { class: "avv-txt" }, a.testo) : null,
+        el("h3", {}, a.titolo), a.chiuso ? el("p", { class: "avv-chiuso" }, "Sportello chiuso " + giornoLungo(a.chiuso) + ": il banner dello sportello nell'app lo mostra") : null,
+        a.testo ? el("p", { class: "avv-txt" }, a.testo) : null,
         a.link ? el("a", { href: a.link, target: "_blank", rel: "noopener", class: "small" }, a.link) : null,
         el("p", { class: "avv-meta" }, (a.al ? "Visibile fino al " + dIt(a.al) : "Senza scadenza") + " · " + a.id + " · " + (a.aggDa ? "aggiornato da " + a.aggDa : "scritto da " + a.da)),
         S.avvisiPuoi ? el("div", { class: "avv-az" },
@@ -4839,23 +4853,35 @@ function creaPrivacy(G) {
       disegnaAvvisi(w); } catch (e) { toast(e.message || String(e), "warn"); }
   }
   function editorAvviso(w, a) {
-    const v = { tipo: "Comitato", titolo: "", testo: "", link: "", dal: UI.today(), al: "", evidenza: false, ...a };
+    const v = { tipo: "Comitato", titolo: "", testo: "", link: "", dal: UI.today(), al: "", evidenza: false, chiuso: "", ...a };
     const anteprima = el("div", { class: "avv-prev" });
-    const ridisegna = () => { anteprima.innerHTML = ""; anteprima.append(el("small", { class: "avv-occ c" }, v.tipo.toUpperCase() + (v.dal ? " · dal " + dIt(v.dal) : "")), el("b", {}, v.titolo || "Titolo dell'avviso"), el("span", {}, v.testo || "Testo dell'avviso")); };
+    const ridisegna = () => { anteprima.innerHTML = ""; anteprima.append(el("small", { class: "avv-occ c" }, v.tipo.toUpperCase() + (v.dal ? " · dal " + dIt(v.dal) : "")), el("b", {}, v.titolo || "Titolo dell'avviso"), el("span", {}, v.testo || "Testo dell'avviso"));
+      if (v.tipo === "Sportello" && v.chiuso) anteprima.append(el("div", { class: "avv-spo" }, el("small", {}, "SPORTELLO DEL COMITATO · CHIUSO"), el("b", {}, giornoLungo(v.chiuso).replace(/^./, c => c.toUpperCase()) + ": sportello chiuso"), el("span", {}, v.testo || "In questa data lo sportello non si tiene."))); };
     const campo = (lab, inp, extra) => el("label", { class: "avv-campo" }, el("span", { class: "lab" }, lab), inp, extra || null);
     const conta = el("small", { class: "muted" });
     const tit = el("input", { id: "avv_titolo", type: "text", maxlength: 80, value: v.titolo, oninput: e => { v.titolo = e.target.value; conta.textContent = `${v.titolo.length}/80`; ridisegna(); } });
     const tes = el("textarea", { id: "avv_testo", rows: 4, maxlength: 600, oninput: e => { v.testo = e.target.value; ridisegna(); } }); tes.value = v.testo;
     const tipi = el("div", { class: "avv-tipi", role: "radiogroup", "aria-label": "Tipo di avviso" }, AVV_TIPI.map(t => el("button", { type: "button", class: "avv-f" + (v.tipo === t ? " on" : ""), "aria-pressed": v.tipo === t ? "true" : "false",
-      onclick: (e) => { v.tipo = t; tipi.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b === e.currentTarget); b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false"); }); ridisegna(); } }, t)));
+      onclick: (e) => { v.tipo = t; tipi.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b === e.currentTarget); b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false"); }); boxChiuso.hidden = t !== "Sportello"; if (t !== "Sportello") v.chiuso = ""; ridisegna(); } }, t)));
+    /* sportello chiuso: si sceglie una delle prossime date e il banner dell'App Cittadino diventa «Sportello chiuso» */
+    const alInp = el("input", { id: "avv_al", type: "date", value: v.al, onchange: e => { v.al = e.target.value; } });
+    const dd = dateSportello(8); if (v.chiuso && !dd.some(x => x.iso === v.chiuso)) dd.unshift({ iso: v.chiuso });
+    const selCh = el("select", { id: "avv_chiuso", onchange: e => { v.chiuso = e.target.value;
+        if (v.chiuso) { const g = giornoLungo(v.chiuso); if (!v.titolo || /^Sportello chiuso/.test(v.titolo)) { v.titolo = "Sportello chiuso " + g; tit.value = v.titolo; conta.textContent = `${v.titolo.length}/80`; }
+          v.al = v.chiuso; alInp.value = v.al; }
+        ridisegna(); } },
+      el("option", { value: "" }, "Nessuna: avviso generico sullo sportello"), dd.map(x => el("option", { value: x.iso, selected: v.chiuso === x.iso }, "Chiuso " + giornoLungo(x.iso))));
+    const boxChiuso = el("div", { class: "avv-campo avv-chbox" }, el("label", { class: "lab", for: "avv_chiuso" }, "Lo sportello è chiuso in questa data?"), selCh,
+      el("small", { class: "muted" }, "Se scegli una data, nell'App Cittadino e nel Portale il banner dello sportello di quel giorno diventa «Sportello chiuso», con il testo dell'avviso e il prossimo sportello aperto."));
+    boxChiuso.hidden = v.tipo !== "Sportello";
     conta.textContent = `${v.titolo.length}/80`; ridisegna();
     w.append(el("section", { class: "sec avv-ed" }, el("h3", {}, a.id ? "Modifica avviso " + a.id : "Nuovo avviso"),
-      el("div", { class: "lab" }, "Tipo di avviso"), tipi,
+      el("div", { class: "lab" }, "Tipo di avviso"), tipi, boxChiuso,
       campo("Titolo (massimo 80 caratteri)", tit, conta),
       campo("Testo (massimo 600 caratteri)", tes),
       campo("Collegamento (facoltativo, deve iniziare con https://)", el("input", { id: "avv_link", type: "url", value: v.link, placeholder: "https://…", oninput: e => { v.link = e.target.value.trim(); } })),
       el("div", { class: "avv-date" }, campo("Visibile dal", el("input", { id: "avv_dal", type: "date", value: v.dal, onchange: e => { v.dal = e.target.value; ridisegna(); } })),
-        campo("Fino al (compreso)", el("input", { id: "avv_al", type: "date", value: v.al, onchange: e => { v.al = e.target.value; } }))),
+        campo("Fino al (compreso)", alInp)),
       el("label", { class: "avv-ck" }, el("input", { type: "checkbox", id: "avv_evid", checked: !!v.evidenza, onchange: e => { v.evidenza = e.target.checked; } }), "In evidenza: resta in cima alla lista dei cittadini"),
       el("div", { class: "lab" }, "Anteprima nell'App Cittadino"), anteprima,
       el("div", { class: "avv-az" },

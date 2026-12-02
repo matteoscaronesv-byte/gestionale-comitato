@@ -2429,6 +2429,10 @@ const UI = (function () {
             editable ? el("input", { type: "text", placeholder: "Titolo dell'allegato", value: a.title || "", oninput: e => { a.title = e.target.value; store.onChange && store.onChange(); } }) : el("div", {}, el("b", {}, a.title || "")),
             editable ? (() => { const t = el("textarea", { rows: 2, placeholder: "Descrizione", oninput: e => { a.desc = e.target.value; store.onChange && store.onChange(); } }); t.value = a.desc || ""; return t; })() : (a.desc ? el("div", { class: "hint" }, a.desc) : null),
             opts.onOpen && a.fileId ? el("button", { class: "link small", type: "button", onclick: () => opts.onOpen(a) }, "Apri / scarica") : null),
+          !RO && !a.local && a.fileId && opts.canDelete ? el("div", { class: "att-tools" },
+            el("button", { class: "icon del", title: "Elimina l'allegato", "aria-label": "Elimina l'allegato " + (a.title || a.name || ""), type: "button", onclick: () => {
+              if (!confirm(`Eliminare l'allegato «${a.title || a.name || "senza nome"}»?\n\nVerrà tolto dal documento quando salvi e il file andrà nel cestino di Drive (recuperabile per 30 giorni). Resta traccia in cronologia.`)) return;
+              store.atts.splice(i, 1); draw(); store.onChange && store.onChange(); toast("Allegato tolto: sarà eliminato quando salvi il documento.", "ok"); } }, "✕")) :
           editable ? el("div", { class: "att-tools" },
             el("button", { class: "icon", title: "Su", type: "button", disabled: i === 0, onclick: () => { [store.atts[i - 1], store.atts[i]] = [store.atts[i], store.atts[i - 1]]; draw(); store.onChange && store.onChange(); } }, "↑"),
             el("button", { class: "icon", title: "Giù", type: "button", disabled: i === store.atts.length - 1, onclick: () => { [store.atts[i + 1], store.atts[i]] = [store.atts[i], store.atts[i + 1]]; draw(); store.onChange && store.onChange(); } }, "↓"),
@@ -5369,7 +5373,8 @@ function creaPrivacy(G) {
       const nm = formBox.querySelector('.field[data-id="nome"] input'); if (nm) { nm.readOnly = true; nm.title = "Nominativo di chi compila"; }
       const lb = formBox.querySelector('.field[data-id="nome"] .lab'); if (lb) lb.firstChild.textContent = "Compilata da (Direttivo) ";
     }
-    const att = UI.renderAttachments(cur.store, { readonly: !citizen && !puoInterno(rec.type), title: F.attachTitle || "Foto e allegati", hint: "Le foto e i PDF vengono inseriti nel PDF finale; gli altri file vengono incorporati come allegati.", onOpen: openAtt });
+    const attDel = ORDER.interno.includes(rec.type) && puoInterno(rec.type) && connected();
+    const att = UI.renderAttachments(cur.store, { readonly: !citizen && !puoInterno(rec.type), canDelete: attDel, title: F.attachTitle || "Foto e allegati", hint: "Le foto e i PDF vengono inseriti nel PDF finale; gli altri file vengono incorporati come allegati." + (attDel ? " Con ✕ puoi eliminare anche gli allegati già in archivio: l'eliminazione avviene quando salvi." : ""), onOpen: openAtt });
     const secs = formBox.querySelectorAll("section.sec");
     if (citizen && !cur.isNew) formBox.append(att); else formBox.insertBefore(att, secs[secs.length - 1]);
     if (!citizen || cur.isNew) { main.append(panel); }

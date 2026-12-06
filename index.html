@@ -1123,7 +1123,7 @@ body.m .firma-row{flex-wrap:wrap}body.m .firma-t{min-width:60%}body.m .firma-img
   --bg:#f3f1ee;--card:#fff;--surf2:#f2f2f2;--ink:#1f1f1f;--mute:#5f5f5f;--line:#cfcfcf;--line2:#e6e2dd;
   --acc:#8b1e1e;--acc2:#6d1616;--acc-l:#fde2e1;--acc-m:#f2b8b5;
   --info:#1d3f7a;--info-l:#dfe9fb;--ok:#1d6b3a;--ok-l:#dcf1e3;--warn:#7a4b00;--warn-l:#fff1d6;--err:#b3261e;--err-l:#fbdad7;
-  --r-s:10px;--r-m:16px;--r-l:24px;--shadow:none;
+  --r-s:10px;--r-m:16px;--r-l:24px;--shadow:0 1px 2px rgba(17,24,39,.04),0 4px 14px -6px rgba(17,24,39,.10);
   --t-seg:#c0392b;--t-pro:#1f6fb2;--t-rif:#1e8449;--t-sch:#7d3c98;--t-ade:#7f8c8d;--t-alb:#b9770e;--t-com:#1d3f7a;--t-crt:#d35400;--t-pda:#5b2c6f;
 }
 html{background:var(--bg)}
@@ -1161,7 +1161,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc-m);outline-o
 .tag-fasc{background:var(--info-l);color:var(--info)}.tag-dir{background:var(--surf2);color:var(--ink);font-weight:500;border-radius:999px;padding:3px 8px}
 .box{border-radius:var(--r-m);border:0;background:#fff}
 .warnbox,.firmabox{background:var(--warn-l)!important;color:var(--ink)}
-.sec{border:0;border-radius:var(--r-l);background:#fff;padding:22px 24px;box-shadow:none}
+.sec{border:0;border-radius:var(--r-l);background:#fff;padding:22px 24px;box-shadow:var(--shadow)}
 .sec h3{font-size:18px;border:0;padding:0;margin:0 0 12px;color:var(--ink)}
 .work{border-left:0}
 #toast{border-radius:var(--r-m)}
@@ -1250,7 +1250,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc-m);outline-o
 
 /* riepilogo numerico */
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 20px}
-.kpi button{background:#fff;border:0;border-radius:var(--r-m);padding:16px;box-shadow:none;gap:4px;outline:0}
+.kpi button{background:#fff;border:0;border-radius:var(--r-m);padding:16px;box-shadow:var(--shadow);gap:4px;outline:0}
 .kpi button:hover{outline:0;box-shadow:inset 0 0 0 1px var(--acc-m)}.kpi button.sel{outline:0;box-shadow:inset 0 0 0 2px var(--acc)}
 .kpi .l{order:1;font-size:12px;line-height:16px;color:var(--mute)}
 .kpi .n{order:2;font-size:30px;line-height:34px;color:var(--ink)!important}
@@ -1491,9 +1491,208 @@ body.m .mnav button .si{width:24px;height:24px}
 .rcol .spo-g{margin:0}
 @media (min-width:1380px){.gwrap.has-r .gcol>.spo-g{display:none}}
 .avv-spo-pill{display:inline-block;margin-top:4px;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+
+/* ==========================================================================
+   2.5.0 – Eventi e criticità (Figma sezione 6, CR 01 – CR 08)
+   ========================================================================== */
+body.m .mnav{grid-template-columns:repeat(7,1fr)}
+body.ente .mnav button:not([data-v="eventi"]){display:none}
+body.m.ente .mnav{grid-template-columns:1fr}
+body.ente #gsearch,body.ente #btn-bell,body.ente #mbell{display:none!important}
+/* banner in alto, largo tutto lo schermo */
+.evbar{display:flex;align-items:center;gap:18px;color:#fff;padding:11px 28px;font-size:13px;line-height:18px;box-sizing:border-box;flex-wrap:wrap}
+.evbar[hidden]{display:none}
+.evbar.reale{background:var(--acc)}.evbar.ese{background:#b45309}
+.evb-dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;animation:evpulse 1.6s ease-in-out infinite}
+@keyframes evpulse{50%{opacity:.35}}
+.evb-k{font-weight:700;font-size:12px;letter-spacing:.8px;white-space:nowrap}
+.evb-t{font-weight:600;font-size:14.5px;flex:1;min-width:200px}
+.evb-o{opacity:.92}
+.evb-p{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-weight:600;white-space:nowrap}
+.evb-go{all:unset;cursor:pointer;background:#fff;color:var(--ink);border-radius:999px;padding:5px 14px;font-weight:600;font-size:12.5px}
+.evbar.ese .evb-go{color:#b45309}.evbar.reale .evb-go{color:var(--acc)}
+@media (min-width:701px){
+  body.evon:not(.m)>#evbar{grid-column:1 / -1;grid-row:1;margin:-24px -24px 24px}
+  body.evon:not(.m)>.side{grid-row:2 / span 8}
+}
+body.m>#evbar{padding:calc(8px + env(safe-area-inset-top)) 16px 8px;gap:6px 10px;font-size:12px}
+body.m>#evbar .evb-o{display:none}body.m>#evbar .evb-t{min-width:0;font-size:13px;flex-basis:100%;order:3}
+body.m.m-full>#evbar{display:none}
+/* pagina */
+.ev-wrap{display:flex;flex-direction:column;gap:20px;padding-bottom:24px}
+.ev-wrap.m{gap:14px;padding-bottom:110px}
+.ev-head{display:flex;align-items:flex-start;gap:16px}
+.ev-head-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ev-head h1{margin:0;font-size:30px;line-height:36px}
+.ev-wrap.m .ev-head h1{font-size:22px;line-height:28px}
+.ev-wrap.m .ev-head{flex-direction:column}
+.ev-sub{margin:0;color:var(--mute);font-size:14px}
+.ev-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ev-chip{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:500;background:var(--surf2);color:var(--ink);white-space:nowrap}
+.ev-chip.acc{background:var(--acc-l);color:var(--acc)}.ev-chip.ok{background:var(--ok-l);color:var(--ok)}.ev-chip.info{background:var(--info-l);color:var(--info)}
+.ev-chip.warn,.ev-chip.gold{background:#fdf1dc;color:#8a5a00}
+.ev-card{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;min-width:0}
+.ev-wrap.m .ev-card{border-radius:var(--r-m);padding:16px}
+.ev-card h3{margin:0;font-size:18px}
+.ev-card-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.ev-punti{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:20px}
+.ev-punti li::marker{color:var(--acc)}.ev-punti.ese li::marker{color:#b45309}
+.ev-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ev-btns.end{justify-content:flex-end}
+.btn.ese{background:#b45309;color:#fff}.btn.ese:hover{background:#92400e}
+.btn.acc2{background:var(--acc2);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}.btn.info-o{background:#fff;color:var(--info);box-shadow:inset 0 0 0 1px #9fb6dc}.btn.gold-o{background:#fff;color:#8a5a00;box-shadow:inset 0 0 0 1px #e3c37d}
+.btn.fatto{outline:3px solid rgba(0,0,0,.08)}
+/* home */
+.ev-azioni{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ev-wrap.m .ev-azioni{grid-template-columns:1fr;gap:12px}
+.ev-az{border-radius:var(--r-l);padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;border:1.5px solid}
+.ev-az.reale{background:#fdf3f2;border-color:var(--acc)}.ev-az.ese{background:#fff4e6;border-color:#b45309}
+.ev-az h2{margin:0;font-size:22px}.ev-az.reale h2{color:var(--acc)}.ev-az.ese h2{color:#b45309}
+.ev-az p{margin:0;font-size:14px;line-height:21px}
+.ev-stato{border-left:5px solid #b45309}.ev-k{font-size:11.5px;font-weight:700;letter-spacing:.6px;color:#b45309;text-transform:uppercase}
+.ev-prec{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;background:#f7f6f3;border-radius:12px;padding:12px 16px}
+.ev-prec:hover{background:#f1eeea}
+.ev-prec-b{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.ev-prec-b small{color:var(--mute)}
+.ev-prec-a{color:var(--acc);font-weight:600;font-size:13px;white-space:nowrap}
+/* modulo nuovo evento */
+.ev-form{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.ev-wrap.m .ev-form{grid-template-columns:1fr}
+.ev-form-b{display:flex;flex-direction:column;gap:14px}
+.ev-tipi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev-wrap.m .ev-tipi{grid-template-columns:1fr}
+.ev-tipo{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line2);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.ev-tipo b{font-size:15px}.ev-tipo span{font-size:12.5px;color:var(--mute);line-height:17px}
+.ev-tipo.reale.on{border:2px solid var(--acc);background:#fdf3f2}.ev-tipo.reale.on b{color:var(--acc)}
+.ev-tipo.ese.on{border:2px solid #b45309;background:#fff4e6}.ev-tipo.ese.on b{color:#b45309}
+.ev-tipo:focus-visible{outline:2px solid var(--acc-m)}
+.ev-row{display:flex;gap:14px;flex-wrap:wrap}
+.ev-f{display:flex;flex-direction:column;gap:6px;flex:1 1 150px;min-width:0}.ev-f.g2{flex:2 1 280px}.ev-f.g3{flex:1 1 100%}
+.ev-lab{margin-top:4px}
+.ev-chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ev-chk input{margin-top:3px;accent-color:var(--acc)}
+.ev-chk span{display:flex;flex-direction:column;gap:2px}.ev-chk small{color:var(--mute);font-size:12px}
+.ev-cop-h{display:flex;align-items:center;gap:14px;margin-top:6px}.ev-cop-h .sp{flex:1}.ev-cop-h .link{font-weight:600}
+.ev-cop{display:flex;flex-direction:column;gap:8px}
+.ev-passo{display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) 28px;gap:8px;align-items:center;background:#f7f6f3;border-radius:10px;padding:8px}
+.ev-passo .min{color:#b45309;font-weight:600}
+.ev-wrap.m .ev-passo{grid-template-columns:60px 1fr 28px}.ev-wrap.m .ev-passo input[type=text]{grid-column:1 / -1}
+/* cruscotto */
+.ev-pres-b{flex-direction:row;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
+.ev-pres-b>span:not(.sp):not(.ev-chip){display:flex;flex-direction:column;gap:2px;min-width:0}.ev-pres-b small{color:var(--mute);font-size:12px}
+.ev-pres-b .sp{flex:1}.ev-pres-b>svg{color:var(--acc)}
+.ev-sw{all:unset;cursor:pointer;width:44px;height:24px;border-radius:999px;background:#cfcfcf;position:relative;flex:none}
+.ev-sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.ev-sw.on{background:var(--ok)}.ev-sw.on i{left:23px}.ev-sw:focus-visible{outline:2px solid var(--acc-m)}
+.ev-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ev-kpi:has(.ev-t:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+.ev-wrap.m .ev-kpi,.ev-wrap.m .ev-kpi:has(.ev-t:nth-child(4):last-child){grid-template-columns:repeat(2,1fr);gap:8px}
+.ev-t{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;gap:0}
+.ev-t b{font-size:24px;line-height:30px;font-weight:600}.ev-t span{font-size:12px;font-weight:500}
+.ev-wrap.m .ev-t{padding:8px 10px}.ev-wrap.m .ev-t b{font-size:19px;line-height:24px}.ev-wrap.m .ev-t span{font-size:11px;line-height:14px}
+.ev-t.acc{background:var(--acc-l);border-color:var(--acc-l);color:var(--acc)}.ev-t.ok{background:#e3f4e8;border-color:#e3f4e8;color:#1e7a3c}
+.ev-t.gold{background:#fdf1dc;border-color:#fdf1dc;color:#8a5a00}.ev-t.info{background:var(--info-l);border-color:var(--info-l);color:var(--info)}
+.ev-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-areas:"map det" "list det";gap:20px;align-items:start}
+.ev-mapcard{grid-area:map}.ev-listcard{grid-area:list}.ev-det{grid-area:det;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+body.evon .ev-det{max-height:calc(100vh - 110px)}
+@media (min-width:1500px){.ev-body{grid-template-columns:minmax(300px,.9fr) minmax(0,1.3fr) minmax(320px,1fr);grid-template-areas:"list map det"}.ev-map{height:calc(100vh - 360px)!important}}
+.ev-wrap.m .ev-body{grid-template-columns:1fr;grid-template-areas:"map" "list" "det"}
+.ev-wrap.m .ev-det{position:static;max-height:none;scroll-margin-top:90px}
+.ev-map{height:420px;border-radius:14px;overflow:hidden;z-index:0;background:#e9eee9}
+.ev-wrap.m .ev-map{height:260px}
+.ev-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)}.ev-leg span{display:inline-flex;align-items:center;gap:5px}.ev-leg i{width:9px;height:9px;border-radius:50%}
+.ev-filtri{display:flex;gap:8px;flex-wrap:wrap}
+.ev-f-b{all:unset;cursor:pointer;border-radius:999px;background:var(--surf2);padding:6px 14px;font-size:12.5px;font-weight:500}
+.ev-f-b.on{background:var(--acc);color:#fff}
+.ev-list{display:flex;flex-direction:column;gap:10px}
+.ev-c{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.ev-c:hover{background:#fbf8f7}.ev-c.sel{border:2px solid var(--acc);background:#fdf3f2;padding:11px 13px}.ev-c:focus-visible{outline:2px solid var(--acc-m)}
+.ev-c-h{display:flex;align-items:center;gap:6px;font-size:13px}.ev-c-h .sp{flex:1}.ev-c-h small{color:var(--mute)}
+.ev-nl{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.ev-c-t{font-weight:600;font-size:14.5px}.ev-c-d{color:var(--mute);font-size:12px}
+.ev-det.vuoto{justify-content:center;min-height:160px;text-align:center}
+.ev-det h2{margin:0;font-size:21px;line-height:27px}
+.ev-cod{color:var(--acc);font-size:14px}
+.ev-kvs{background:#f7f6f3;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.ev-kv{display:grid;grid-template-columns:130px 1fr;gap:10px;font-size:12.5px}.ev-kv span{color:var(--mute)}.ev-kv b{font-weight:500}
+.ev-kv b.red{color:var(--err)}.ev-kv b.green{color:var(--ok)}
+.ev-desc{margin:0;font-size:14px;line-height:21px}
+.ev-priv{margin:0;background:#f7f6f3;border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mute)}
+.ev-ente-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ev-ente-b .btn{justify-content:center;padding:11px 8px}
+.ev-sels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ev-wrap.m .ev-sels{grid-template-columns:1fr}
+.ev-det textarea{width:100%;box-sizing:border-box}
+.ev-note{display:flex;flex-direction:column;gap:6px}.ev-note p{margin:0;background:#f7f6f3;border-radius:10px;padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ev-note p.da-ente{background:var(--info-l)}.ev-note small{color:var(--mute);font-size:11.5px}
+.ev-storia summary{cursor:pointer;font-size:13px;font-weight:500}.ev-storia p{margin:6px 0;font-size:12.5px;display:flex;flex-direction:column}.ev-storia small{color:var(--mute)}
+.ev-sheet{max-width:640px;width:100%;display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto;box-sizing:border-box}
+.ev-scheda{width:100%;box-sizing:border-box;font:12.5px/18px ui-monospace,Consolas,monospace}
+.ev-tab td.red{color:var(--err);font-weight:600}
+tr.ente td{background:#f5f8fd}
+.ev-t,.ev-t b,.ev-t span{font-style:normal!important}
+.ev-wrap.m .ev-pres-b .sp{display:none}
+.ev-chip,.ev-det .hint,.pe-login .hint{font-style:normal!important}
+
+/* ===== 2.5.1 · Pagina di accesso (Gestionale del Comitato e Portale dell'ente) – grafica Figma D-PC 00 / PE 01 ===== */
+body.pga-aperto{overflow:hidden}
+.pga{position:fixed;inset:0;z-index:900;display:grid;grid-template-columns:minmax(380px,600px) 1fr;background:#f3f1ee;font-family:"Inter",system-ui,sans-serif;color:#1f1f1f;overflow:auto}
+.pga-sx{background:#8b1e1e;color:#fff;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:100%;box-sizing:border-box}
+.pga-marchio{display:flex;flex-direction:column;align-items:center;align-self:flex-start;gap:14px}
+.pga-marchio img{width:270px;height:auto;display:block}
+.pga-tag{font:600 13px/16px "Inter",sans-serif;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 12px}
+.pga-mid{display:flex;flex-direction:column;gap:22px}
+.pga-mid h1{font:600 46px/1.1 "Lora",Georgia,serif;margin:0;color:#fff;letter-spacing:-.2px}
+.pga-intro{font-size:17px;line-height:1.5;margin:0;color:rgba(255,255,255,.9)}
+.pga-punti{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pga-punti li{display:flex;gap:12px;align-items:flex-start;font:500 15px/21px "Inter",sans-serif}
+.pga-ok{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;margin-top:-3px}
+.pga-priv{display:flex;gap:10px;align-items:center;margin:0;padding:16px;border-radius:14px;background:rgba(255,255,255,.1);font-size:13px;line-height:18px;color:rgba(255,255,255,.92)}
+.pga-sc{flex:none;display:flex}
+.pga-dx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:48px 40px;box-sizing:border-box}
+.pga-card{width:min(460px,100%);box-sizing:border-box;background:#fff;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px;box-shadow:0 2px 6px rgba(64,43,26,.06),0 24px 48px -12px rgba(64,43,26,.10)}
+.pga-card h2{font:600 30px/1.2 "Lora",Georgia,serif;margin:0}
+.pga-card .pga-lead{margin:0;font-size:14px;line-height:1.45;color:#5f5f5f}
+.pga-card label.pga-lab{font:500 13px/16px "Inter",sans-serif;margin-bottom:-8px}
+.pga-card input[type=password],.pga-card input[type=text],.pga-card input[type=url]{width:100%;box-sizing:border-box;font-size:15px;padding:12px 14px;border:1px solid #d9d4ce;border-radius:10px;background:#fff}
+.pga-card input:focus{outline:2px solid rgba(139,30,30,.35);outline-offset:1px;border-color:#8b1e1e}
+.pga-campo{position:relative}.pga-campo input{padding-right:46px!important}
+.pga-occhio{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#8a8580;cursor:pointer;padding:6px;border-radius:8px;font-size:12px}
+.pga-hint{margin:-6px 0 0;font-size:12px;line-height:16px;color:#8a8580}
+.pga-ric{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.pga-ric input{width:18px;height:18px;margin:1px 0 0;accent-color:#8b1e1e;flex:none}
+.pga-ric b{display:block;font:500 14px/18px "Inter",sans-serif}.pga-ric small{display:block;font-size:12px;line-height:16px;color:#8a8580}
+.pga-card details{font-size:13px}.pga-card summary{cursor:pointer;color:#5f5f5f}.pga-card details[open] summary{margin-bottom:8px}
+.pga-card .pga-entra{width:100%;justify-content:center;min-height:44px;font-size:15px;border-radius:999px}
+.pga-sep{height:1px;background:#ebe6e0;margin:2px 0}
+.pga-info{display:flex;gap:10px;margin:0;padding:14px;border-radius:12px;background:#e3ebf8;color:#1d3f7a;font-size:12.5px;line-height:17px}
+.pga-locale{align-self:center;border:0;background:none;color:#5f5f5f;font-size:13px;text-decoration:underline;cursor:pointer;padding:2px}
+.pga-piede{margin:0;font-size:12px;color:#8a8580;text-align:center}
+@media (max-width:900px){
+  .pga{display:flex;flex-direction:column}
+  .pga-sx{padding:calc(24px + env(safe-area-inset-top)) 24px 24px;gap:18px;min-height:0;flex:none}
+  .pga-marchio{flex-direction:row;align-items:center;gap:14px}.pga-marchio img{width:150px}
+  .pga-mid{gap:10px}.pga-mid h1{font-size:30px}.pga-intro{font-size:14px}
+  .pga-punti,.pga-priv{display:none}
+  .pga-dx{justify-content:flex-start;flex:none;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+  .pga-card{padding:24px;border-radius:20px}.pga-card h2{font-size:26px}
+}
+.pga-form{display:flex;flex-direction:column;gap:16px}
+body.pga-aperto #toast{z-index:1000}
+
+/* 2.6.0 criticità dai cittadini: foto e segnalanti */
+.ev-fn{display:inline-flex;align-items:center;gap:3px;color:var(--mute);font-weight:600;margin-right:4px}.ev-c-d .ev-chip{margin-right:6px;padding:1px 8px;font-size:11px}
+.ev-foto,.ev-fonti{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ev-foto-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%}
+.ev-foto-t{all:unset;cursor:pointer;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--surf2)}.ev-foto-t:focus-visible{outline:2px solid var(--acc)}
+.ev-foto-t img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-lb{position:fixed;inset:0;z-index:2000;background:rgba(10,12,16,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+.ev-lb img{max-width:100%;max-height:80vh;border-radius:12px}
+.ev-fonte{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.ev-fonte p{margin:2px 0 0;font-size:13px}
+.ev-rp2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ev-wrap.m .ev-rp2{grid-template-columns:1fr;gap:12px}
+.ev-rp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.ev-rp-l li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line2);font-size:14px}
+.ev-rp-l li:first-child{border-top:0}.ev-rp-l li span{color:var(--mute)}.ev-rp-l li.no b{color:var(--mute);font-weight:500}
 </style>
 </head>
 <body>
+<div id="evbar" class="evbar" role="status" aria-live="polite" hidden></div>
 <aside class="side" id="side" aria-label="Menu del Gestionale">
   <div class="side-brand" id="side-brand" title="Torna all'inizio" role="link" tabindex="0"><img id="slogo" alt="Logo del Comitato Territoriale Lavagnola – Santuario – Montemoro – Cantagalletto – Marmorassi e zone collinari"><span class="app-tag">Gestionale del Direttivo</span></div>
   <div class="ucard" id="ucard"></div>
@@ -1528,6 +1727,7 @@ body.m .mnav button .si{width:24px;height:24px}
   <button type="button" data-v="nuova"><span class="mnav-i"><span class="ms" aria-hidden="true">add</span></span>Nuova</button>
   <button type="button" data-v="interni"><span class="mnav-i"><span class="ms" aria-hidden="true">folder</span><span class="mnav-b" id="mnav-badge2" hidden></span></span>Interni</button>
   <button type="button" data-v="avvisi"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Avvisi</button>
+  <button type="button" data-v="eventi"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="mnav-b" id="mnav-badge4" hidden></span></span>Eventi</button>
   <button type="button" data-v="mappa"><span class="mnav-i"><span class="ms" aria-hidden="true">map</span></span>Mappa</button>
 </nav>
 <footer class="foot"><img id="foot-logo" alt="" aria-hidden="true">Uso riservato al Consiglio Direttivo. Funziona anche senza connessione: le modifiche vengono inviate all'archivio alla prima sincronizzazione.</footer>
@@ -4084,6 +4284,524 @@ function creaPrivacy(G) {
   return { istruzioni, apri, aperta: () => S.view === "privacy", ridisegna: () => { if (P) disegna(); } };
 }
 </script>
+<script>/* Gestionale 2.5 – Eventi e criticità: modalità criticità (evento reale) ed esercitazione.
+   Grafica: Figma «Gestionale Comitato», sezione 6 (CR 01 – CR 08). Stessa pagina per il Direttivo e per l'operatore
+   dell'ente: l'archivio decide cosa può vedere e fare ciascuno (campi in lista bianca per l'ente). */
+function creaEventi(G) {
+  const { el, toast, api, isM, svgI, S, connected, GEO } = G;
+  let D = null, modo = "", tipoNuovo = "Esercitazione", rapId = "", sel = "", filtro = "tutte", map = null, strato = null, mapEv = "", primoFit = true, timer = null, giro = 0, caricando = null;
+  const A = (n, ...k) => { n.append(...k.flat(9).filter(x => x !== null && x !== undefined && x !== false && x !== "")); return n; };
+  const esE = (e) => e && e.tipo === "Esercitazione";
+  const ente = () => !!(S.settings.operatore && S.settings.operatore.permessi && S.settings.operatore.permessi.ente);
+  const hm = (iso) => iso ? new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : "";
+  const gm = (iso) => iso ? new Date(iso).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }) : "";
+  const gmh = (iso) => iso ? gm(iso) + " alle " + hm(iso) : "";
+  const oggi = (iso) => iso && new Date(iso).toDateString() === new Date().toDateString();
+  const quando = (iso) => iso ? (oggi(iso) ? "oggi " + hm(iso) : gm(iso) + " " + hm(iso)) : "—";
+  const trascorso = (da) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(da)) / 60000)); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min"; };
+  const fraMin = (n) => n === null || n === undefined ? "—" : n < 1 ? "< 1 min" : (n >= 60 ? Math.floor(n / 60) + " h " + Math.round(n % 60) + " min" : (Math.round(n * 10) / 10).toString().replace(".", ",") + " min");
+  const nonLetta = (c) => ente() ? !c.letta_ente : !c.letta_dir;
+  const posOf = (c) => { const m = String(c.pos || "").match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/); return m ? { lat: +m[1], lng: +m[2] } : null; };
+  const corto = (id) => String(Number(String(id || "").split("-").pop()) || "");
+  const chip = (t, tono, extra) => el("span", { class: "ev-chip " + (tono || ""), ...(extra || {}) }, t);
+  const TONO_TRAS = { "Da inoltrare": "warn", "Visibile all'ente": "info", "Inoltrata": "info", "Ricevuta dall'ente": "info", "Presa in carico dall'ente": "ok", "Non di competenza": "gold" };
+  const TONO_QUAL = { "Non verificata": "", "Chiarita dal segnalante": "acc", "Corroborata da altre fonti": "ok", "Confermata dall'ente": "ok" };
+  const TONO_SIT = { "In corso": "acc", "Evoluzione da accertare": "warn", "Cessazione riferita": "ok", "Chiusa": "" };
+  const COL = (c) => nonLetta(c) ? "#8b1e1e" : c.trasmissione === "Presa in carico dall'ente" ? "#1d6b3a" : c.trasmissione === "Non di competenza" ? "#8a5a00" : /Ricevuta|Inoltrata|Visibile/.test(c.trasmissione) ? "#1d3f7a" : "#b45309";
+
+  /* ------------------------------------------------------------ dati */
+  async function carica(quiet) {
+    if (!connected()) return null;
+    if (caricando) return caricando;
+    caricando = (async () => {
+      try { D = await api("evt_stato", {}, 40000); aggiornaBarra(); G.dopo(); return D; }
+      catch (e) { if (!quiet && !e.istr) toast(e.message, "warn"); return null; }
+      finally { caricando = null; }
+    })();
+    return caricando;
+  }
+  async function agisci(action, body, msg) {
+    try { const r = await api(action, body, 60000); if (msg) toast(msg, "ok"); await carica(true); return r; }
+    catch (e) { toast(e.message, "warn"); return null; }
+  }
+  function nonLette() { return D && D.attivo ? D.criticita.filter(nonLetta).length : 0; }
+  /* aggiornamento periodico: ogni 30 s con un evento aperto o con la pagina aperta, altrimenti ogni 2 minuti */
+  function avvia() {
+    clearInterval(timer);
+    timer = setInterval(async () => {
+      giro++;
+      if (!connected() || !navigator.onLine || document.visibilityState === "hidden") return;
+      const attento = (D && (D.attivo || D.programmata)) || S.view === "eventi" || ente();
+      if (attento || giro % 4 === 0) { await carica(true); if (S.view === "eventi" && !modo) aggiorna(); }
+      else aggiornaBarra();
+    }, 30000);
+    carica(true).then(() => { if (S.view === "eventi") G.renderHome(); });
+  }
+
+  /* ------------------------------------------------------------ banner in alto, largo tutto lo schermo */
+  function aggiornaBarra() {
+    const b = document.getElementById("evbar"); if (!b) return;
+    const e = D && D.attivo;
+    document.body.classList.toggle("evon", !!e);
+    if (!e) { b.hidden = true; b.innerHTML = ""; return; }
+    b.hidden = false; b.className = "evbar " + (esE(e) ? "ese" : "reale");
+    b.innerHTML = "";
+    const condotta = e.parte === "Ente" ? "condotta dall'ente" + (e.partecipanti && e.partecipanti.ente_nome ? " (" + e.partecipanti.ente_nome + ")" : "") : "condotta dal Comitato";
+    A(b, el("span", { class: "evb-dot", "aria-hidden": "true" }),
+      el("b", { class: "evb-k" }, esE(e) ? "ESERCITAZIONE · NON È UN'EMERGENZA REALE" : "EVENTO IN CORSO" + (e.livello && e.livello !== "Nessuna" ? " · ALLERTA " + e.livello.toUpperCase() : "")),
+      el("span", { class: "evb-t" }, e.id + " · " + (esE(e) ? "Scenario: " : "") + e.titolo + (e.zona ? " · zona " + e.zona : "")),
+      el("span", { class: "evb-o" }, esE(e) ? "Inizio " + hm(e.inizio) + (e.fine ? " · fine prevista " + hm(e.fine) : "") + " · " + condotta : "Aperto il " + gmh(e.inizio) + (e.parte === "Ente" ? " dall'ente" : "") + (e.presidio ? " · presidio: " + e.presidio.toLowerCase() : "")),
+      el("span", { class: "evb-p" }, "⏱ " + trascorso(e.inizio)),
+      S.view !== "eventi" ? el("button", { type: "button", class: "evb-go", onclick: () => G.vai() }, "Apri il cruscotto") : null);
+  }
+
+  /* ------------------------------------------------------------ pagina */
+  let radice = null;
+  async function render(main) {
+    radice = el("div", { class: "ev-wrap" + (isM() ? " m" : "") }); A(main, radice);
+    if (!connected()) { A(radice, el("p", { class: "box" }, "Eventi e criticità funzionano solo collegati all'archivio.")); return; }
+    if (!D) { A(radice, el("p", { class: "muted" }, "Carico eventi e criticità…")); await carica(); radice.innerHTML = ""; }
+    if (!D) { A(radice, el("p", { class: "box warnbox" }, "Eventi e criticità non disponibili: controlla la connessione e riprova."), el("button", { type: "button", class: "btn", onclick: () => G.renderHome() }, "Riprova")); return; }
+    disegna();
+  }
+  function disegna() {
+    if (!radice) return; radice.innerHTML = ""; map = null; mapEv = "";
+    if (modo === "nuovo") return formNuovo(radice);
+    if (modo === "rapporto") return vistaRapporto(radice);
+    if (D.attivo) return cruscotto(radice);
+    return home(radice);
+  }
+  function aggiorna() {
+    if (!radice || !radice.isConnected) return;
+    const att = document.activeElement;
+    if (att && radice.contains(att) && /INPUT|TEXTAREA|SELECT/.test(att.tagName)) return;      // non si disturba chi scrive
+    if (D.attivo && mapEv === D.attivo.id && radice.querySelector(".ev-list")) { parti(); return; }
+    disegna();
+  }
+
+  /* ------------------------------------------------------------ nessun evento aperto (CR 08 / home del Comitato) */
+  function home(w) {
+    A(w, testata(["Nessun evento aperto"], ente() ? "Eventi e criticità" : "Eventi e criticità",
+      "Nessun evento aperto. " + (D.puoAprire ? "Puoi attivare la modalità criticità per un'allerta o un'emergenza, oppure avviare un'esercitazione." : "Quando un Coordinatore o l'ente apre un evento, qui compaiono mappa e criticità."), null));
+    if (D.programmata) A(w, riquadroStato(D.programmata, "Esercitazione programmata", "Inizia alle " + hm(D.programmata.inizio) + " del " + gm(D.programmata.inizio) + ". I partecipanti sono stati avvisati.", [D.puoAprire ? ["Annulla l'esercitazione", () => chiudi(D.programmata)] : null]));
+    if (D.sospesa) A(w, riquadroStato(D.sospesa, "Esercitazione sospesa", "Sospesa perché è stato aperto un evento reale. Puoi riprenderla o terminarla.", [D.puoAprire ? ["Riprendi la prova", () => agisci("evt_riprendi", { id: D.sospesa.id }, "Esercitazione ripresa.").then(disegna)] : null, D.puoAprire ? ["Termina e vai al rapporto", () => chiudi(D.sospesa)] : null]));
+    if (D.puoAprire && !D.programmata) {
+      const az = el("div", { class: "ev-azioni" });
+      const carta = (tipo, tit, testo, tono, btn) => el("div", { class: "ev-az " + tono },
+        el("h2", {}, tit), el("p", {}, testo),
+        el("button", { type: "button", class: "btn " + (tono === "ese" ? "ese" : "primary"), onclick: () => { tipoNuovo = tipo; modo = "nuovo"; disegna(); } }, btn + " →"));
+      A(az, carta("Evento reale", "Modalità criticità – evento reale", "Allerta meteo, frana, allagamento o altra emergenza. Il Comitato attiva il presidio" + (ente() ? " e riceve subito l'avviso" : "") + "; lo stato dell'evento diventa pubblico per l'App Cittadino.", "reale", "Apri evento reale"),
+        carta("Esercitazione", "Esercitazione", "Prova a porte chiuse: scenario, orario e copione di segnalazioni simulate. I cittadini non vedono nulla; le pratiche hanno codici ESE separati.", "ese", "Avvia esercitazione"));
+      A(w, az);
+    }
+    A(w, el("section", { class: "ev-card" }, el("h3", {}, "Chi può attivare e cosa succede"),
+      el("ul", { class: "ev-punti" }, ["Aprono un evento i Coordinatori del Comitato e gli operatori dell'ente abilitati (chiave nominativa con «apertura eventi»).",
+        "Quando apre l'ente, il Comitato riceve subito l'avviso nella campanella e su Telegram; l'evento si chiude da entrambe le parti.",
+        "Un solo evento alla volta: se è in corso un'esercitazione e si apre un evento reale, la prova si sospende da sola.",
+        "Ogni apertura, chiusura e azione dell'ente resta nel Registro attività con nome, data e ora."].map(t => el("li", {}, t)))));
+    storico(w);
+  }
+  function riquadroStato(e, tit, testo, bott) {
+    return el("section", { class: "ev-card ev-stato ese" }, el("div", { class: "ev-k" }, tit + " · " + e.id), el("b", {}, e.titolo), el("p", { class: "hint" }, testo),
+      el("div", { class: "ev-btns" }, bott.filter(Boolean).map(([t, f]) => el("button", { type: "button", class: "btn small", onclick: f }, t))));
+  }
+  function storico(w) {
+    const evs = (D.eventi || []).filter(e => e.stato === "Chiuso");
+    A(w, el("section", { class: "ev-card" }, el("h3", {}, "Eventi ed esercitazioni precedenti"),
+      evs.length ? evs.map(e => el("button", { type: "button", class: "ev-prec", onclick: () => { rapId = e.id; modo = "rapporto"; disegna(); } },
+        el("span", { class: "ev-prec-b" }, el("b", {}, (esE(e) ? "Esercitazione · " : "") + e.titolo),
+          el("small", {}, [e.id, gm(e.inizio) + (e.chiuso_il ? " – " + gm(e.chiuso_il) : ""), e.n + (e.n === 1 ? " criticità" : " criticità"), e.parte === "Ente" ? "aperto dall'ente" : "aperto dal Comitato", e.rapporto && e.rapporto.cancellata ? "pratiche di prova cancellate" : ""].filter(Boolean).join(" · "))),
+        el("span", { class: "ev-prec-a" }, esE(e) ? "Apri rapporto →" : "Riepilogo →")))
+        : el("p", { class: "hint" }, "Ancora nessun evento chiuso.")));
+  }
+  function testata(chips, titolo, sotto, destra) {
+    return el("div", { class: "ev-head" }, el("div", { class: "ev-head-b" },
+      chips && chips.length ? el("div", { class: "ev-chips" }, chips.map(c => Array.isArray(c) ? chip(c[0], c[1]) : chip(c, ""))) : null,
+      el("h1", {}, titolo), sotto ? el("p", { class: "ev-sub" }, sotto) : null), destra || null);
+  }
+
+  /* ------------------------------------------------------------ nuovo evento o esercitazione (CR 02 / CR 07) */
+  const ESEMPIO = [
+    { min: 3, categoria: "Mancanza di energia elettrica", titolo: "Mancanza di energia elettrica", luogo: "Marmorassi alta", pos: { lat: 44.3405, lng: 8.4229 }, evoluzione: "Stabile", n: 2 },
+    { min: 6, categoria: "Danno a strada, muro o infrastruttura", titolo: "Danno a muro di sostegno", luogo: "Via Priocco", pos: { lat: 44.3352, lng: 8.4466 }, evoluzione: "Non so", n: 1 },
+    { min: 20, categoria: "Allagamento di strada o spazio pubblico", titolo: "Allagamento del sottopasso", luogo: "Via Lavagnola", pos: { lat: 44.3262, lng: 8.4519 }, evoluzione: "In aumento", n: 4 },
+    { min: 41, categoria: "Frana, smottamento o materiale sulla strada", titolo: "Frana sulla carreggiata", luogo: "Strada di Montemoro, km 1,2", pos: { lat: 44.3448, lng: 8.4392 }, evoluzione: "In aumento", n: 3, descrizione: "Terra e sassi sulla carreggiata, metà strada ostruita." }];
+  function formNuovo(w) {
+    const es = () => v.tipo === "Esercitazione";
+    const ora = new Date(Date.now() + 5 * 60000); ora.setSeconds(0, 0);
+    const locale = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    const v = { tipo: tipoNuovo, titolo: "", livello: "Arancione", zona: "B", rif: "", messaggio: "", inizio: locale(new Date()), durata_min: 120, partecipanti: { ente: true }, copione: [] };
+    const corpo = el("div", { class: "ev-form-b" });
+    const regole = el("aside", { class: "ev-card ev-regole" });
+    A(w, testata([[ente() ? "Accesso dell'ente" : "Allerta verde", ""], ["Nessun evento aperto", "acc"]], "Nuovo evento",
+      ente() ? "Aperto dall'ente: il Comitato riceve subito l'avviso (campanella e Telegram) e attiva il suo presidio." : "Un solo evento alla volta. L'evento reale rende pubblico lo stato dell'evento nell'App Cittadino; l'esercitazione no.",
+      el("button", { type: "button", class: "btn ghost", onclick: () => { modo = ""; disegna(); } }, "Annulla")),
+      el("div", { class: "ev-form" }, el("section", { class: "ev-card" }, corpo), regole));
+    const draw = () => {
+      corpo.innerHTML = ""; regole.innerHTML = "";
+      const tipi = el("div", { class: "ev-tipi", role: "radiogroup", "aria-label": "Tipo di evento" }, [["Evento reale", "Allerta o emergenza in corso: il presidio si attiva e lo stato dell'evento è pubblico"], ["Esercitazione", "Prova a porte chiuse: i cittadini non vedono nulla"]].map(([t, s]) =>
+        el("button", { type: "button", role: "radio", "aria-checked": v.tipo === t ? "true" : "false", class: "ev-tipo " + (t === "Esercitazione" ? "ese" : "reale") + (v.tipo === t ? " on" : ""), onclick: () => { v.tipo = t; draw(); } },
+          el("b", {}, (v.tipo === t ? "● " : "○ ") + t), el("span", {}, s))));
+      const campo = (lab, inp, cls) => el("label", { class: "ev-f " + (cls || "") }, el("span", { class: "lab" }, lab), inp);
+      const tit = el("input", { type: "text", id: "ev_titolo", value: v.titolo, maxlength: 160, placeholder: es() ? "Es. frana sulla strada di Montemoro dopo allerta arancione" : "Es. Maltempo 27–28 novembre", oninput: e => v.titolo = e.target.value });
+      const liv = el("select", { id: "ev_livello", onchange: e => v.livello = e.target.value }, D.livelli.map(l => el("option", { value: l, selected: v.livello === l }, l === "Nessuna" ? "Nessuna allerta" : "Allerta " + l.toLowerCase())));
+      const zona = el("select", { id: "ev_zona", onchange: e => v.zona = e.target.value }, ["A", "B", "C", "D", "E"].map(z => el("option", { value: z, selected: v.zona === z }, "Zona " + z)));
+      A(corpo, tipi, el("div", { class: "ev-row" }, campo(es() ? "Scenario" : "Nome dell'evento", tit, "g2"), campo("Livello di allerta", liv), campo("Zona di allertamento", zona)));
+      if (es()) {
+        const ini = el("input", { type: "datetime-local", id: "ev_inizio", value: v.inizio, onchange: e => v.inizio = e.target.value });
+        const dur = el("select", { id: "ev_durata", onchange: e => v.durata_min = +e.target.value }, [[30, "30 minuti"], [60, "1 ora"], [90, "1 ora e mezza"], [120, "2 ore"], [180, "3 ore"], [240, "4 ore"]].map(([m, l]) => el("option", { value: m, selected: v.durata_min === m }, l)));
+        A(corpo, el("div", { class: "ev-row" }, campo("Inizio", ini), campo("Durata", dur)));
+        A(corpo, el("div", { class: "lab ev-lab" }, "Chi partecipa"),
+          el("label", { class: "ev-chk" }, el("input", { type: "checkbox", checked: true, disabled: true }), el("span", {}, el("b", {}, ente() ? "Comitato Territoriale Lavagnola – Direttivo" : "Direttivo del Comitato"), el("small", {}, "Avviso «[ESERCITAZIONE]» nella campanella e su Telegram"))),
+          ente() ? el("label", { class: "ev-chk" }, el("input", { type: "checkbox", checked: true, disabled: true }), el("span", {}, el("b", {}, "Operatori dell'ente"), el("small", {}, "Tutti gli operatori con chiave dell'ente vedono la prova con la banda arancione")))
+            : el("label", { class: "ev-chk" }, el("input", { type: "checkbox", id: "ev_ente", checked: !!v.partecipanti.ente, onchange: e => v.partecipanti.ente = e.target.checked }), el("span", {}, el("b", {}, "Ente collegato (Comune, Protezione civile)"), el("small", {}, "Vede le criticità di prova nel suo accesso, con la banda arancione"))));
+        const cop = el("div", { class: "ev-cop" });
+        const drawCop = () => {
+          cop.innerHTML = "";
+          v.copione.forEach((p, i) => A(cop, el("div", { class: "ev-passo" },
+            el("input", { type: "number", min: 0, max: 600, value: p.min, "aria-label": "Minuti dall'inizio", class: "min", onchange: e => p.min = +e.target.value }),
+            el("select", { "aria-label": "Categoria", onchange: e => { p.categoria = e.target.value; if (!p.titolo) p.titolo = p.categoria; } }, D.categorie.map(c => el("option", { value: c, selected: p.categoria === c }, c))),
+            el("input", { type: "text", value: p.titolo || "", placeholder: "Descrizione breve", "aria-label": "Descrizione breve", oninput: e => p.titolo = e.target.value }),
+            el("input", { type: "text", value: p.luogo || "", placeholder: "Luogo", "aria-label": "Luogo", oninput: e => p.luogo = e.target.value }),
+            el("button", { type: "button", class: "link", "aria-label": "Togli", onclick: () => { v.copione.splice(i, 1); drawCop(); } }, "✕"))));
+          if (!v.copione.length) A(cop, el("p", { class: "hint" }, "Nessuna segnalazione simulata: durante la prova le inserisce il Direttivo con «+ Segnalazione simulata». Puoi anche preparare un copione: compaiono da sole all'orario indicato."));
+        };
+        A(corpo, el("div", { class: "ev-cop-h" }, el("span", { class: "lab" }, "Copione delle segnalazioni simulate (minuti dall'inizio)"), el("span", { class: "sp" }),
+          el("button", { type: "button", class: "link", onclick: () => { v.copione = ESEMPIO.map(x => ({ ...x })); drawCop(); } }, "Usa l'esempio"),
+          el("button", { type: "button", class: "link", onclick: () => { v.copione.push({ min: (v.copione.length ? v.copione[v.copione.length - 1].min + 5 : 0), categoria: "Altro", titolo: "", luogo: "" }); drawCop(); } }, "+ Aggiungi")), cop);
+        drawCop();
+      } else {
+        A(corpo, el("div", { class: "ev-row" }, campo("Riferimento ufficiale (facoltativo)", el("input", { type: "text", value: v.rif, placeholder: "Es. messaggio di allerta regionale n. …, ordinanza sindacale", oninput: e => v.rif = e.target.value }), "g3")),
+          el("div", { class: "ev-row" }, campo("Messaggio pubblico breve (facoltativo)", el("input", { type: "text", maxlength: 280, value: v.messaggio, placeholder: "Es. Presidio del Comitato attivo fino alle 22", oninput: e => v.messaggio = e.target.value }), "g3")));
+      }
+      const avvia = el("button", { type: "button", class: "btn " + (es() ? "ese" : "primary"), id: "ev_avvia", onclick: async () => {
+        if ((v.titolo || "").trim().length < 3) { toast(es() ? "Descrivi lo scenario dell'esercitazione." : "Scrivi il nome dell'evento.", "warn"); return; }
+        if (!es() && !confirm("Aprire la modalità criticità per un evento REALE?\nIl Direttivo" + (ente() ? "" : " e l'ente") + " ricevono l'avviso e lo stato dell'evento diventa pubblico.")) return;
+        avvia.disabled = true;
+        const d = { ...v, inizio: es() && v.inizio ? new Date(v.inizio).toISOString() : "" };
+        const r = await agisci("evt_apri", { evento: d }, es() ? "Esercitazione avviata." : "Evento aperto: modalità criticità attiva.");
+        avvia.disabled = false;
+        if (r) { modo = ""; sel = ""; primoFit = true; if (r.sospesa) toast("L'esercitazione " + r.sospesa + " è stata sospesa.", "warn"); disegna(); }
+      } }, es() ? "Avvia esercitazione" : "Apri evento reale");
+      A(corpo, el("div", { class: "ev-btns end" }, avvia));
+      A(regole, el("h3", {}, es() ? "Regole dell'esercitazione" : "Cosa succede con l'evento reale"),
+        el("ul", { class: "ev-punti " + (es() ? "ese" : "") }, (es() ? ["Nessun avviso pubblico e nessun banner per i cittadini.",
+          "Codici separati ESE-…: le prove non entrano nelle criticità reali né nei numeri annuali.", "Avvisi e Telegram con «[ESERCITAZIONE]». Nessuna e-mail o PEC al Comune.",
+          "Se si apre un evento reale la prova si sospende da sola.", "A fine prova il rapporto con i tempi; i dati di prova si cancellano dopo 30 giorni."]
+          : ["Il Direttivo riceve l'avviso nella campanella e su Telegram" + (ente() ? "." : "; l'ente collegato vede le criticità nel suo accesso."), "Lo stato dell'evento (nome, livello, presidio, messaggio) diventa pubblico per l'App Cittadino e il Portale.",
+            "Le criticità hanno codici CRT-… e tre stati: qualità, trasmissione all'ente, situazione.", "Un'eventuale esercitazione in corso viene sospesa.", "L'evento si chiude dal cruscotto, dal Comitato o dall'ente."]).map(t => el("li", {}, t))));
+    };
+    draw();
+  }
+
+  /* ------------------------------------------------------------ cruscotto dell'evento (CR 01, 03, 05, 06) */
+  let kpiBox, listBox, detBox, filtBox, presBox;
+  function cruscotto(w) {
+    const e = D.attivo, es = esE(e);
+    const chiudiBtn = D.puoAprire ? el("button", { type: "button", class: "btn ghost", onclick: () => chiudi(e) }, es ? "Termina prova" : "Chiudi evento", svgI("check", 16)) : null;
+    A(w, testata([es ? ["Esercitazione", "gold"] : ["Allerta " + (e.livello || "").toLowerCase(), e.livello === "Rossa" ? "acc" : "gold"], "Zona di allertamento " + (e.zona || "B"), [es ? "In corso · " + trascorso(e.inizio) : "Evento aperto", "acc"]],
+      (ente() ? "Criticità segnalate · " : es ? "Esercitazione · " : "") + e.titolo,
+      (es ? "Avviata" : "Aperto") + " da " + e.aperto_da + (e.parte === "Ente" ? " (ente)" : "") + " il " + gmh(e.inizio) + (es && e.copione_n ? " · copione di " + e.copione_n + " segnalazioni simulate (" + e.copione_fatti + " arrivate)" : "") + (e.rif ? " · rif. " + e.rif : "") + (ente() ? " · ultimo aggiornamento " + hm(D.ora) : ""),
+      chiudiBtn));
+    presBox = el("div", { class: "ev-pres" }); A(w, presBox);
+    kpiBox = el("div", { class: "ev-kpi" }); A(w, kpiBox);
+    const mapDiv = el("div", { class: "ev-map", id: "ev-mappa", role: "application", "aria-label": "Mappa delle criticità" });
+    filtBox = el("div", { class: "ev-filtri" }); listBox = el("div", { class: "ev-list" }); detBox = el("aside", { class: "ev-det", "aria-live": "polite" });
+    const azioni = ente() ? null : el("div", { class: "ev-btns" },
+      el("button", { type: "button", class: "btn " + (es ? "ese" : "primary"), onclick: () => nuovaCriticita() }, es ? "+ Segnalazione simulata" : "+ Nuova criticità"));
+    A(w, el("div", { class: "ev-body" },
+      el("section", { class: "ev-card ev-mapcard" }, el("div", { class: "ev-card-h" }, el("h3", {}, "Mappa delle criticità"),
+        el("div", { class: "ev-leg" }, [["#8b1e1e", "Non letta"], ["#b45309", "Da inoltrare"], ["#1d3f7a", "Ricevuta"], ["#1d6b3a", "Presa in carico"], ["#8a5a00", "Non di comp."]].map(([c, t]) => el("span", {}, el("i", { style: "background:" + c }), t)))), mapDiv),
+      el("section", { class: "ev-card ev-listcard" }, el("div", { class: "ev-card-h" }, el("h3", { id: "ev-list-t" }, es ? "Criticità simulate" : "Criticità aperte"), azioni), filtBox, listBox),
+      detBox));
+    mapEv = e.id;
+    GEO.whenVisible(mapDiv, () => {
+      if (!window.L) return;
+      map = L.map(mapDiv, { scrollWheelZoom: !isM() }).setView(MAPPA.centro, MAPPA.zoom); GEO.tiles(map); strato = L.layerGroup().addTo(map);
+      setTimeout(() => map && map.invalidateSize(), 200); marcatori();
+    });
+    parti();
+  }
+  function parti() {
+    if (!D.attivo) return disegna();
+    const crs = D.criticita, e = D.attivo, es = esE(e);
+    const n = (f) => crs.filter(f).length;
+    const tile = (num, lab, tono) => el("div", { class: "ev-t " + (tono || "") }, el("b", {}, String(num)), el("span", {}, lab));
+    kpiBox.innerHTML = "";
+    A(kpiBox, tile(crs.length, es ? "Criticità simulate" : "Criticità aperte"), tile(crs.reduce((a, c) => a + (c.n || 1), 0), "Segnalazioni ricevute"),
+      tile(n(nonLetta), ente() ? "Da leggere" : "Non lette", "acc"), tile(n(c => c.trasmissione === "Presa in carico dall'ente"), "Prese in carico dall'ente", "ok"), tile(n(c => c.trasmissione === "Non di competenza"), "Non di competenza", "gold"));
+    presBox.innerHTML = "";
+    if (ente()) A(presBox, el("div", { class: "ev-card ev-pres-b" }, svgI("scudo", 18), el("span", {}, el("b", {}, es ? "Esercitazione" : "Accesso limitato"),
+      el("small", {}, es ? "Le criticità sono simulate: segna ricevuta e presa in carico come in un evento vero, servono a misurare i tempi. Nessun intervento reale viene attivato." : "Vedi solo le criticità degli eventi aperti. Nomi, e-mail e telefoni dei cittadini non sono visibili: se servono, chiedili al referente del Comitato.")),
+      chip("Ogni accesso è registrato", "")));
+    else {
+      const att = e.presidio === "Attivo";
+      A(presBox, el("div", { class: "ev-card ev-pres-b" },
+        el("button", { type: "button", class: "ev-sw" + (att ? " on" : ""), role: "switch", "aria-checked": att ? "true" : "false", "aria-label": "Presidio del Comitato",
+          onclick: () => agisci("evt_presidio", { id: e.id, presidio: att ? "Non presidiato" : "Attivo" }, att ? "Presidio segnato come non presidiato." : "Presidio attivo.").then(() => parti()) }, el("i")),
+        el("span", {}, el("b", {}, (es ? "Presidio di prova: " : "Presidio del Comitato: ") + (e.presidio || "").toLowerCase()),
+          el("small", {}, es ? "Non visibile ai cittadini · nessun avviso pubblico" : "Visibile ai cittadini nell'App" + (e.messaggio ? " · «" + e.messaggio + "»" : ""))),
+        el("span", { class: "sp" }),
+        es ? chip("Telegram: «[ESERCITAZIONE]»", "ok") : chip("Avviso Telegram al presidio", "ok"),
+        e.partecipanti && e.partecipanti.ente ? chip((es ? "Ente in prova" : "Ente collegato") + (e.partecipanti.ente_nome ? ": " + e.partecipanti.ente_nome : ""), "info") : chip("Senza ente", "")));
+    }
+    filtBox.innerHTML = "";
+    [["tutte", "Tutte"], ["nonlette", (ente() ? "Da leggere " : "Non lette ") + n(nonLetta)], ["dapresa", "Da prendere in carico"]].forEach(([k, l]) =>
+      A(filtBox, el("button", { type: "button", class: "ev-f-b" + (filtro === k ? " on" : ""), onclick: () => { filtro = k; parti(); } }, l)));
+    const viste = crs.filter(c => filtro === "nonlette" ? nonLetta(c) : filtro === "dapresa" ? !/Presa in carico|Non di competenza/.test(c.trasmissione) : true)
+      .sort((a, b) => (nonLetta(b) - nonLetta(a)) || String(b.inserita).localeCompare(String(a.inserita)));
+    listBox.innerHTML = "";
+    if (!viste.length) A(listBox, el("p", { class: "hint" }, crs.length ? "Nessuna criticità con questo filtro." : es ? "Ancora nessuna segnalazione simulata." : "Ancora nessuna criticità per questo evento."));
+    viste.forEach(c => A(listBox, el("button", { type: "button", class: "ev-c" + (sel === c.id ? " sel" : "") + (nonLetta(c) ? " nl" : ""), onclick: () => scegli(c.id) },
+      el("span", { class: "ev-c-h" }, nonLetta(c) ? el("i", { class: "ev-nl", "aria-label": "Non letta" }) : null, el("b", {}, c.id), el("small", {}, "· " + hm(c.inserita)), el("span", { class: "sp" }),
+        nonLetta(c) ? chip(ente() ? "Da leggere" : "Non letta", "acc") : chip(c.trasmissione.replace(" dall'ente", ""), TONO_TRAS[c.trasmissione])),
+      el("span", { class: "ev-c-t" }, c.titolo || c.categoria),
+      el("small", { class: "ev-c-d" }, c.fonte === "Cittadini" ? chip("Cittadini", "info") : null, c.n_foto ? el("span", { class: "ev-fn" }, svgI("foto", 13), String(c.n_foto)) : null,
+        [c.luogo, c.evoluzione && c.evoluzione !== "Non so" ? c.evoluzione : "", (c.n || 1) + " segn."].filter(Boolean).join(" · ")))));
+    const lt = document.getElementById("ev-list-t"); if (lt) lt.textContent = (es ? "Criticità simulate" : "Criticità aperte") + " (" + crs.length + ")";
+    if (sel && !crs.some(c => c.id === sel)) sel = "";
+    dettaglio();
+    marcatori();
+    aggiornaBarra();
+  }
+  function marcatori() {
+    if (!map || !strato || !D.attivo) return;
+    strato.clearLayers(); const pts = [];
+    D.criticita.forEach(c => { const p = posOf(c); if (!p) return; pts.push([p.lat, p.lng]);
+      L.marker([p.lat, p.lng], { icon: GEO.pin(COL(c), corto(c.id)), title: c.id + " – " + (c.titolo || c.categoria), riseOnHover: true, zIndexOffset: sel === c.id ? 1000 : 0 }).on("click", () => scegli(c.id)).addTo(strato); });
+    if (primoFit && pts.length) { map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 16 }); primoFit = false; }
+  }
+  async function scegli(id) {
+    sel = id; const c = D.criticita.find(x => x.id === id);
+    parti();
+    if (isM()) setTimeout(() => detBox.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    if (c && nonLetta(c)) { try { await api("cr_letta", { id }); c[ente() ? "letta_ente" : "letta_dir"] = new Date().toISOString(); parti(); G.dopo(); } catch (e) { } }
+    const p = c && posOf(c); if (p && map) map.panTo([p.lat, p.lng]);
+  }
+  function dettaglio() {
+    detBox.innerHTML = "";
+    const c = D.criticita.find(x => x.id === sel);
+    if (!c) { detBox.className = "ev-det ev-card vuoto"; A(detBox, el("p", { class: "hint" }, "Seleziona una criticità dall'elenco o dalla mappa per vedere i dettagli" + (ente() ? " e aggiornare lo stato per il Comitato." : ", cambiarne lo stato o preparare la scheda di inoltro."))); return; }
+    detBox.className = "ev-det ev-card";
+    const p = posOf(c), riga = (k, v, cls) => v ? el("div", { class: "ev-kv" }, el("span", {}, k), el("b", { class: cls || "" }, v)) : null;
+    A(detBox, el("div", { class: "ev-c-h" }, el("b", { class: "ev-cod" }, c.id), nonLetta(c) ? chip("Non letta", "acc") : null, c.simulata ? chip("SIMULATA", "gold") : null, el("span", { class: "sp" }), el("small", {}, (c.n || 1) + (c.n === 1 ? " segnalazione" : " segnalazioni"))),
+      el("h2", {}, c.titolo || c.categoria),
+      el("div", { class: "ev-kvs" }, riga("Categoria", c.categoria), riga("Luogo", [c.luogo, p ? GEO.fmt(p) : ""].filter(Boolean).join(" · ")), riga("Ultima osservazione", quando(c.osservata)),
+        riga("Evoluzione", c.evoluzione, c.evoluzione === "In aumento" ? "red" : c.evoluzione === "In diminuzione" ? "green" : ""), riga("Qualità", c.qualita), riga("Fonte", c.fonte === "Cittadini" ? "Cittadini (App Cittadino)" : c.fonte), riga("Trasmissione", c.trasmissione), riga("Situazione", c.situazione)),
+      c.descrizione ? el("p", { class: "ev-desc" }, c.descrizione) : null,
+      p ? el("a", { class: "link small", href: GEO.osm(p), target: "_blank", rel: "noopener" }, "Apri il punto in OpenStreetMap") : null,
+      boxFoto(c), ente() ? null : boxFonti(c));
+    if (ente()) {
+      A(detBox, el("p", { class: "ev-priv" }, "🔒 Nomi, e-mail e telefoni dei segnalanti non sono visibili all'ente. Per un contatto rivolgersi al referente del Comitato."));
+      const nota = el("textarea", { rows: 2, id: "ev_nota_ente", placeholder: "Nota per il Comitato (facoltativa): es. «Squadra inviata, strada chiusa al km 1»" });
+      const manda = async (stato) => { const r = await agisci("cr_ente", { id: c.id, stato, nota: nota.value }, stato ? "Stato aggiornato per il Comitato." : "Nota inviata al Comitato."); if (r) parti(); };
+      A(detBox, el("div", { class: "lab" }, "Aggiorna lo stato per il Comitato"),
+        el("div", { class: "ev-ente-b" }, el("button", { type: "button", class: "btn info-o" + (c.ricevuta_ente ? " fatto" : ""), onclick: () => manda("ricevuta") }, "Ricevuta"),
+          el("button", { type: "button", class: "btn ok" + (c.presa ? " fatto" : ""), onclick: () => manda("presa") }, "Presa in carico"),
+          el("button", { type: "button", class: "btn gold-o" + (c.trasmissione === "Non di competenza" ? " fatto" : ""), onclick: () => manda("non_competenza") }, "Non di competenza")),
+        nota, el("div", { class: "ev-btns" }, el("button", { type: "button", class: "btn small", onclick: () => manda("") }, "Invia solo la nota")),
+        el("p", { class: "hint" }, esE(D.attivo) ? "Esercitazione: i cambi di stato servono a misurare i tempi di risposta. Nessun intervento reale viene attivato." : "Il Comitato riceve subito l'avviso. Non puoi modificare né eliminare le criticità."));
+    } else {
+      const sl = (lab, k, lista) => el("label", { class: "ev-f" }, el("span", { class: "lab" }, lab), el("select", { "data-k": k }, lista.map(x => el("option", { value: x, selected: c[k] === x }, x))));
+      const ni = el("textarea", { rows: 2, placeholder: "Nota interna del Direttivo (l'ente non la vede)" });
+      const ne = el("textarea", { rows: 2, placeholder: "Nota per l'ente (la vede l'operatore dell'ente)" });
+      const sels = el("div", { class: "ev-sels" }, sl("Qualità", "qualita", D.qualita), sl("Trasmissione", "trasmissione", D.trasmissione), sl("Situazione", "situazione", D.situazione));
+      const salva = async (extra) => {
+        const b = { id: c.id, ...extra }; sels.querySelectorAll("select").forEach(s => b[s.dataset.k] = s.value);
+        if (ni.value.trim()) b.nota = ni.value; if (ne.value.trim()) b.nota_ente = ne.value;
+        const r = await agisci("cr_aggiorna", b, extra && extra.urgente ? "Avviso «Da segnalare subito» inviato al gruppo Telegram." : "Criticità aggiornata."); if (r) parti();
+      };
+      A(detBox, sels, ni, ne,
+        el("div", { class: "ev-btns" }, el("button", { type: "button", class: "btn primary", onclick: () => salva() }, "Salva"), el("button", { type: "button", class: "btn small", onclick: () => salva({ piu: 1 }) }, "+1 segnalazione")),
+        el("div", { class: "ev-btns" }, el("button", { type: "button", class: "btn acc2", onclick: () => schedaInoltro(c) }, "Scheda di inoltro", svgI("send", 16)),
+          el("button", { type: "button", class: "btn danger", onclick: () => { if (confirm("Inviare subito l'avviso «Da segnalare subito» al gruppo Telegram del presidio?")) salva({ urgente: true }); } }, "Da segnalare subito", svgI("allerta", 16))),
+        (c.note_int || []).length ? el("div", { class: "ev-note" }, el("div", { class: "lab" }, "Note interne"), c.note_int.slice().reverse().map(x => el("p", {}, el("small", {}, quando(x.t) + " · " + x.chi), x.testo))) : null);
+    }
+    if ((c.note_ente || []).length) A(detBox, el("div", { class: "ev-note" }, el("div", { class: "lab" }, "Note con l'ente"), c.note_ente.slice().reverse().map(x => el("p", { class: x.ente ? "da-ente" : "" }, el("small", {}, quando(x.t) + " · " + (x.ente ? x.chi + " (ente)" : ente() ? "Comitato" : x.chi)), x.testo))));
+    A(detBox, el("details", { class: "ev-storia" }, el("summary", {}, "Cronologia (" + (c.storico || []).length + ")"), (c.storico || []).slice().reverse().map(s => el("p", {}, el("small", {}, quando(s.t) + " · " + s.chi), s.testo))));
+  }
+  /* foto inviate dai cittadini (2.6.0): si caricano solo a richiesta; per l'ente ogni visione è registrata */
+  const FOTO = {};
+  function boxFoto(c) {
+    if (!c.n_foto) return null;
+    const box = el("div", { class: "ev-foto" });
+    const mostra = (lst) => { box.innerHTML = ""; A(box, el("div", { class: "lab" }, "Foto (" + lst.length + ")"), el("div", { class: "ev-foto-g" }, lst.map((f, i) => {
+      const src = "data:" + (f.mime || "image/jpeg") + ";base64," + f.b64;
+      return el("button", { type: "button", class: "ev-foto-t", "aria-label": "Ingrandisci la foto " + (i + 1), onclick: () => ingrandisci(src) }, el("img", { src, alt: "Foto " + (i + 1) + " della criticità " + c.id }));
+    })), ente() ? el("p", { class: "hint" }, "Le foto non devono ritrarre persone. La visione è registrata nel Registro attività del Comitato.") : null); };
+    if (FOTO[c.id] && FOTO[c.id].n === c.n_foto) { mostra(FOTO[c.id].l); return box; }
+    A(box, el("button", { type: "button", class: "btn small", id: "ev_foto_b", onclick: async (ev) => {
+      ev.target.disabled = true; ev.target.textContent = "Carico le foto…";
+      try { const r = await api("cr_foto", { id: c.id }, 60000); FOTO[c.id] = { n: c.n_foto, l: r.foto || [] }; mostra(FOTO[c.id].l); }
+      catch (e) { toast(e.message, "warn"); ev.target.disabled = false; ev.target.textContent = "Mostra le foto (" + c.n_foto + ")"; }
+    } }, svgI("foto", 16), "Mostra le foto (" + c.n_foto + ")"));
+    return box;
+  }
+  function ingrandisci(src) {
+    const o = el("div", { class: "ev-lb", role: "dialog", "aria-modal": "true", "aria-label": "Foto ingrandita", onclick: () => o.remove() }, el("img", { src, alt: "Foto ingrandita" }), el("button", { type: "button", class: "btn", onclick: () => o.remove() }, "Chiudi"));
+    document.body.append(o); o.querySelector("button").focus();
+    const k = (e) => { if (e.key === "Escape") { o.remove(); document.removeEventListener("keydown", k); } }; document.addEventListener("keydown", k);
+  }
+  /* chi ha segnalato con l'App Cittadino: solo Direttivo, con nome e recapito (consultazione registrata) */
+  function boxFonti(c) {
+    if (c.fonte !== "Cittadini") return null;
+    const box = el("div", { class: "ev-fonti" });
+    A(box, el("button", { type: "button", class: "btn small", onclick: async (ev) => {
+      ev.target.disabled = true;
+      try {
+        const r = await api("cr_fonti", { id: c.id }, 60000); box.innerHTML = "";
+        A(box, el("div", { class: "lab" }, "Segnalazioni dei cittadini (" + r.fonti.length + ")"),
+          r.fonti.length ? r.fonti.slice().reverse().map(f => el("div", { class: "ev-fonte" },
+            el("div", { class: "ev-c-h" }, el("b", {}, f.nome), el("span", { class: "sp" }), el("small", {}, f.ricevuta)),
+            el("small", {}, [f.contatto, f.come === "riferito" ? "riferita da altri" : "vista di persona", f.evoluzione, f.foto ? f.foto + " foto" : ""].filter(Boolean).join(" · ")),
+            f.descrizione ? el("p", {}, f.descrizione) : null))
+          : el("p", { class: "hint" }, "Nessuna segnalazione trovata."),
+          el("p", { class: "hint" }, "Nomi e recapiti sono riservati al Direttivo: non vanno inoltrati all'ente. La consultazione è registrata."));
+      } catch (e) { toast(e.message, "warn"); ev.target.disabled = false; }
+    } }, "Chi ha segnalato (" + (c.n || 1) + ")"));
+    return box;
+  }
+  function schedaInoltro(c) {
+    const e = D.attivo, p = posOf(c);
+    const testo = [(esE(e) ? "[ESERCITAZIONE] " : "") + "[" + c.id + "] " + (c.titolo || c.categoria), "",
+      "Evento: " + e.id + " – " + e.titolo, "Categoria: " + c.categoria, "Luogo: " + (c.luogo || "—") + (p ? " (coordinate " + GEO.fmt(p) + " – " + GEO.osm(p) + ")" : ""),
+      "Ultima osservazione: " + gmh(c.osservata), "Descrizione: " + (c.descrizione || "—"), "Evoluzione: " + c.evoluzione, "Segnalazioni: " + (c.n || 1) + " · Qualità: " + c.qualita + " · Situazione: " + c.situazione, "",
+      "Referente del Comitato: " + ((S.settings.operatore || {}).nome || "") + " – Comitato Territoriale Lavagnola e limitrofi",
+      "Nella risposta lasciare il codice [" + c.id + "] nell'oggetto."].join("\n");
+    const ta = el("textarea", { rows: 14, readonly: true, class: "ev-scheda" }, testo);
+    const close = () => bg.remove();
+    const bg = el("div", { class: "sheet-bg", onclick: (ev) => { if (ev.target === bg) close(); } }, el("div", { class: "sheet ev-sheet", role: "dialog", "aria-label": "Scheda di inoltro" },
+      el("h3", {}, "Scheda di inoltro · " + c.id), el("p", { class: "hint" }, "Testo pronto da copiare o da inviare per e-mail all'ente competente. Non servono lettera né PDF."), ta,
+      el("div", { class: "ev-btns" },
+        el("button", { type: "button", class: "btn primary", onclick: async () => { try { await navigator.clipboard.writeText(testo); toast("Scheda copiata.", "ok"); } catch (x) { ta.select(); document.execCommand("copy"); toast("Scheda copiata.", "ok"); } } }, "Copia il testo"),
+        el("a", { class: "btn", href: "mailto:?subject=" + encodeURIComponent((esE(e) ? "[ESERCITAZIONE] " : "") + "[" + c.id + "] " + (c.titolo || c.categoria)) + "&body=" + encodeURIComponent(testo) }, "Apri nell'e-mail"),
+        el("button", { type: "button", class: "btn", onclick: async () => { const r = await agisci("cr_aggiorna", { id: c.id, trasmissione: "Inoltrata" }, "Segnata come inoltrata."); if (r) { close(); parti(); } } }, "Segna come inoltrata"),
+        el("button", { type: "button", class: "btn ghost", onclick: close }, "Chiudi"))));
+    A(document.body, bg);
+  }
+  function nuovaCriticita() {
+    const es = esE(D.attivo), st = { values: { posizione: null, categoria: D.categorie[0], evoluzione: "Non so", n: 1 } };
+    const close = () => bg.remove();
+    const cat = el("select", { id: "cr_cat", onchange: e => st.values.categoria = e.target.value }, D.categorie.map(c => el("option", { value: c }, c)));
+    const tit = el("input", { type: "text", id: "cr_tit", maxlength: 140, placeholder: "Es. Albero caduto sulla strada per Montemoro" });
+    const luo = el("input", { type: "text", id: "cr_luogo", maxlength: 200, placeholder: "Via, civico o località" });
+    const des = el("textarea", { rows: 3, id: "cr_desc", placeholder: "Cosa si vede, da quando, se ci sono rischi" });
+    const evo = el("select", { id: "cr_evo" }, D.evoluzioni.map(c => el("option", { value: c, selected: c === "Non so" }, c)));
+    const num = el("input", { type: "number", min: 1, max: 99, value: 1, id: "cr_n" });
+    const urg = el("input", { type: "checkbox", id: "cr_urg" });
+    const geo = UI.renderField({ id: "posizione", t: "geo", label: "Punto sulla mappa", hint: "Facoltativo: il punto rappresenta la criticità, non chi la segnala." }, st);
+    const f = (lab, x) => el("label", { class: "ev-f" }, el("span", { class: "lab" }, lab), x);
+    const salva = el("button", { type: "button", class: "btn " + (es ? "ese" : "primary"), id: "cr_salva", onclick: async () => {
+      salva.disabled = true;
+      const r = await agisci("cr_nuova", { urgente: urg.checked, criticita: { categoria: cat.value, titolo: tit.value || cat.value, luogo: luo.value, pos: st.values.posizione, descrizione: des.value, evoluzione: evo.value, n: +num.value || 1 } },
+        (es ? "Segnalazione simulata inserita." : "Criticità inserita.") + (urg.checked ? " Avviso Telegram inviato." : ""));
+      salva.disabled = false; if (r) { close(); sel = r.criticita.id; parti(); }
+    } }, es ? "Inserisci la segnalazione simulata" : "Inserisci la criticità");
+    const bg = el("div", { class: "sheet-bg" }, el("div", { class: "sheet ev-sheet", role: "dialog", "aria-label": "Nuova criticità" },
+      el("h3", {}, es ? "Segnalazione simulata" : "Nuova criticità"), es ? el("p", { class: "hint" }, "Codice ESE-…: resta nell'esercitazione e non entra nelle criticità reali.") : el("p", { class: "hint" }, "Se ci sono persone in pericolo chiama subito il 112: il Comitato non è un servizio di soccorso."),
+      f("Tipo di criticità", cat), f("Descrizione breve", tit), f("Luogo", luo), geo, f("Descrizione", des), el("div", { class: "ev-row" }, f("Evoluzione", evo), f("Segnalazioni", num)),
+      el("label", { class: "ev-chk" }, urg, el("span", {}, el("b", {}, "Da segnalare subito"), el("small", {}, "Avviso al gruppo Telegram del presidio"))),
+      el("div", { class: "ev-btns end" }, el("button", { type: "button", class: "btn ghost", onclick: close }, "Annulla"), salva)));
+    A(document.body, bg); tit.focus();
+  }
+  async function chiudi(e) {
+    const es = esE(e);
+    if (!confirm(es ? "Terminare l'esercitazione " + e.id + "?\nSi apre il rapporto finale con i tempi." : "Chiudere l'evento " + e.id + " «" + e.titolo + "»?\nIl canale criticità si chiude e i cittadini non vedono più l'evento.")) return;
+    const r = await agisci("evt_chiudi", { id: e.id }, es ? "Esercitazione terminata." : "Evento chiuso.");
+    if (r) { sel = ""; if (es) { rapId = e.id; modo = "rapporto"; } else modo = ""; G.renderHome(); }
+  }
+
+  /* ------------------------------------------------------------ rapporto (CR 04) */
+  async function vistaRapporto(w) {
+    A(w, el("p", { class: "muted" }, "Carico il rapporto…"));
+    let r; try { r = await api("evt_rapporto", { id: rapId }, 60000); } catch (e) { w.innerHTML = ""; A(w, el("p", { class: "box warnbox" }, e.message), el("button", { type: "button", class: "btn", onclick: () => { modo = ""; disegna(); } }, "Torna agli eventi")); return; }
+    w.innerHTML = "";
+    const e = r.evento, es = esE(e), M = r.rapporto.medie || {}, canc = (e.rapporto || {}).cancellata || r.rapporto.cancellata;
+    A(w, testata([[es ? "Esercitazione" : "Evento reale", es ? "gold" : ""], "Zona di allertamento " + (e.zona || "B"), ["Terminata", "acc"]], (es ? "Rapporto · " : "Riepilogo · ") + e.titolo,
+      (es ? "Esercitazione del " : "Evento del ") + gm(e.inizio) + " · " + hm(e.inizio) + "–" + hm(e.chiuso_il) + " · " + (e.parte === "Ente" ? "aperto dall'ente" : "aperto dal Comitato") + " · " + (M.segnalazioni || 0) + " segnalazioni in " + (M.criticita || 0) + " criticità",
+      el("button", { type: "button", class: "btn ghost", onclick: () => { modo = ""; disegna(); } }, "Torna agli eventi")));
+    const tile = (num, lab, tono) => el("div", { class: "ev-t " + tono }, el("b", {}, num), el("span", {}, lab));
+    A(w, el("div", { class: "ev-kpi" }, tile(fraMin(M.letta), "media · prima lettura del Direttivo", "info"), tile(fraMin(M.ricevuta), "media · ricevuta dall'ente", "info"),
+      tile(fraMin(M.presa), "media · presa in carico dall'ente", "ok"), tile(String(M.tardive || 0), "non lette entro 10 min", "acc")));
+    const righe = (r.rapporto.righe || []);
+    const pa = e.partecipanti || {}, crsR = r.criticita || [];
+    const daCit = crsR.filter(c => c.fonte === "Cittadini").length;
+    const voce = (t, v, ok) => el("li", { class: ok === false ? "no" : "" }, el("span", {}, t), el("b", {}, v));
+    A(w, el("div", { class: "ev-rp2" },
+      el("section", { class: "ev-card" }, el("h3", {}, "Chi ha partecipato"), el("ul", { class: "ev-rp-l" },
+        voce("Direttivo del Comitato", "presidio " + String(e.presidio || "—").toLowerCase()),
+        voce("Ente", pa.ente ? (pa.ente_nome || "collegato") : "non collegato", !!pa.ente),
+        voce("Volontari dell'Albo", pa.volontari ? "coinvolti" : "non coinvolti", !!pa.volontari),
+        es ? null : voce("Cittadini (App Cittadino)", daCit ? daCit + (daCit === 1 ? " criticità" : " criticità") : "nessuna segnalazione", !!daCit))),
+      es ? el("section", { class: "ev-card" }, el("h3", {}, "Copione"), el("ul", { class: "ev-rp-l" },
+        voce("Segnalazioni simulate previste", String(e.copione_n || 0)), voce("Arrivate durante la prova", canc ? "—" : String(e.copione_fatti || 0)),
+        canc ? null : voce("Inserite a mano dal Direttivo", String(Math.max(0, (M.criticita || 0) - (e.copione_fatti || 0))))),
+        el("p", { class: "hint" }, "Le pratiche simulate hanno codici ESE e non compaiono mai ai cittadini."))
+      : el("section", { class: "ev-card" }, el("h3", {}, "Esito"), el("ul", { class: "ev-rp-l" },
+        voce("Criticità", String(M.criticita || 0)), voce("Segnalazioni ricevute", String(M.segnalazioni || 0)),
+        voce("Prese in carico dall'ente", String(righe.filter(x => x.presa !== null).length)), voce("Non di competenza", String(righe.filter(x => /competenza/i.test(x.esito || "")).length))))));
+    const csv = () => {
+      const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"', mi = (x) => x === null || x === undefined ? "" : String(Math.round(x * 10) / 10).replace(".", ",");
+      const t = [["Codice", "Criticità", "Luogo", "Inserita", "Letta (min)", "Ricevuta ente (min)", "Presa in carico (min)", "Esito"].map(q).join(";")]
+        .concat(righe.map(x => [x.id, x.titolo, x.luogo, x.inserita ? new Date(x.inserita).toLocaleString("it-IT") : "", mi(x.letta), mi(x.ricevuta), mi(x.presa), x.esito].map(q).join(";"))).join("\r\n");
+      const a = el("a", { href: URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv;charset=utf-8" })), download: e.id + "-tempi.csv" }); document.body.append(a); a.click(); a.remove();
+    };
+    const card = el("section", { class: "ev-card" }, el("h3", {}, "Tempi per criticità"),
+      righe.length ? el("div", { class: "tbl-wrap" }, el("table", { class: "tbl ev-tab" }, el("thead", {}, el("tr", {}, ["Codice", "Criticità", "Inserita", "Letta", "Ricevuta ente", "Presa in carico", "Esito"].map(t => el("th", {}, t)))),
+        el("tbody", {}, righe.map(x => el("tr", {}, el("td", { class: "mono" }, x.id), el("td", {}, [x.titolo, x.luogo].filter(Boolean).join(" · ")), el("td", {}, hm(x.inserita)),
+          el("td", { class: x.letta === null || x.letta > 10 ? "red" : "" }, x.letta === null ? "mai" : (x.letta < 1 ? "" : "+") + fraMin(x.letta)), el("td", {}, x.ricevuta === null ? "—" : (x.ricevuta < 1 ? "" : "+") + fraMin(x.ricevuta)), el("td", {}, x.presa === null ? "—" : (x.presa < 1 ? "" : "+") + fraMin(x.presa)), el("td", {}, x.esito))))))
+        : el("p", { class: "hint" }, "Nessuna criticità in questo evento."),
+      canc ? el("p", { class: "hint" }, "Pratiche di prova cancellate il " + gmh(canc) + ": restano solo questi tempi.") : null);
+    const stampa = () => {
+      const h = "<!DOCTYPE html><html lang=it><head><meta charset=utf-8><title>Rapporto " + e.id + "</title><style>body{font:13px Arial,sans-serif;margin:24px;color:#1f1f1f}h1{font-size:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:5px 7px;text-align:left}th{background:#f3f1ee}.k{display:flex;gap:12px;margin:12px 0}.k div{border:1px solid #ddd;border-radius:8px;padding:8px 12px}</style></head><body>" +
+        "<p>Comitato Territoriale Lavagnola e limitrofi · " + (es ? "Rapporto di esercitazione" : "Riepilogo evento") + "</p><h1>" + esc(e.id + " – " + e.titolo) + "</h1><p>" + esc(gmh(e.inizio) + " – " + gmh(e.chiuso_il) + " · aperto da " + e.aperto_da + (e.parte === "Ente" ? " (ente)" : "") + " · chiuso da " + (e.chiuso_da || "")) + "</p>" +
+        "<div class=k><div>Prima lettura media: <b>" + fraMin(M.letta) + "</b></div><div>Ricevuta dall'ente: <b>" + fraMin(M.ricevuta) + "</b></div><div>Presa in carico: <b>" + fraMin(M.presa) + "</b></div><div>Non lette entro 10 min: <b>" + (M.tardive || 0) + "</b></div></div>" +
+        "<table><tr><th>Codice</th><th>Criticità</th><th>Inserita</th><th>Letta</th><th>Ricevuta ente</th><th>Presa in carico</th><th>Esito</th></tr>" + righe.map(x => "<tr><td>" + esc(x.id) + "</td><td>" + esc([x.titolo, x.luogo].filter(Boolean).join(" · ")) + "</td><td>" + hm(x.inserita) + "</td><td>" + (x.letta === null ? "mai" : (x.letta < 1 ? "" : "+") + fraMin(x.letta)) + "</td><td>" + (x.ricevuta === null ? "—" : (x.ricevuta < 1 ? "" : "+") + fraMin(x.ricevuta)) + "</td><td>" + (x.presa === null ? "—" : (x.presa < 1 ? "" : "+") + fraMin(x.presa)) + "</td><td>" + esc(x.esito) + "</td></tr>").join("") + "</table>" +
+        "<p style='margin-top:18px;color:#666'>Generato dal Gestionale del Comitato il " + new Date().toLocaleString("it-IT") + "</p><script>print()<\/script></body></html>";
+      const wnd = window.open("", "_blank"); if (wnd) { wnd.document.write(h); wnd.document.close(); } else toast("Il browser ha bloccato la finestra di stampa.", "warn");
+    };
+    A(w, card, el("div", { class: "ev-btns end" },
+      es && !canc && D.coordinatore ? el("button", { type: "button", class: "btn danger-ghost", onclick: async () => { if (!confirm("Cancellare definitivamente le criticità simulate di " + e.id + "? Resta solo il rapporto con i tempi.")) return; const x = await agisci("ese_cancella", { id: e.id }, "Pratiche di prova cancellate."); if (x) disegna(); } }, "Cancella le pratiche di prova") : null,
+      righe.length ? el("button", { type: "button", class: "btn ghost", onclick: csv }, "Esporta i tempi (CSV)") : null,
+      el("button", { type: "button", class: "btn primary", onclick: stampa }, es ? "Scarica il rapporto (PDF)" : "Stampa il riepilogo (PDF)")));
+  }
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  return { render, avvia, carica, aggiornaBarra, nonLette, get dati() { return D; }, reset() { D = null; modo = ""; sel = ""; aggiornaBarra(); } };
+}
+</script>
+<script>const LOGO_BIANCO = "data:image/png;base64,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"; window.APP_VER = "2.6.0";</script>
+<script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
+   A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
+   creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
+function creaAccesso(o) {
+  "use strict";
+  const el = o.el;
+  const SV = {
+    ok: '<path d="M20 6 9 17l-5-5"/>',
+    scudo: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  };
+  const ic = (n, cls) => { const s = document.createElement("span"); s.className = cls; s.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SV[n]}</svg>`; return s; };
+  const sx = el("div", { class: "pga-sx" },
+    el("div", { class: "pga-marchio" },
+      el("img", { src: o.logo, alt: "Comitato Territoriale Lavagnola – Santuario, Montemoro – Cantagalletto, Marmorassi e zone collinari", width: 347, height: 270 }),
+      o.etichetta ? el("span", { class: "pga-tag" }, o.etichetta) : null),
+    el("div", { class: "pga-mid" },
+      el("h1", {}, o.titolo),
+      el("p", { class: "pga-intro" }, o.intro),
+      el("ul", { class: "pga-punti" }, (o.punti || []).map(p => el("li", {}, ic("ok", "pga-ok"), el("span", {}, p))))),
+    el("p", { class: "pga-priv" }, ic("scudo", "pga-sc"), el("span", {}, o.privacy)));
+  const dx = el("div", { class: "pga-dx" },
+    el("div", { class: "pga-card" }, ...(o.scheda || [])),
+    o.piede ? el("p", { class: "pga-piede" }, o.piede) : null);
+  const box = el("div", { class: "pga", id: o.id || "accesso", role: "dialog", "aria-modal": "true", "aria-label": o.titolo }, sx, dx);
+  document.body.classList.add("pga-aperto");
+  box.chiudi = () => { box.remove(); if (!document.querySelector(".pga")) document.body.classList.remove("pga-aperto"); };
+  return box;
+}
+/* blocchi ricorrenti della scheda */
+creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.className = "pga-sc"; s.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>'; return el("p", { class: "pga-info" }, s, el("span", {}, testo)); };
+</script>
 <script>"use strict";
 (function () {
   const { $, el, toast, fmtDate, slug, b64ToBytes } = UI;
@@ -4112,7 +4830,7 @@ function creaPrivacy(G) {
 
   /* ============================================================ stato */
   let S = { settings: {}, items: [], outbox: [], seen: [], lastSync: null, online: navigator.onLine, view: "cittadini", filters: { type: "", stato: "", q: "", origine: "" }, lists: [] };
-  let pollTimer = null, syncing = false, PRIV = null;
+  let pollTimer = null, syncing = false, PRIV = null, EVT = null;
 
   async function loadState() {
     S.settings = (await DB.get("settings")) || (window.DEMO_SETTINGS ? JSON.parse(JSON.stringify(window.DEMO_SETTINGS)) : {});
@@ -4294,6 +5012,50 @@ function creaPrivacy(G) {
     const op = $("#operatore"); if (op) op.textContent = S.settings.operatore ? S.settings.operatore.nome + (S.settings.operatore.ruolo ? " · " + S.settings.operatore.ruolo : "") + (S.settings.operatore.permessi && !S.settings.operatore.permessi.coordinatore && Object.values(S.settings.operatore.permessi.interni || {}).some(Boolean) ? " (autorizzato)" : "") : "";
   }
 
+  /* ============================================================ pagina di accesso (2.5.1) */
+  function renderAccesso() {
+    if (document.getElementById("accesso")) return;
+    const apiIn = el("input", { type: "url", id: "s_api", placeholder: "https://script.google.com/macros/s/…/exec", value: S.settings.api || "", autocomplete: "off" });
+    const keyIn = el("input", { type: "password", id: "s_key", placeholder: "CT-…", autocomplete: "off" });
+    const eye = el("button", { type: "button", class: "pga-occhio", "aria-label": "Mostra la chiave", onclick: () => { keyIn.type = keyIn.type === "password" ? "text" : "password"; eye.textContent = keyIn.type === "password" ? "Mostra" : "Nascondi"; } }, "Mostra");
+    const entra = el("button", { type: "submit", class: "btn primary pga-entra", id: "s_connect" }, "Entra nel gestionale →");
+    let box = null;
+    const form = el("form", { class: "pga-form", onsubmit: async (ev) => {
+      ev.preventDefault();
+      const a = apiIn.value.trim(), k = keyIn.value.trim();
+      if (!a) { toast("Manca l'indirizzo dell'archivio: lo ricevi dal Coordinatore insieme alla chiave.", "warn"); apiIn.focus(); return; }
+      if (!k) { toast("Inserisci la tua chiave personale.", "warn"); keyIn.focus(); return; }
+      S.settings.api = a; S.settings.key = k; entra.disabled = true;
+      try {
+        const r = await api("whoami"); S.settings.operatore = r.operatore; S.settings.foglio = r.foglio; S.settings.locale = false; S.settings.started = true;
+        await DB.set("settings", S.settings); S.online = true; box.chiudi();
+        toast("Collegato come " + r.operatore.nome + ".", "ok"); EVT.reset(); renderHome();
+        if (r.istruzioni) PRIV.istruzioni(r.istruzioni); else sync(); startPoll(); EVT.avvia();
+      } catch (e) { S.settings.key = ""; S.settings.operatore = null; toast(e.message, "warn"); }
+      finally { entra.disabled = false; }
+    } },
+      el("h2", {}, "Accedi"),
+      el("p", { class: "pga-lead" }, "Usa la chiave personale che ti hanno rilasciato i Coordinatori. È nominativa: non condividerla con nessuno, nemmeno con gli altri componenti del Direttivo."),
+      S.settings.api ? el("details", {}, el("summary", {}, "Indirizzo dell'archivio"), el("p", { class: "pga-hint" }, "È già impostato: cambialo solo se te lo chiede un Coordinatore."), apiIn)
+        : [el("label", { class: "pga-lab", for: "s_api" }, "Indirizzo dell'archivio"), apiIn, el("p", { class: "pga-hint" }, "Lo ricevi dal Coordinatore insieme alla chiave.")],
+      el("label", { class: "pga-lab", for: "s_key" }, "Chiave personale"), el("div", { class: "pga-campo" }, keyIn, eye),
+      el("p", { class: "pga-hint" }, "Chiave smarrita o telefono rubato? Avvisa subito un Coordinatore: la chiave viene disattivata e te ne rilascia una nuova. Resta salvata solo su questo dispositivo."),
+      entra,
+      el("div", { class: "pga-sep" }),
+      creaAccesso.info(el, "Al primo accesso, e a ogni nuova versione, leggi e accetti le istruzioni per chi tratta i dati: finché non le accetti il gestionale resta bloccato."),
+      el("button", { type: "button", class: "pga-locale", id: "s_locale", onclick: async () => {
+        S.settings.api = ""; S.settings.key = ""; S.settings.operatore = null; S.settings.locale = true; S.settings.started = true;
+        await DB.set("settings", S.settings); box.chiudi(); EVT.reset(); renderHome(); toast("Lavori solo su questo dispositivo. Per collegarti all'archivio vai in Impostazioni.", "ok");
+      } }, "Lavora solo su questo dispositivo, senza archivio"));
+    box = creaAccesso({ el, logo: LOGO_BIANCO, etichetta: "Gestionale del Direttivo", titolo: "Gestionale del Comitato",
+      intro: "Accesso riservato al Direttivo e ai referenti autorizzati del Comitato Territoriale Lavagnola – Santuario – Montemoro – Cantagalletto – Marmorassi e zone collinari.",
+      punti: ["Pratiche dei cittadini: segnalazioni, proposte, rifiuti, adesioni e Albo volontari", "Avvisi ai cittadini, documenti interni e comunicazioni del Direttivo", "Modalità criticità: eventi, esercitazioni e rapporti con l'ente"],
+      privacy: "I dati dei cittadini sono riservati: li vede solo chi è autorizzato dai Coordinatori. Ogni accesso resta nel Registro accessi.",
+      scheda: [form], piede: "Gestionale del Comitato · versione " + (window.APP_VER || "") + " · sei un operatore dell'ente? Usa il Portale dell'ente" });
+    document.body.append(box);
+    (S.settings.api ? keyIn : apiIn).focus();
+  }
+
   /* ============================================================ impostazioni / accesso */
   function renderSettings(first) {
     S.view = "settings";
@@ -4313,18 +5075,18 @@ function creaPrivacy(G) {
         el("div", { class: "bottom-actions" },
           el("button", { class: "btn primary", id: "s_connect", onclick: async () => {
             S.settings.api = apiIn.value.trim(); S.settings.key = keyIn.value.trim();
-            try { const r = await api("whoami"); S.settings.operatore = r.operatore; S.settings.foglio = r.foglio; await DB.set("settings", S.settings); S.online = true; toast("Collegato come " + r.operatore.nome + ".", "ok"); renderHome(); if (r.istruzioni) PRIV.istruzioni(r.istruzioni); else sync(); startPoll(); }
+            try { const r = await api("whoami"); S.settings.operatore = r.operatore; S.settings.foglio = r.foglio; S.settings.locale = false; await DB.set("settings", S.settings); S.online = true; toast("Collegato come " + r.operatore.nome + ".", "ok"); EVT.reset(); renderHome(); if (r.istruzioni) PRIV.istruzioni(r.istruzioni); else sync(); startPoll(); EVT.avvia(); }
             catch (e) { toast(e.message, "warn"); }
           } }, "Collega"),
-          el("button", { class: "btn ghost", onclick: async () => { S.settings.api = ""; S.settings.key = ""; S.settings.operatore = null; await DB.set("settings", S.settings); renderHome(); } }, "Lavora solo su questo dispositivo"))),
+          el("button", { class: "btn ghost", onclick: async () => { S.settings.api = ""; S.settings.key = ""; S.settings.operatore = null; S.settings.locale = true; await DB.set("settings", S.settings); EVT.reset(); renderHome(); } }, "Lavora solo su questo dispositivo"))),
       (installEvt || (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone)) && location.protocol === "https:" && !matchMedia("(display-mode: standalone)").matches
         ? el("section", { class: "sec" }, el("h3", {}, "App sul telefono"), el("button", { type: "button", class: "btn", onclick: () => $("#btn-install").click() }, "📲 Installa l'app")) : null,
       window.APP_PWA ? el("p", { class: "mguide" }, el("a", { href: "guida.pdf", target: "_blank", rel: "noopener" }, ic("help"), "Guida all'app")) : null,
-      !first && connected() ? el("section", { class: "sec" }, el("h3", {}, "Esporta in Excel"), el("p", { class: "hint" }, "Scarica tutte le pratiche, un foglio per tipologia (segnalazioni, proposte, rifiuti, verbali…)."), el("button", { type: "button", class: "btn", id: "btn-excel", onclick: () => excelDialog() }, "⬇ Scarica Excel")) : null,
+      !first && connected() && !isEnte() ? el("section", { class: "sec" }, el("h3", {}, "Esporta in Excel"), el("p", { class: "hint" }, "Scarica tutte le pratiche, un foglio per tipologia (segnalazioni, proposte, rifiuti, verbali…)."), el("button", { type: "button", class: "btn", id: "btn-excel", onclick: () => excelDialog() }, "⬇ Scarica Excel")) : null,
       !first && connected() && isCoord() ? el("section", { class: "sec privsec" }, el("h3", {}, "Gestione dei dati personali"),
         el("p", { class: "hint" }, "Accordo di contitolarità, istruzioni agli autorizzati, informativa ai cittadini, registro dei trattamenti, richieste, violazioni, conservazione e registro accessi. Visibile solo ai Coordinatori."),
         el("button", { type: "button", class: "btn primary", id: "btn-privacy", onclick: () => PRIV.apri() }, "Apri la gestione dei dati personali")) : null,
-      !first && connected() ? renderConservaAvvisi() : null,
+      !first && connected() && !isEnte() ? renderConservaAvvisi() : null,
       !first && connected() && isCoord() ? renderFirma() : null,
       !first && connected() && isCoord() ? renderCestino() : null,
       !first && connected() && isCoord() ? renderOperatori() : null,
@@ -4333,7 +5095,7 @@ function creaPrivacy(G) {
           S.settings.desktop = e.target.checked; await DB.set("settings", S.settings);
           if (e.target.checked && "Notification" in window) { try { const p = await Notification.requestPermission(); if (p !== "granted") toast("Il sistema non ha autorizzato gli avvisi: le novità restano nella campanella.", "warn"); } catch (x) { } }
         } }), " Avvisami con le notifiche del telefono o del PC (nuove pratiche, risposte e-mail, firme da apporre, ricevute PEC)")),
-        el("div", { class: "field" }, el("button", { class: "btn", onclick: downloadAll }, "Scarica tutto l'archivio per lavorare senza connessione"),
+        isEnte() ? null : el("div", { class: "field" }, el("button", { class: "btn", onclick: downloadAll }, "Scarica tutto l'archivio per lavorare senza connessione"),
           el("p", { class: "hint" }, "Copia su questo dispositivo i dati di tutte le pratiche (gli allegati si scaricano quando li apri).")),
         el("div", { class: "field" }, el("button", { class: "btn ghost", onclick: async () => {
           if (S.outbox.length) { toast("Ci sono modifiche non ancora inviate: sincronizza prima di cancellare.", "warn"); return; }
@@ -4742,6 +5504,10 @@ function creaPrivacy(G) {
         el("thead", {}, el("tr", {}, el("th", {}, "Operatore"), el("th", {}, "Ruolo"), tipi.map(k => el("th", {}, r.tipi[k])), el("th", {}, "Ultimo accesso"))),
         el("tbody", {}, r.operatori.map(o => {
           const coord = o.permessi.coordinatore;
+          if (o.ente) return el("tr", { class: o.attivo ? "ente" : "off" }, el("td", { "data-l": "Operatore" }, el("b", {}, o.nome), o.attivo ? "" : " (chiave revocata)"), el("td", { "data-l": "Ruolo" }, o.ruolo || "—"),
+            el("td", { colspan: tipi.length, "data-l": "Accesso" }, el("span", { class: "hint" }, "Solo eventi e criticità · "), el("label", { class: "opt single" }, el("input", { type: "checkbox", checked: !!o.apertura, disabled: !o.attivo, "aria-label": "Apertura eventi – " + o.nome,
+              onchange: async (e) => { try { await api("ente_aut", { riga: o.riga, apertura: e.target.checked }); toast(o.nome + (e.target.checked ? " può aprire eventi ed esercitazioni." : " non può più aprire eventi."), "ok"); } catch (x) { toast(x.message, "warn"); e.target.checked = !e.target.checked; } } }), " può aprire eventi ed esercitazioni")),
+            el("td", { "data-l": "Ultimo accesso" }, o.ultimo || "—"));
           const boxes = tipi.map(k => el("td", { "data-l": r.tipi[k] }, el("label", { class: "opt single" }, el("input", { type: "checkbox", checked: !!o.permessi.interni[k], disabled: coord || !o.attivo, "aria-label": r.tipi[k] + " – " + o.nome,
             onchange: async () => {
               const sel = [...boxes.map(td => td.querySelector("input"))].map((x, i) => x.checked ? tipi[i] : null).filter(Boolean);
@@ -4771,13 +5537,15 @@ function creaPrivacy(G) {
 
   async function renderHome() {
     S.view = S.view === "settings" || S.view === "record" || S.view === "privacy" ? (S.lastTab || "cittadini") : S.view;
+    if (isEnte()) S.view = "eventi";                                   // operatore dell'ente: solo eventi e criticità
     S.lastTab = S.view;
     const main = $("#main"); main.innerHTML = ""; main.className = "wide";
     if (isM()) {
-      if (!["cittadini", "direttivo", "interni", "mappa", "avvisi"].includes(S.view)) { S.view = "cittadini"; S.lastTab = "cittadini"; }
+      if (!["cittadini", "direttivo", "interni", "mappa", "avvisi", "eventi"].includes(S.view)) { S.view = "cittadini"; S.lastTab = "cittadini"; }
       mChrome(); main.className = "mmain";
       if (!connected()) main.append(el("p", { class: "box" }, "Stai lavorando solo su questo dispositivo. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati")));
       if (S.view === "interni") await mInterni(main);
+      else if (S.view === "eventi") await EVT.render(main);
       else if (S.view === "avvisi") await renderAvvisi(main);
       else if (S.view === "direttivo") await renderDirettivo(main);
       else if (S.view === "mappa") { main.append(el("div", { class: "mtitle" }, el("h2", {}, "Mappa"), el("span", {}, "Comunicazioni con il punto indicato"))); renderMappa(main); }
@@ -4791,10 +5559,11 @@ function creaPrivacy(G) {
       interni: ["Documenti interni", "Verbali dell'Assemblea e del Direttivo, resoconti dei Tavoli tematici, schede progetto e patti di collaborazione."],
       mappa: ["Mappa", "Pratiche con il punto indicato sulla mappa."],
       avvisi: ["Avvisi ai cittadini", "Avvisi del Comitato che compaiono nella pagina «Avvisi» dell'App Cittadino."],
+      eventi: ["Eventi e criticità", ""],
       cartaceo: ["Modulo cartaceo", "Moduli consegnati su carta al punto di ascolto o ricevuti per e-mail, da ricopiare nell'archivio."] }[S.view] || ["", ""];
     const col = el("div", { class: "gcol" }), rcol = S.view === "cittadini" ? colonnaDestra() : null;
     main.append(el("div", { class: "gwrap" + (rcol ? " has-r" : "") }, col, rcol));
-    col.append(el("div", { class: "phead" }, el("h1", {}, PH[0]), el("p", {}, PH[1])));
+    if (S.view !== "eventi") col.append(el("div", { class: "phead" }, el("h1", {}, PH[0]), el("p", {}, PH[1])));
     if (S.view === "cittadini" || S.view === "avvisi") col.append(bannerSportello());
     if (!connected()) col.append(el("p", { class: "box" }, "Stai lavorando solo su questo dispositivo: i documenti interni restano qui finché non ti colleghi all'archivio. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati")));
     if (S.view === "cittadini") renderCittadini(col);
@@ -4802,6 +5571,7 @@ function creaPrivacy(G) {
     else if (S.view === "mappa") renderMappa(col);
     else if (S.view === "direttivo") await renderDirettivo(col);
     else if (S.view === "avvisi") await renderAvvisi(col);
+    else if (S.view === "eventi") await EVT.render(col);
     else renderCartaceo(col);
   }
 
@@ -5027,14 +5797,14 @@ function creaPrivacy(G) {
     tit.focus();
   }
   /* menu laterale del PC (voci di menu della grafica Figma) */
-  const VOCI = [["cittadini", "Pratiche dei cittadini", "inbox"], ["direttivo", "Comunicazioni del Direttivo", "send"], ["interni", "Documenti interni", "file"], ["avvisi", "Avvisi ai cittadini", "megafono"], ["mappa", "Mappa", "map"], ["cartaceo", "Modulo cartaceo", "pen"]];
+  const VOCI = [["cittadini", "Pratiche dei cittadini", "inbox"], ["direttivo", "Comunicazioni del Direttivo", "send"], ["interni", "Documenti interni", "file"], ["avvisi", "Avvisi ai cittadini", "megafono"], ["mappa", "Mappa", "map"], ["cartaceo", "Modulo cartaceo", "pen"], ["eventi", "Eventi e criticità", "allerta"]];
   function sideNav() {
     const nav = $("#snav"); if (!nav) return; nav.innerHTML = "";
-    const cnt = { cittadini: S.items.filter(i => i.stato === "Nuovo").length, interni: S.items.filter(i => daFirmare(i) && !FORMS[i.type]?.uscita).length, direttivo: S.items.filter(i => daFirmare(i) && FORMS[i.type]?.uscita).length };
+    const cnt = { eventi: EVT ? EVT.nonLette() : 0, cittadini: S.items.filter(i => i.stato === "Nuovo").length, interni: S.items.filter(i => daFirmare(i) && !FORMS[i.type]?.uscita).length, direttivo: S.items.filter(i => daFirmare(i) && FORMS[i.type]?.uscita).length };
     const att = ["record", "settings"].includes(S.view) ? (S.view === "settings" ? "" : S.lastTab) : S.view;
-    VOCI.forEach(([k, l, icn]) => nav.append(el("button", { class: "tab" + (att === k ? " on" : ""), type: "button", role: "tab", "aria-selected": att === k ? "true" : "false",
+    VOCI.filter(([k]) => !isEnte() || k === "eventi").forEach(([k, l, icn]) => nav.append(el("button", { class: "tab" + (att === k ? " on" : ""), type: "button", role: "tab", "aria-selected": att === k ? "true" : "false",
       onclick: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; S.view = k; S.lastTab = k; S.filters.type = ""; renderHome(); } }, svgI(icn, 20), el("span", { class: "tl" }, l),
-      cnt[k] ? el("span", { class: "badge new", title: k === "cittadini" ? "Nuove da vedere" : "Da firmare" }, String(cnt[k])) : null)));
+      cnt[k] ? el("span", { class: "badge new", title: k === "cittadini" ? "Nuove da vedere" : k === "eventi" ? "Criticità non lette" : "Da firmare" }, String(cnt[k])) : null)));
     const set = $("#btn-settings"); if (set) set.classList.toggle("on", S.view === "settings" || S.view === "privacy");
   }
   /* colonna destra (oltre 1380 px): avvisi della campanella */
@@ -5178,6 +5948,7 @@ function creaPrivacy(G) {
   const permessi = () => S.settings.operatore?.permessi;
   const puoInterno = (type) => { if (!connected()) return true; const p = permessi(); return !p || !!(p.interni || {})[type]; };
   const isCoord = () => !!permessi()?.coordinatore;
+  const isEnte = () => !!permessi()?.ente;
   const statiOf = (F) => STATI[F.stati || F.group];
 
   async function renderInterni(main) {
@@ -5813,6 +6584,7 @@ function creaPrivacy(G) {
   const isM = () => matchMedia("(max-width:700px)").matches;
   /* icone a linea della grafica Figma (stesso stile delle «Icona/…» del file) */
   const SVGP = {
+    foto: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>', 
     inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
     send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
     file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
@@ -5857,7 +6629,9 @@ function creaPrivacy(G) {
   const ddmm = (r) => { const m = String(r || "").match(/^(\d\d)\/(\d\d)/); return m ? m[1] + "/" + m[2] : ""; };
 
   function mChrome() {
-    const m = isM(); document.body.classList.toggle("m", m);
+    const m = isM(); document.body.classList.toggle("m", m); document.body.classList.toggle("ente", isEnte());
+    const tg = document.querySelector(".side-brand .app-tag"); if (tg) tg.textContent = isEnte() ? "Accesso dell'ente" : "Gestionale del Direttivo";
+    const be = $("#mnav-badge4"), ne = EVT ? EVT.nonLette() : 0; if (be) { be.textContent = ne; be.hidden = !ne; }
     document.body.classList.toggle("m-full", m && (S.view === "record"));
     if (!m) return;
     const nNew = S.items.filter(i => i.stato === "Nuovo").length;
@@ -6119,9 +6893,13 @@ function creaPrivacy(G) {
     window.addEventListener("offline", () => { S.online = false; status(); });
     try { await loadState(); } catch (e) { toast("Archivio locale del browser non disponibile: " + e.message, "warn"); }
     status();
-    if (!S.settings.api && !S.settings.started) { S.settings.started = true; DB.set("settings", S.settings); renderSettings(true); }
-    else { renderHome(); if (connected()) { sync({ quiet: true }); startPoll(); } }
+    /* 2.5.1: chi non è collegato e non ha scelto di lavorare solo sul dispositivo vede la pagina di accesso */
+    if (S.settings.locale === undefined) S.settings.locale = !!(S.settings.started && !S.settings.api);
+    renderHome();
+    if (connected()) { sync({ quiet: true }); startPoll(); EVT.avvia(); }
+    else if (!S.settings.locale) renderAccesso();
   });
+  EVT = creaEventi({ el, toast, api, isM, svgI, S, connected, GEO: UI.GEO, renderHome: () => renderHome(), dopo: () => { sideNav(); mChrome(); }, vai: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; S.view = "eventi"; S.lastTab = "eventi"; renderHome(); } });
   PRIV = creaPrivacy({ el, toast, api, isCoord, isM, svgI, iniziali, renderHome, renderSettings, sync, S, mChrome, sideNav, saveFile });
   window.__gest = { get S() { return S; }, DB, sync, PRIV };
 })();

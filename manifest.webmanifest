@@ -1,14 +1,14 @@
 {
- "name": "Gestionale del Comitato Territoriale Lavagnola",
- "short_name": "CT Lavagnola",
- "description": "Gestionale riservato al Consiglio Direttivo del Comitato Territoriale Lavagnola e limitrofi",
+ "name": "Gestionale del Comitato",
+ "short_name": "Gestionale",
+ "description": "Gestionale riservato al Consiglio Direttivo di un Comitato di quartiere: i dati del Comitato arrivano dal suo archivio dopo l'accesso",
  "lang": "it",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#f6f5f3",
- "theme_color": "#8b1e1e",
+ "theme_color": "#1f3a68",
  "icons": [
   {
    "src": "icon-192.png",

@@ -2006,6 +2006,13 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 
 /* 2.11.3 tessere: logo bianco su sfondo trasparente (dal marchio) */
 .tes-h img.tes-lb{width:58px;height:46px;background:none;padding:0;border-radius:0;object-fit:contain}
+
+/* 2.11.4 intestazione del resoconto / scheda: solo i loghi del Comitato e del Tavolo, affiancati */
+.int-tav{flex-direction:row!important;align-items:center;justify-content:center;gap:28px;padding:12px 18px}
+.int-tav .it-lc{height:76px;width:auto;max-width:44%;object-fit:contain}
+.int-tav .it-lt{height:64px;width:64px;object-fit:cover;border-radius:14px}
+.int-tav .it-ph{width:64px;height:64px;border-radius:14px;font-size:30px}
+@media (max-width:640px){.int-tav{gap:18px;padding:8px 12px}.int-tav .it-lc{height:54px}.int-tav .it-lt,.int-tav .it-ph{width:46px;height:46px;border-radius:11px;font-size:24px}}
 </style>
 <style>/* ==========================================================================
    2.9.3 – App del Gestionale sul telefono: grafica rivista
@@ -3471,14 +3478,12 @@ const PDFGEN = (function () {
     // ---- intestazione
     newPage();
     const lw = PE ? 44 : 78, lh = logo ? lw * logo.height / logo.width : 0;
-    if (logo) page.drawImage(logo, { x: (PW - lw) / 2, y: y - lh, width: lw, height: lh });
-    if (logoTav) {                                             // Tavolo: in alto a destra, più piccolo, con la didascalia
-      const tw = 44, th = tw * logoTav.height / logoTav.width, tx = PW - MR - tw;
-      page.drawImage(logoTav, { x: tx, y: y - th, width: tw, height: th });
-      const cap = wrap("Tavolo tematico " + (opts.nomeTavolo || ""), I, 7.5, 96);
-      cap.forEach((l, k) => text(l, PW - MR - I.widthOfTextAtSize(l, 7.5), y - th - 10 - k * 9, I, 7.5, GRAY));
-      if (!logo) y -= th + 10 + cap.length * 9;
-    }
+    if (logoTav) {                                             // 2.11.4 Comitato e Tavolo affiancati al centro, senza testo
+      const tw = 52, th = tw * logoTav.height / logoTav.width, gap = 26, tot = (logo ? lw + gap : 0) + tw, x0 = (PW - tot) / 2;
+      if (logo) page.drawImage(logo, { x: x0, y: y - lh, width: lw, height: lh });
+      page.drawImage(logoTav, { x: x0 + (logo ? lw + gap : 0), y: y - (logo ? (lh + th) / 2 : th), width: tw, height: th });
+      if (!logo) y -= th - lh;
+    } else if (logo) page.drawImage(logo, { x: (PW - lw) / 2, y: y - lh, width: lw, height: lh });
     if (PE) {                                                  // nome del Comune (serif, grande) e titolo del modulo comunale
       y -= lh + 22; center(safe(PE.nome, B), y, B, 17); y -= 20;
       for (const l of wrap(PE.titolo || F.title, R, 9.5, W - 60)) { center(l, y, R, 9.5); y -= 12; }
@@ -7165,13 +7170,14 @@ creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.
   }
   function marchioUsa(m) {
     marchioApplica(m);
-    LOGO_DATA = MARCHIO.logo || ""; LOGO_SIDE = MARCHIO.logoSide || MARCHIO.logo || ""; LOGO_PDF = MARCHIO.logoPdf || ""; LOGO_CREST = MARCHIO.crest || "";
+    LOGO_DATA = MARCHIO.logo || ""; LOGO_SIDE = MARCHIO.logoAppGestionale || MARCHIO.logoSide || MARCHIO.logo || "";   // 2.11.5 logo «App Gestionale» LOGO_PDF = MARCHIO.logoPdf || ""; LOGO_CREST = MARCHIO.crest || "";
     LOGO_STEMMA = MARCHIO.stemma || MARCHIO.crest || ""; LOGO_BIANCO = MARCHIO.logoBianco || "";
     const img = (sel, src) => { const x = document.querySelector(sel); if (x) { x.src = src || ""; x.hidden = !src; } };
     img("#logo", LOGO_DATA); img("#foot-logo", LOGO_CREST); img("#slogo", LOGO_SIDE); img("#mlogo", LOGO_STEMMA);
     const tx = (sel, t) => document.querySelectorAll(sel).forEach(x => { x.textContent = t; });
     tx(".brand-k", MARCHIO.etichetta || "Comitato"); tx(".brand-q", MARCHIO.territorioEsteso || MARCHIO.territorio || ""); tx(".brand-b", (MARCHIO.breve || "Comitato").replace(/^Comitato\s+/i, ""));
     const sl = document.querySelector("#slogo"); if (sl) sl.alt = "Logo del " + MARCHIO.nomeEsteso;
+    document.querySelectorAll(".side-brand .app-tag").forEach(x => { x.style.display = MARCHIO.logoAppGestionale ? "none" : ""; });   // il logo «App Gestionale» lo dice già
     document.title = "Gestionale" + (marchioPresente() ? " – " + MARCHIO.breve : " del Comitato");
   }
   async function marchioAggiorna(ver) {
@@ -8692,12 +8698,9 @@ creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.
       const ih = el("div", { class: "int-tav", id: "int-tav" }); main.append(ih);
       const aggiornaInt = () => { const v = cur.store.values, t = logoTavoloPdf(rec.type, v), sel = (x => typeof x === "string" ? x : ((x && x.sel) || [])[0] || "")(v.tavolo);
         const nome = t.nomeTavolo || (sel === "Altro" ? (v.tavolo_altro || "Nuovo Tavolo") : sel);
-        ih.replaceChildren(
-          el("div", { class: "it-c" }, LOGO_PDF || LOGO_DATA ? el("img", { src: LOGO_PDF || LOGO_DATA, alt: "Logo del " + MARCHIO.nome }) : null,
-            el("span", {}, el("small", {}, MARCHIO.etichetta || "Comitato"), el("b", {}, MARCHIO.nome || "Comitato"), MARCHIO.territorio ? el("em", {}, MARCHIO.territorio) : null)),
-          el("div", { class: "it-t" + (nome ? "" : " vuoto") }, t.logoTavolo ? el("img", { src: t.logoTavolo, alt: "Logo del Tavolo " + nome }) : el("span", { class: "it-ph ms", "aria-hidden": "true" }, "groups"),
-            el("span", {}, el("small", {}, "Tavolo tematico"), el("b", {}, nome || "Scegli il Tavolo qui sotto")),
-            el("span", { class: "it-d" }, rec.type === "scheda" ? "Scheda progetto" : "Resoconto della riunione")));
+        ih.replaceChildren(                                   // 2.11.4 solo i due loghi affiancati: Comitato e Tavolo
+          LOGO_PDF || LOGO_DATA ? el("img", { class: "it-lc", src: LOGO_PDF || LOGO_DATA, alt: "Logo del " + (MARCHIO.nome || "Comitato") }) : null,
+          t.logoTavolo ? el("img", { class: "it-lt", src: t.logoTavolo, alt: "Logo del Tavolo " + nome }) : el("span", { class: "it-ph ms", title: nome ? "Il Tavolo non ha ancora un logo" : "Scegli il Tavolo qui sotto", "aria-hidden": "true" }, "groups"));
       };
       aggiornaInt(); const oc = cur.store.onChange; cur.store.onChange = () => { oc && oc(); aggiornaInt(); };
     }

@@ -2020,6 +2020,17 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 .logo-prot{display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 #slogo,#logo,#foot-logo,#mlogo,.welcome-logo,.int-tav img,.tes-h img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:none}
 @media (max-width:760px){.pga-logoapp{padding:10px;border-radius:18px}.pga-logoapp .logo-prot{width:150px!important;height:150px!important}}
+/* 2.12 risposte dei volontari sotto l'avviso */
+.avv-risp{display:flex;flex-direction:column;gap:6px;background:#f3faf5;border:1px solid #cde9d6;border-radius:10px;padding:10px 12px;margin:6px 0}
+.avv-risp-n{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.avv-risp summary{cursor:pointer;font-weight:600;color:#254ed8;font-size:13px}
+.avv-risp-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}.avv-risp-t th,.avv-risp-t td{text-align:left;padding:5px 8px;border-bottom:1px solid #e3e8e5;vertical-align:top}.avv-risp-t th{font-weight:600;color:#5f5f5f}
+.avv-risp-t td:nth-child(4){white-space:pre-line;min-width:180px}
+
+/* 2.12 caricamento degli allegati */
+.att.att-load{display:flex;align-items:center;gap:12px;background:var(--primary-soft,#EEF2FF);border-color:transparent}
+.att.att-load .spinner{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:var(--primary,#8B1E1E);animation:att-gira .9s linear infinite}
+@keyframes att-gira{to{transform:rotate(360deg)}}
 </style>
 <style>/* ==========================================================================
    2.9.3 – App del Gestionale sul telefono: grafica rivista
@@ -3287,7 +3298,12 @@ const UI = (function () {
     if (!RO) {
       const add = async (files) => {
         const max = opts.maxFiles || 12, maxBytes = (opts.maxMB || 18) * 1048576;
+        /* 2.12 riga «Carico l'allegato…» con la rotellina mentre i file vengono letti e ridotti */
+        const ld = files.length ? el("div", { class: "att att-load", role: "status", "aria-live": "polite" }) : null; let k = 0;
+        if (ld) { list.querySelectorAll(":scope > .empty").forEach(x => x.remove()); list.append(ld); sec.querySelectorAll(".att-buttons .btn").forEach(b => b.disabled = true); }
+        try {
         for (const file of files) {
+          if (ld) { ld.innerHTML = ""; ld.append(el("span", { class: "spinner", "aria-hidden": "true" }), el("div", { class: "att-body" }, el("b", {}, files.length > 1 ? `Carico l'allegato ${++k} di ${files.length}…` : "Carico l'allegato…"), el("div", { class: "hint" }, file.name))); }
           if (store.atts.filter(a => a.local).length >= max) { toast(`Puoi allegare al massimo ${max} file.`, "warn"); break; }
           const base = file.name.replace(/\.[^.]+$/, "");
           try {
@@ -3309,6 +3325,7 @@ const UI = (function () {
           const total = store.atts.reduce((s, a) => s + (a.b64 ? a.b64.length * 0.75 : a.data ? a.data.length * 0.75 : 0), 0);
           if (total > maxBytes) { store.atts.pop(); toast(`Allegati troppo pesanti (massimo ${opts.maxMB || 18} MB in tutto): «${file.name}» non è stato aggiunto.`, "warn"); }
         }
+        } finally { if (ld) { ld.remove(); sec.querySelectorAll(".att-buttons .btn").forEach(b => b.disabled = false); } }
         draw(); store.onChange && store.onChange();
       };
       const photoIn = el("input", { type: "file", accept: "image/*", multiple: true, hidden: true, onchange: async e => { await add([...e.target.files]); e.target.value = ""; } });
@@ -7075,7 +7092,7 @@ const CARTA = (function () {
   return { html, stampa, elenco };
 })();
 </script>
-<script>window.APP_VER = "2.11.6";</script>
+<script>window.APP_VER = "2.12.0";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -8130,7 +8147,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   let spoCarica = null;
   function bannerSportello() {
     const box = el("section", { class: "spo-g", "aria-label": "Sportello del Comitato" });
-    if (S.avvisi === undefined && connected() && !spoCarica) spoCarica = apiC("avvisi_list").then(r => { S.avvisi = r.avvisi || []; S.avvisiPuoi = !!r.puoi; S.avvisiConserva = r.conserva; })
+    if (S.avvisi === undefined && connected() && !spoCarica) spoCarica = apiC("avvisi_list").then(r => { S.avvisi = r.avvisi || []; S.avvisiPuoi = !!r.puoi; S.avvisiConserva = r.conserva; S.avvisiDir = r.direttivo || S.avvisiDir || []; })
       .catch(() => { }).finally(() => { spoCarica = null; document.querySelectorAll(".spo-g").forEach(b => b.replaceWith(bannerSportello())); });
     const T = sportelliG(4), s0 = T[0]; if (!s0) return box;
     const Mai = (t) => t.replace(/^./, c => c.toUpperCase()), ora = (x) => "ore " + (x.ora || "17–18");
@@ -8193,7 +8210,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     const w = el("div", { class: "avv" }); box.append(w);
     w.append(el("p", { class: "muted" }, "Caricamento…"));
     let r; try { r = await apiC("avvisi_list"); } catch (e) { w.innerHTML = ""; w.append(el("p", { class: "box warnbox" }, "Avvisi non disponibili: " + (e.message || e))); return; }
-    S.avvisi = r.avvisi || []; S.avvisiPuoi = !!r.puoi; S.avvisiConserva = r.conserva;
+    S.avvisi = r.avvisi || []; S.avvisiPuoi = !!r.puoi; S.avvisiConserva = r.conserva; S.avvisiDir = r.direttivo || S.avvisiDir || [];
     if (r.eliminati) toast(`${r.eliminati} avvisi vecchi cancellati dall'archivio (conservazione: ${conservaTesto(r.conserva)}).`, "ok");
     disegnaAvvisi(w);
   }
@@ -8218,6 +8235,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         el("div", { class: "avv-top" }, el("span", { class: "avv-occ" }, a.tipo.toUpperCase() + (a.dal ? " · dal " + dIt(a.dal) : "")), a.per === "volontari" ? el("span", { class: "avv-st vol" }, "Solo volontari dell'Albo") : null, a.evidenza ? el("span", { class: "avv-st info" }, "In evidenza") : null, el("span", { class: "avv-st " + sc }, sl)),
         el("h3", {}, a.titolo), a.per === "volontari" && a.att ? el("div", { class: "avv-att" }, attRighe(a.att).map(([k, x]) => el("span", {}, el("b", {}, k + ": "), x))) : null, a.chiuso ? el("p", { class: "avv-chiuso" }, a.spostato ? `Sportello di ${giornoLungo(a.chiuso)} spostato a ${giornoLungo(a.spostato)}, ore ${a.ora || "17–18"}: il banner dello sportello lo mostra` : "Sportello chiuso " + giornoLungo(a.chiuso) + ": il banner dello sportello nell'app lo mostra") : null,
         a.testo ? el("p", { class: "avv-txt" }, a.testo) : null,
+        a.per === "volontari" && a.risp ? rispVolontari(a) : null,
         (a.foto || []).length ? el("div", { class: "avv-fotos" }, avvFotoNorm(a.foto).map(f => avvFotoImg(f))) : null,
         a.link ? el("a", { href: a.link, target: "_blank", rel: "noopener", class: "small" }, a.link) : null,
         el("p", { class: "avv-meta" }, (a.al ? "Visibile fino al " + dIt(a.al) : "Senza scadenza") + " · " + a.id + " · " + (a.aggDa ? "aggiornato da " + a.aggDa : "scritto da " + a.da)),
@@ -8232,13 +8250,28 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       toast(a.stato === "Pubblicato" ? (a.dal && a.dal > UI.today() ? `Avviso programmato: i cittadini lo vedranno dal ${dIt(a.dal)}.` : "Avviso pubblicato: i cittadini lo vedono alla prossima apertura dell'app.") : "Avviso salvato come bozza: i cittadini non lo vedono.", "ok");
       disegnaAvvisi(w); } catch (e) { toast(e.message || String(e), "warn"); }
   }
+  /* 2.12 risposte dei volontari dall'App Cittadino (con la tessera) e componenti del Direttivo che partecipano */
+  function rispVolontari(a) {
+    const r = a.risp, c = r.conta || {}, att = !!(a.att && a.att.data), R = r.risposte;
+    const pill = (t, k) => el("span", { class: "avv-st " + k }, t);
+    const box = el("div", { class: "avv-risp" }, el("div", { class: "avv-risp-n" }, el("b", {}, "Risposte dei volontari: "),
+      att ? [pill(c.si + " partecipano", "ok"), pill(c.forse + " forse", "warn"), pill(c.no + " non possono", "off")] : null, c.msg ? pill(c.msg + " messaggi", "info") : null,
+      !att && !c.msg ? el("span", { class: "muted" }, "nessuna") : null),
+      (r.direttivo || []).length ? el("small", { class: "muted" }, "Dal Direttivo partecipano: " + r.direttivo.join(", ")) : null);
+    if (R && R.length) box.append(el("details", {}, el("summary", {}, `Vedi le risposte (${R.length})`),
+      el("div", { class: "tbl-wrap" }, el("table", { class: "avv-risp-t" }, el("thead", {}, el("tr", {}, el("th", {}, "Volontario"), el("th", {}, "Tessera"), el("th", {}, "Partecipa"), el("th", {}, "Messaggio"), el("th", {}, "Aggiornata"))),
+        el("tbody", {}, R.map(x => el("tr", {}, el("td", {}, x.nome), el("td", {}, x.tessera), el("td", {}, x.disp || "—"), el("td", {}, x.testo || ""), el("td", {}, x.agg))))))));
+    else if (!R && (c.si + c.forse + c.no + c.msg)) box.append(el("small", { class: "muted" }, "Nomi e messaggi li vedono i Coordinatori, il Segretario e i referenti dell'attività."));
+    return box;
+  }
   function attRighe(t) {
     const g = t.data ? new Date(t.data + "T12:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) : "";
-    return [["Quando", [g, t.inizio ? "dalle " + t.inizio + (t.fine ? " alle " + t.fine : "") : ""].filter(Boolean).join(", ")], ["Ritrovo", t.ritrovo], ["Cosa portare", t.portare], ["Referente", t.referente], ["Servono", +t.posti ? t.posti + " volontari" : ""], ["Ambito", t.ambito]].filter(x => x[1]);
+    return [["Quando", [g, t.inizio ? "dalle " + t.inizio + (t.fine ? " alle " + t.fine : "") : ""].filter(Boolean).join(", ")], ["Ritrovo", t.ritrovo], ["Cosa portare", t.portare], ["Referenti", (t.referenti && t.referenti.length ? t.referenti.join(" e ") : t.referente)], ["Servono", +t.posti ? t.posti + " volontari" : ""], ["Ambito", t.ambito]].filter(x => x[1]);
   }
   function editorAvviso(w, a) {
     const v = { tipo: "Comitato", titolo: "", testo: "", link: "", dal: UI.today(), al: "", evidenza: false, chiuso: "", spostato: "", ora: "", per: "tutti", ...a }; v.foto = avvFotoNorm(v.foto);
     v.att = { data: "", inizio: "", fine: "", ritrovo: "", portare: "", referente: "", posti: "", ambito: "", ...(a.att || {}) };
+    v.att.referenti = (v.att.referenti || []).slice();
     let modoSpo = v._modo || (v.spostato ? "sposta" : "chiudi"); delete v._modo;
     const anteprima = el("div", { class: "avv-prev" });
     const ridisegna = () => { anteprima.innerHTML = ""; anteprima.append(el("small", { class: "avv-occ c" }, (v.per === "volontari" ? "SOLO VOLONTARI · " : "") + v.tipo.toUpperCase() + (v.dal ? " · dal " + dIt(v.dal) : "")), el("b", {}, v.titolo || "Titolo dell'avviso"), el("span", { class: "avv-prev-t" }, v.testo || "Testo dell'avviso"));
@@ -8294,13 +8327,24 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     /* 2.9.2 destinatari: tutti i cittadini (pagina Avvisi) o solo i volontari dell'Albo (pagina «Volontari» dell'App Cittadino) */
     const optAmb = (() => { try { for (const sc of FORMS.albo.sections) for (const x of sc.fields) if (x.id === "attivita") return x.opts; } catch (e) { } return []; })();
     const ai = (k, attr) => el("input", { id: "avv_att_" + k, value: v.att[k] || "", ...attr, oninput: e => { v.att[k] = e.target.value; if (k === "data" && v.att.data && (!v.al || v.al < v.att.data)) { v.al = v.att.data; alInp.value = v.al; } ridisegna(); } });
+    /* 2.12 referenti dell'attività: 1 o 2 componenti del Direttivo (dall'App Direttivo possono aggiungersi o togliersi) */
+    const refBox = el("div", { class: "avv-campo", id: "avv_refbox" });
+    const disegnaRef = () => { refBox.innerHTML = ""; const D = [...new Set([...(S.avvisiDir || []), ...v.att.referenti])];
+      refBox.append(el("span", { class: "lab" }, "Referenti dell'attività (almeno 1, al massimo 2, del Direttivo)"),
+        el("div", { class: "avv-tipi", role: "group", "aria-label": "Referenti" }, D.map(n => { const on = v.att.referenti.includes(n);
+          return el("button", { type: "button", class: "avv-f" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", onclick: () => {
+            if (on) v.att.referenti = v.att.referenti.filter(x => x !== n); else { if (v.att.referenti.length >= 2) { toast("Al massimo 2 referenti: togli prima uno dei due.", "warn"); return; } v.att.referenti.push(n); }
+            v.att.referente = v.att.referenti.join(" e "); disegnaRef(); ridisegna(); } }, n); })),
+        el("small", { class: "muted" }, D.length ? "Il nome dei referenti compare nell'avviso ai volontari. Dall'App Direttivo i componenti possono aggiungersi (fino a 2) o togliersi se resta un altro referente." : "Nessun componente del Direttivo trovato: controlla il foglio Operatori.")); };
+    disegnaRef();
     const boxAtt = el("div", { class: "avv-campo avv-chbox", id: "avv_attbox" }, el("span", { class: "lab" }, "Attività dei volontari (facoltativo: per un avviso generico ai volontari lascia vuoto)"),
       el("div", { class: "avv-date" }, campo("Giorno", ai("data", { type: "date", min: UI.today() })), campo("Dalle", ai("inizio", { type: "time" })), campo("Alle", ai("fine", { type: "time" }))),
       campo("Ritrovo", ai("ritrovo", { type: "text", maxlength: 140, placeholder: "es. " + (MARCHIO.esempioLuogo || "piazza della chiesa") })),
       campo("Cosa portare", ai("portare", { type: "text", maxlength: 200, placeholder: "es. guanti, scarpe chiuse, acqua" })),
-      el("div", { class: "avv-date" }, campo("Referente", ai("referente", { type: "text", maxlength: 80, placeholder: "es. Coordinatore del Comitato" })), campo("Volontari che servono", ai("posti", { type: "number", min: 0, max: 999 })),
+      refBox,
+      el("div", { class: "avv-date" }, campo("Volontari che servono", ai("posti", { type: "number", min: 0, max: 999 })),
         campo("Ambito", el("select", { id: "avv_att_ambito", onchange: e => { v.att.ambito = e.target.value; ridisegna(); } }, [""].concat(optAmb).map(o => el("option", { value: o, selected: o === v.att.ambito ? "selected" : null }, o || "—"))))),
-      el("small", { class: "muted" }, "L'avviso resta visibile fino al giorno dell'attività. I volontari possono aggiungerla al calendario del telefono e rispondere al Comitato per e-mail. Come referente indica un ruolo o il nome di battesimo, non un numero personale."));
+      el("small", { class: "muted" }, "L'avviso resta visibile fino al giorno dell'attività. I volontari con la tessera rispondono dall'App Cittadino (partecipo, forse, non posso e un messaggio): le risposte compaiono sotto l'avviso e le vedono anche i referenti nell'App Direttivo."));
     boxAtt.hidden = v.per !== "volontari";
     const perBox = el("div", { class: "avv-tipi", role: "radiogroup", "aria-label": "Per chi è l'avviso" }, [["tutti", "Tutti i cittadini"], ["volontari", "Solo i volontari dell'Albo"]].map(([k, l]) =>
       el("button", { type: "button", id: "avv_per_" + k, class: "avv-f" + (v.per === k ? " on" : ""), "aria-pressed": v.per === k ? "true" : "false", onclick: (e) => { v.per = k;
@@ -8320,7 +8364,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       el("label", { class: "avv-ck" }, el("input", { type: "checkbox", id: "avv_evid", checked: !!v.evidenza, onchange: e => { v.evidenza = e.target.checked; } }), "In evidenza: resta in cima alla lista dei cittadini"),
       el("div", { class: "lab" }, "Anteprima nell'App Cittadino"), anteprima,
       el("div", { class: "avv-az" },
-        el("button", { type: "button", class: "btn primary", id: "avv_pubblica", onclick: () => { if (v.chiuso && modoSpo === "sposta" && !v.spostato) { toast("Scegli la nuova data dello sportello.", "warn"); spoData.focus(); return; } salvaAvviso(w, { ...v, stato: "Pubblicato" }); } }, v.per === "volontari" ? "Pubblica per i volontari" : "Pubblica nell'app dei cittadini"),
+        el("button", { type: "button", class: "btn primary", id: "avv_pubblica", onclick: () => { if (v.chiuso && modoSpo === "sposta" && !v.spostato) { toast("Scegli la nuova data dello sportello.", "warn"); spoData.focus(); return; }
+          if (v.per === "volontari" && v.att.data && !v.att.referenti.length) { toast("Scegli almeno un referente dell'attività.", "warn"); refBox.scrollIntoView({ block: "center" }); return; } salvaAvviso(w, { ...v, stato: "Pubblicato" }); } }, v.per === "volontari" ? "Pubblica per i volontari" : "Pubblica nell'app dei cittadini"),
         el("button", { type: "button", class: "btn", id: "avv_bozza", onclick: () => salvaAvviso(w, { ...v, stato: "Bozza" }) }, "Salva come bozza"),
         el("button", { type: "button", class: "link", onclick: () => { avvEd = null; disegnaAvvisi(w); } }, "Annulla")),
       el("p", { class: "hint" }, "Scrivi per tutti i cittadini: niente nomi di persone o dati personali negli avvisi.")));

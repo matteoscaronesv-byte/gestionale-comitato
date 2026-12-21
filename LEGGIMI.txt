@@ -1,31 +1,21 @@
-APP DEL GESTIONALE PER TELEFONO (iPhone e Android)
-==================================================
+GESTIONALE DEL COMITATO 2.11.1 – app per PC e telefono
+======================================================
 
-Questa cartella contiene il Gestionale del Comitato in versione "app installabile" (PWA).
-Per installarla sui telefoni deve essere pubblicata una sola volta su un indirizzo https.
-La pagina non contiene dati: le pratiche restano nell'archivio Google e si vedono solo con la chiave personale.
+App installabile (PWA) per il Consiglio Direttivo di un Comitato di quartiere.
+Il codice è pubblico e NEUTRO: nome, loghi, zone, confini sulla mappa, recapiti, allerta,
+modelli Word di lettera e patto e moduli da stampare stanno nell'archivio del Comitato, non qui.
 
-1) PUBBLICARE LA CARTELLA (una volta, a cura del Coordinatore)
-   Modo più semplice - Netlify (gratuito):
-   - andare su https://app.netlify.com/drop e creare un account gratuito;
-   - trascinare nella pagina l'intera cartella "App telefono";
-   - si ottiene un indirizzo tipo https://nome-scelto.netlify.app (rinominabile in Site settings).
-   In alternativa: GitHub Pages (repository con questi file, Settings > Pages).
-   Per aggiornare l'app in futuro: GitHub > repository > Add file > Upload files > trascinare TUTTI i file
-   di questa cartella (sostituiscono i vecchi) > Commit changes. Dopo 1-2 minuti chiudere e riaprire l'app.
+PUBBLICARE SU GITHUB PAGES (una volta)
+1. Crea un repository (es. «gestionale») e carica TUTTI i file di questa cartella.
+2. Settings › Pages › Branch «main», cartella «/ (root)» › Save.
+3. Indirizzo: https://<utente>.github.io/gestionale/ . Per aggiornare: Upload files › Commit.
 
-2) INSTALLARE SUL TELEFONO (ogni componente del Direttivo)
-   iPhone: aprire l'indirizzo con SAFARI > pulsante Condividi (quadrato con freccia) > "Aggiungi alla schermata Home".
-   Android: aprire l'indirizzo con CHROME > pulsante "Installa l'app" in alto, oppure menu (⋮) > "Installa app".
-   Al primo avvio inserire l'indirizzo dell'archivio (app web di Apps Script) e la propria chiave personale.
+DATI DEL COMITATO (una volta, da chi gestisce l'archivio)
+Consigliato: nel progetto Apps Script dell'archivio, accanto a Code.gs, aggiungi i file
+Marchio.gs e Marchio_*.html (pacchetto riservato) e pubblica una nuova versione dell'app web.
+Le app li ricevono da sole dopo l'accesso: nessuno deve importare nulla.
+(In alternativa resta l'importazione da Impostazioni › Dati del Comitato.)
 
-3) FUNZIONAMENTO
-   - Sul telefono (schermo stretto) l'app usa la grafica dedicata: barra in basso con Pratiche, Interni,
-     Nuova (+), Mappa, Impostazioni; schede a riquadri; stato della pratica a caselle; nuovi moduli a passi.
-     Su tablet in orizzontale e PC resta la grafica completa del gestionale.
-   - Stesse funzioni del gestionale su PC: comunicazioni, segnalazioni del Direttivo, mappa, verbali, PDF.
-   - Senza rete l'app si apre lo stesso e mostra le pratiche già scaricate; le modifiche partono alla prima connessione.
-   - Il PDF generato si apre/scarica con le funzioni del telefono (Condividi, Salva su File).
-   - Gli avvisi di nuovi moduli compaiono quando l'app è aperta; per gli avvisi a app chiusa usare l'e-mail o Telegram del Comitato.
-
-Guida completa: file guida.pdf in questa cartella (si apre anche dall'app: Impostazioni > Guida all'app).
+INSTALLARE
+- PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
+- iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.

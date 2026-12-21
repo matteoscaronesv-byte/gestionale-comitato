@@ -1965,6 +1965,47 @@ body.m .mic-btn.round{width:34px;height:34px;background:transparent}
 #sec-marchio .mar-cur span{display:flex;flex-direction:column;gap:3px;min-width:0}#sec-marchio .mar-cur b{font-size:16px}#sec-marchio .mar-cur small{color:var(--muted,#6b6b6b);font-size:12.5px}
 #sec-marchio .inrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 #sec-marchio input[type=file]{flex:1 1 260px;min-width:0;padding:8px;border:1px dashed var(--line,#d6d2ca);border-radius:12px;background:#fff;font:inherit;font-size:13px}
+
+/* 2.11.1 intestazione del resoconto / scheda di un Tavolo: resta in cima mentre si compila */
+.int-tav{position:sticky;top:0;z-index:6;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line,#e6e2dd);border-radius:16px;overflow:hidden;margin:0 0 16px;box-shadow:0 6px 16px -12px rgba(0,0,0,.35)}
+.int-tav .it-c,.int-tav .it-t{display:flex;align-items:center;gap:12px;padding:10px 16px;min-width:0}
+.int-tav .it-c img{width:56px;height:56px;object-fit:contain;flex:none}
+.int-tav .it-t{background:#faf6f2;border-top:1px solid var(--line,#e6e2dd);flex-wrap:wrap}
+.int-tav .it-t img,.int-tav .it-ph{width:40px;height:40px;object-fit:cover;border-radius:10px;flex:none}
+.int-tav .it-ph{display:flex;align-items:center;justify-content:center;background:#efe9e3;color:#8a8580;font-size:22px}
+.int-tav span:not(.it-ph):not(.it-d){display:flex;flex-direction:column;min-width:0}
+.int-tav small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8580}
+.int-tav .it-c b{font-family:Lora,Georgia,serif;font-size:16px;line-height:1.25}.int-tav em{font-style:normal;font-size:12px;color:#6b6b6b}
+.int-tav .it-t b{font-size:14.5px;overflow-wrap:anywhere}.int-tav .it-t.vuoto b{color:#8a8580;font-weight:500}
+.int-tav .it-d{margin-left:auto;font-size:12px;font-weight:600;color:var(--accent,#8b1e1e)}
+@media (max-width:640px){.int-tav .it-c img{width:44px;height:44px}.int-tav .it-c b{font-size:14.5px}.int-tav em{display:none}.int-tav .it-d{margin-left:0;width:100%}}
+/* 2.11.1 revisione grafica: tabelle larghe scorrono dentro il riquadro; filtri a capo sul telefono; etichette dei confini compatte */
+.tbl-wrap{overflow-x:auto!important;max-width:100%}
+@media (max-width:760px){.mchips{flex-wrap:wrap;overflow:visible}.fchips{flex-wrap:wrap!important;overflow:visible!important}.fchips .fchip{max-width:100%;white-space:normal}}
+.leaflet-tooltip.confini-tt{white-space:normal;max-width:150px;text-align:center;line-height:1.2;font-size:11px}
+@media (max-width:640px){.int-tav{border-radius:14px}.int-tav .it-c,.int-tav .it-t{padding:7px 12px;gap:10px}.int-tav .it-c img{width:38px;height:38px}
+  .int-tav .it-c b{font-size:13.5px}.int-tav .it-t img,.int-tav .it-ph{width:30px;height:30px;border-radius:8px}.int-tav .it-t b{font-size:13.5px}.int-tav small{font-size:9.5px}.int-tav .it-d{display:none}}
+
+/* 2.11.2 intestazione del Comune sul patto di collaborazione */
+.int-ente{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:1px solid var(--line,#e6e2dd);border-radius:16px;padding:18px 20px 16px;margin:0 0 16px}
+.int-ente img{width:48px;height:auto}.int-ente b{font-family:"Times New Roman",Times,Georgia,serif;font-size:24px;line-height:1.2}
+.int-ente span{font-size:12.5px;letter-spacing:.02em;color:#1f1f1f;max-width:560px;line-height:1.4}
+@media (max-width:640px){.int-ente b{font-size:20px}.int-ente span{font-size:11.5px}}
+
+/* 2.11.3 barra in basso del telefono: stesse icone di contorno del menu laterale, tutte allineate su 5 colonne uguali */
+body.m .mnav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end;gap:0;left:10px;right:10px;padding:6px 4px;border-radius:20px}
+body.m .mnav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;height:56px;padding:6px 0 5px;border-radius:14px;font:500 11px/13px "Inter",sans-serif;color:var(--ink);white-space:nowrap}
+body.m .mnav .mnav-i{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:26px;margin:0;background:none!important;box-shadow:none}
+body.m .mnav .mnav-i .si{width:24px;height:24px;display:block}
+body.m .mnav button.on{background:var(--acc);color:#fff}
+body.m .mnav .mnav-b{top:-6px;right:-12px}
+body.m .mnav .fab{color:var(--acc);font-weight:600;overflow:visible}
+body.m .mnav .fab .mnav-i{width:52px;height:52px;margin-top:-26px;margin-bottom:0;border-radius:26px;background:var(--acc)!important;color:#fff;box-shadow:0 4px 12px rgba(139,30,30,.35)}
+body.m .mnav .fab .mnav-i .si{width:28px;height:28px}
+body.m .mnav .fab.on{background:none;color:var(--acc)}
+
+/* 2.11.3 tessere: logo bianco su sfondo trasparente (dal marchio) */
+.tes-h img.tes-lb{width:58px;height:46px;background:none;padding:0;border-radius:0;object-fit:contain}
 </style>
 <style>/* ==========================================================================
    2.9.3 – App del Gestionale sul telefono: grafica rivista
@@ -2245,9 +2286,9 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
 <div id="banner" hidden></div>
 <main id="main"></main>
 <nav class="mnav" id="mnav" aria-label="Navigazione">
-  <button type="button" data-v="cittadini"><span class="mnav-i"><span class="ms" aria-hidden="true">inbox</span><span class="mnav-b" id="mnav-badge" hidden></span></span>Pratiche</button>
-  <button type="button" data-v="direttivo"><span class="mnav-i"><span class="ms" aria-hidden="true">edit_note</span><span class="mnav-b" id="mnav-badge3" hidden></span></span>Direttivo</button>
-  <button type="button" data-v="nuova"><span class="mnav-i"><span class="ms" aria-hidden="true">add</span></span>Nuova</button>
+  <button type="button" data-v="cittadini"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="mnav-b" id="mnav-badge" hidden></span></span>Pratiche</button>
+  <button type="button" data-v="direttivo"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="mnav-b" id="mnav-badge3" hidden></span></span>Direttivo</button>
+  <button type="button" class="fab" data-v="nuova"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>Nuova</button>
   <button type="button" data-v="eventi"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="mnav-b" id="mnav-badge4" hidden></span></span>Eventi</button>
   <button type="button" data-v="menu"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg><span class="mnav-b" id="mnav-badge2" hidden></span></span>Menu</button>
 </nav>
@@ -3395,7 +3436,9 @@ const PDFGEN = (function () {
     const R = await pdf.embedFont(StandardFonts.TimesRoman), B = await pdf.embedFont(StandardFonts.TimesRomanBold), I = await pdf.embedFont(StandardFonts.TimesRomanItalic);
     const LG = typeof LOGO_PDF !== "undefined" && String(LOGO_PDF).startsWith("data:") ? LOGO_PDF : LOGO_DATA;
     const emb = async (du) => { try { return !du || !String(du).startsWith("data:image") ? null : String(du).startsWith("data:image/png") ? await pdf.embedPng(duBytes(du)) : await pdf.embedJpg(duBytes(du)); } catch (e) { return null; } };
-    const logo = await emb(LG || "");                       // 2.11: senza marchio del Comitato il PDF esce senza logo
+    /* 2.11.2 patto di collaborazione: intestazione del Comune (stemma + nome), come il modulo comunale; gli altri documenti restano del Comitato */
+    const PE = (typeof FORMS !== "undefined" && F === FORMS.patto && typeof MARCHIO !== "undefined" && MARCHIO.pattoEnte && MARCHIO.pattoEnte.nome) ? MARCHIO.pattoEnte : null;
+    const logo = await emb(PE ? PE.logo || "" : LG || "");   // 2.11: senza marchio del Comitato il PDF esce senza logo
     const logoTav = await emb(opts.logoTavolo || meta.logoTavolo || "");   // 2.11: logo del Tavolo, secondario rispetto a quello del Comitato
     const PW = 595.28, PH = 841.89, ML = 48, MR = 48, MT = 46, MB = 56, W = PW - ML - MR, LABW = 150;
     const GRAY = rgb(0.38, 0.38, 0.38), LINE = rgb(0.6, 0.6, 0.6), SHADE = rgb(0.955, 0.955, 0.955), HEAD = rgb(0.905, 0.9, 0.9), BOX = rgb(0.95, 0.95, 0.95), ACC = rgb(0.545, 0.118, 0.118);
@@ -3427,7 +3470,7 @@ const PDFGEN = (function () {
 
     // ---- intestazione
     newPage();
-    const lw = 78, lh = logo ? lw * logo.height / logo.width : 0;
+    const lw = PE ? 44 : 78, lh = logo ? lw * logo.height / logo.width : 0;
     if (logo) page.drawImage(logo, { x: (PW - lw) / 2, y: y - lh, width: lw, height: lh });
     if (logoTav) {                                             // Tavolo: in alto a destra, più piccolo, con la didascalia
       const tw = 44, th = tw * logoTav.height / logoTav.width, tx = PW - MR - tw;
@@ -3436,8 +3479,13 @@ const PDFGEN = (function () {
       cap.forEach((l, k) => text(l, PW - MR - I.widthOfTextAtSize(l, 7.5), y - th - 10 - k * 9, I, 7.5, GRAY));
       if (!logo) y -= th + 10 + cap.length * 9;
     }
+    if (PE) {                                                  // nome del Comune (serif, grande) e titolo del modulo comunale
+      y -= lh + 22; center(safe(PE.nome, B), y, B, 17); y -= 20;
+      for (const l of wrap(PE.titolo || F.title, R, 9.5, W - 60)) { center(l, y, R, 9.5); y -= 12; }
+    } else {
     y -= lh + (logo ? 20 : 6);
     for (const l of wrap(F.title, B, 15.5, W)) { center(l, y, B, 15.5); y -= 17; }
+    }
     for (const l of wrap(F.subtitle, I, 9.5, W)) { center(l, y, I, 9.5, GRAY); y -= 12; }
     y -= 4;
     if (!meta.id && opts.blank) {
@@ -5728,7 +5776,7 @@ function creaTessere(G) {
     const cls = t.tipo === "aderente" ? "ade" : t.tipo === "volontario" ? "vol" : "dir";
     const qr = el("div", { class: "tes-qr" }); if (conQr && t.qr) qr.innerHTML = QR.svg(t.qr, 4);
     const card = el("div", { class: "tes-card " + cls },
-      el("div", { class: "tes-h" }, el("img", { src: G.CREST, alt: "" }), el("span", {}, String(MARCHIO.etichetta || "Comitato").toUpperCase(), el("small", {}, [String(MARCHIO.breve || "").replace(/^Comitato\s+(Territoriale\s+)?/i, ""), MARCHIO.citta].filter(Boolean).join(" · "))),
+      el("div", { class: "tes-h" }, (typeof LOGO_BIANCO !== "undefined" && LOGO_BIANCO) || G.CREST ? el("img", { class: (typeof LOGO_BIANCO !== "undefined" && LOGO_BIANCO) ? "tes-lb" : "", src: (typeof LOGO_BIANCO !== "undefined" && LOGO_BIANCO) || G.CREST, alt: "" }) : null, el("span", {}, String(MARCHIO.etichetta || "Comitato").toUpperCase(), el("small", {}, [String(MARCHIO.breve || "").replace(/^Comitato\s+(Territoriale\s+)?/i, ""), MARCHIO.citta].filter(Boolean).join(" · "))),
         el("span", { class: "tes-k" }, t.tipo === "direttivo" ? RUOLO(t.ruolo) : t.tipo === "aderente" ? "ADERENTE" : "VOLONTARIO")),
       el("b", { class: "tes-c" }, t.codice), el("span", { class: "tes-n" }, t.nome),
       el("small", {}, [t.tipo === "direttivo" ? t.ruolo : t.zona, (t.tipo === "direttivo" ? "in carica dal " : t.tipo === "aderente" ? "aderente dal " : "nell'Albo dal ") + String(t.dal || t.rilasciata || "").slice(0, 10)].filter(Boolean).join(" · ")));
@@ -7015,7 +7063,7 @@ const CARTA = (function () {
   return { html, stampa, elenco };
 })();
 </script>
-<script>window.APP_VER = "2.11.0";</script>
+<script>window.APP_VER = "2.11.1";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -7443,9 +7491,11 @@ creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.
       catch (e) { out.textContent = e.message; btn.disabled = false; } } }, "Importa nell'archivio");
     return el("section", { class: "sec", id: "sec-marchio" }, el("h3", {}, "Dati del Comitato"),
       marchioPresente() ? el("div", { class: "mar-cur" }, MARCHIO.logo ? el("img", { src: MARCHIO.logo, alt: "" }) : null, el("span", {}, el("b", {}, MARCHIO.nome), el("small", {}, (MARCHIO.territorio || "") + " · versione " + MARCHIO.ver)))
-        : el("p", { class: "box warnbox" }, "Nell'archivio non ci sono ancora nome, logo e territorio del Comitato: le app restano neutre. Importa il file marchio-comitato.json."),
-      el("p", { class: "hint" }, "Nome, loghi, zone, recapiti, confini sulla mappa e modelli Word della lettera e del patto non stanno nel codice delle app (che è pubblico): stanno qui, nell'archivio. Per cambiarli importa una nuova versione del file."),
-      el("div", { class: "inrow" }, inp, btn), out);
+        : el("p", { class: "box warnbox" }, "Nell'archivio non ci sono ancora nome, logo e territorio del Comitato: le app restano neutre. Aggiungi Marchio.gs al progetto Apps Script (consigliato) oppure importa il file marchio-comitato.json."),
+      MARCHIO.fonte === "script"
+        ? el("p", { class: "hint" }, "Nome, loghi, zone, recapiti, confini, allerta, modelli Word e moduli da stampare arrivano dal progetto Apps Script dell'archivio (file Marchio.gs e Marchio_*.html): non serve importare nulla. Per cambiarli si aggiornano quei file e si pubblica una nuova versione dell'app web.")
+        : el("p", { class: "hint" }, "Nome, loghi, zone, recapiti, confini sulla mappa e modelli Word della lettera e del patto non stanno nel codice delle app (che è pubblico). Il modo consigliato è aggiungerli al progetto Apps Script (Marchio.gs); in alternativa importa qui il file marchio-comitato.json."),
+      MARCHIO.fonte === "script" ? null : el("div", { class: "inrow" }, inp, btn), out);
   }
   function renderSettings(first) {
     S.view = "settings";
@@ -8636,6 +8686,25 @@ creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.
         dirAltro ? el("span", { class: "muted small" }, "🔒 Può modificarla solo " + rec.inserito_da + ": tu puoi aggiungere annotazioni ed eventi allo storico") : el("button", { class: "link small", onclick: () => { cur.editCitizen = !cur.editCitizen; rec.values = cur.store.values; rec.riservato = cur.rstore.values; const keep = { st: statoSel.value, as: assIn.value, no: notaIn.value, rv: cur.rstore.values }; renderRecord(); $("#r_stato").value = keep.st; $("#r_assegnato").value = keep.as; $("#r_nota").value = keep.no; } }, cur.editCitizen ? (meta.origine === "Direttivo" ? "Blocca la modifica" : "Blocca i dati del cittadino") : (meta.origine === "Direttivo" ? "Modifica il contenuto" : "Correggi i dati del cittadino")));
       main.append(head);
     }
+    /* 2.11.1 resoconto e scheda di un Tavolo: intestazione in cima con il logo del Comitato (principale) e quello del Tavolo scelto,
+       che cambia appena si seleziona il Tavolo durante la compilazione */
+    if (rec.type === "verbale_tavolo" || rec.type === "scheda") {
+      const ih = el("div", { class: "int-tav", id: "int-tav" }); main.append(ih);
+      const aggiornaInt = () => { const v = cur.store.values, t = logoTavoloPdf(rec.type, v), sel = (x => typeof x === "string" ? x : ((x && x.sel) || [])[0] || "")(v.tavolo);
+        const nome = t.nomeTavolo || (sel === "Altro" ? (v.tavolo_altro || "Nuovo Tavolo") : sel);
+        ih.replaceChildren(
+          el("div", { class: "it-c" }, LOGO_PDF || LOGO_DATA ? el("img", { src: LOGO_PDF || LOGO_DATA, alt: "Logo del " + MARCHIO.nome }) : null,
+            el("span", {}, el("small", {}, MARCHIO.etichetta || "Comitato"), el("b", {}, MARCHIO.nome || "Comitato"), MARCHIO.territorio ? el("em", {}, MARCHIO.territorio) : null)),
+          el("div", { class: "it-t" + (nome ? "" : " vuoto") }, t.logoTavolo ? el("img", { src: t.logoTavolo, alt: "Logo del Tavolo " + nome }) : el("span", { class: "it-ph ms", "aria-hidden": "true" }, "groups"),
+            el("span", {}, el("small", {}, "Tavolo tematico"), el("b", {}, nome || "Scegli il Tavolo qui sotto")),
+            el("span", { class: "it-d" }, rec.type === "scheda" ? "Scheda progetto" : "Resoconto della riunione")));
+      };
+      aggiornaInt(); const oc = cur.store.onChange; cur.store.onChange = () => { oc && oc(); aggiornaInt(); };
+    }
+    /* 2.11.2 patto di collaborazione: intestazione del Comune (stemma e nome) come nel modulo comunale */
+    if (rec.type === "patto" && MARCHIO.pattoEnte && MARCHIO.pattoEnte.nome) main.append(el("div", { class: "int-ente" },
+      MARCHIO.pattoEnte.logo ? el("img", { src: MARCHIO.pattoEnte.logo, alt: "Stemma del " + MARCHIO.pattoEnte.nome }) : null,
+      el("b", {}, MARCHIO.pattoEnte.nome), el("span", {}, MARCHIO.pattoEnte.titolo || F.title)));
     const formBox = el("div"); main.append(formBox);
     UI.renderForm(F, cur.store, formBox, { box: (!citizen || cur.isNew) && !cur.direttivo });
     if (citizen && (cur.direttivo || meta.origine === "Direttivo")) {          // comunicazione del Direttivo: niente firma né consenso, solo il nominativo di chi compila

@@ -2013,6 +2013,13 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 .int-tav .it-lt{height:64px;width:64px;object-fit:cover;border-radius:14px}
 .int-tav .it-ph{width:64px;height:64px;border-radius:14px;font-size:30px}
 @media (max-width:640px){.int-tav{gap:18px;padding:8px 12px}.int-tav .it-lc{height:54px}.int-tav .it-lt,.int-tav .it-ph{width:46px;height:46px;border-radius:11px;font-size:24px}}
+
+/* 2.11.6 logo dell'app sulla pagina di accesso (tela protetta) e loghi non selezionabili né trascinabili */
+.pga-logoapp{display:block;width:max-content}.pga-logoapp .logo-prot{display:none}
+.pga-logoapp.on{background:#fff;border-radius:24px;padding:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}.pga-logoapp.on .logo-prot{display:block}.pga-logoapp.on .pga-neutro{display:none}
+.logo-prot{display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+#slogo,#logo,#foot-logo,#mlogo,.welcome-logo,.int-tav img,.tes-h img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:none}
+@media (max-width:760px){.pga-logoapp{padding:10px;border-radius:18px}.pga-logoapp .logo-prot{width:150px!important;height:150px!important}}
 </style>
 <style>/* ==========================================================================
    2.9.3 – App del Gestionale sul telefono: grafica rivista
@@ -7068,7 +7075,7 @@ const CARTA = (function () {
   return { html, stampa, elenco };
 })();
 </script>
-<script>window.APP_VER = "2.11.1";</script>
+<script>window.APP_VER = "2.11.6";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -7082,7 +7089,7 @@ function creaAccesso(o) {
   const ic = (n, cls) => { const s = document.createElement("span"); s.className = cls; s.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SV[n]}</svg>`; return s; };
   const sx = el("div", { class: "pga-sx" },
     el("div", { class: "pga-marchio" },
-      o.logo ? el("img", { src: o.logo, alt: (typeof MARCHIO !== "undefined" && MARCHIO.nomeEsteso) || "Logo", width: 347, height: 270 })
+      o.logoEl ? o.logoEl : o.logo ? el("img", { src: o.logo, alt: (typeof MARCHIO !== "undefined" && MARCHIO.nomeEsteso) || "Logo", width: 347, height: 270 })
         : (() => { const d = el("span", { class: "pga-neutro", "aria-hidden": "true" }); d.innerHTML = '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>'; return d; })(),   // 2.11 nessun logo finché non c'è il marchio
       o.etichetta ? el("span", { class: "pga-tag" }, o.etichetta) : null),
     el("div", { class: "pga-mid" },
@@ -7100,6 +7107,24 @@ function creaAccesso(o) {
 }
 /* blocchi ricorrenti della scheda */
 creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.className = "pga-sc"; s.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>'; return el("p", { class: "pga-info" }, s, el("span", {}, testo)); };
+
+/* 2.11.6 logo dell'app sulla pagina di accesso: disegnato su tela (non è un file), senza menu «Salva immagine», trascinamento o selezione.
+   Una schermata resta sempre possibile: qui si evita solo lo scaricamento e la copia diretta. */
+creaAccesso.logoProtetto = (src, w, h) => {
+  const c = document.createElement("canvas"), dpr = Math.min(window.devicePixelRatio || 1, 3);
+  c.className = "logo-prot"; c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
+  c.setAttribute("role", "img"); c.setAttribute("aria-label", "Logo dell'app");
+  ["contextmenu", "dragstart", "selectstart", "copy"].forEach(ev => c.addEventListener(ev, e => e.preventDefault()));
+  c.disegna = (du) => { if (!du) return; const im = new Image(); im.onload = () => { const x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+      const r = Math.min(c.width / im.width, c.height / im.height), iw = im.width * r, ih = im.height * r; x.drawImage(im, (c.width - iw) / 2, (c.height - ih) / 2, iw, ih); c.classList.add("on"); }; im.src = du; };
+  c.disegna(src); return c;
+};
+/* chiede all'archivio solo il logo dell'app (nessuna chiave) e lo conserva sul dispositivo per gli accessi successivi */
+creaAccesso.caricaLogo = async (api, app, chiave) => {
+  if (!/^https:\/\/\S+\/exec$|^http:\/\/localhost[:\/]\S*\/exec$/.test(String(api || "").trim())) return null;
+  try { const r = await fetch(api.trim() + "?logo=" + app, { cache: "no-store" }); const j = await r.json(); if (j && j.logo) { try { localStorage.setItem(chiave, j.logo); } catch (e) { } return j.logo; } } catch (e) { }
+  return null;
+};
 </script>
 <script>"use strict";
 (function () {
@@ -7442,7 +7467,15 @@ creaAccesso.info = (el, testo) => { const s = document.createElement("span"); s.
         S.settings.api = ""; S.settings.key = ""; S.settings.operatore = null; S.settings.locale = true; S.settings.started = true;
         await DB.set("settings", S.settings); box.chiudi(); EVT.reset(); renderHome(); toast("Lavori solo su questo dispositivo. Per collegarti all'archivio vai in Impostazioni.", "ok");
       } }, "Lavora solo su questo dispositivo, senza archivio"));
-    box = creaAccesso({ el, logo: LOGO_BIANCO, etichetta: "Gestionale del Direttivo", titolo: "Gestionale del Comitato",
+    /* 2.11.6 logo «App Gestionale»: dall'archivio (anche prima di entrare), disegnato su tela e protetto */
+    const LK = "gest_logo_acc", lg0 = MARCHIO.logoAppGestionale || (() => { try { return localStorage.getItem(LK); } catch (e) { return null; } })();
+    const tela = creaAccesso.logoProtetto(lg0, 220, 220), neutro = el("span", { class: "pga-neutro", "aria-hidden": "true" }), cornice = el("div", { class: "pga-logoapp" + (lg0 ? " on" : "") }, tela, neutro);
+    neutro.innerHTML = '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>';
+    const prendiLogo = async () => { const du = await creaAccesso.caricaLogo(apiIn.value, "gestionale", LK); if (du) { tela.disegna(du); cornice.classList.add("on"); } };
+    apiIn.addEventListener("change", prendiLogo); apiIn.addEventListener("blur", prendiLogo);
+    { const h = location.hash.match(/^#collega\??(.*)$/); if (h) { const q = new URLSearchParams(h[1]); if (q.get("a")) apiIn.value = q.get("a"); history.replaceState(null, "", location.pathname + location.search); } }
+    if (apiIn.value) prendiLogo();
+    box = creaAccesso({ el, logo: null, logoEl: cornice, etichetta: null, titolo: "Gestionale del Comitato",
       intro: "Accesso riservato al Direttivo e ai referenti autorizzati" + (marchioPresente() ? " del " + MARCHIO.nomeEsteso : " del Comitato") + ". Serve la chiave personale che ti hanno dato i Coordinatori.",
       punti: ["Pratiche dei cittadini: segnalazioni, proposte, rifiuti, adesioni e Albo volontari", "Avvisi ai cittadini, documenti interni e comunicazioni del Direttivo", "Modalità criticità: eventi, esercitazioni e rapporti con l'ente"],
       privacy: "I dati dei cittadini sono riservati: li vede solo chi è autorizzato dai Coordinatori. Ogni accesso resta nel Registro accessi.",

@@ -2031,6 +2031,26 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 .att.att-load{display:flex;align-items:center;gap:12px;background:var(--primary-soft,#EEF2FF);border-color:transparent}
 .att.att-load .spinner{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:var(--primary,#8B1E1E);animation:att-gira .9s linear infinite}
 @keyframes att-gira{to{transform:rotate(360deg)}}
+
+/* 2.12.1 Attività dei volontari (riepilogo) */
+.vr{display:flex;flex-direction:column;gap:14px}
+.vr-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vr-k{background:#fff;border:1px solid var(--line,#e6e1da);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.vr-k b{font:600 26px/1.1 Inter,system-ui,sans-serif}.vr-k span{font-weight:600;font-size:13px}.vr-k small{color:#6b6b6b;font-size:12px}
+.vr-k.warn{background:#fff8e8;border-color:#f3dca6}
+.vr-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.vr-bar .btn{display:inline-flex;align-items:center;gap:6px}
+.vr-c{background:#fff;border:1px solid var(--line,#e6e1da);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.vr-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.vr-h b{font-size:16px;display:block;margin-top:2px}
+.vr-d{color:#6b6b6b;font-size:12px;text-transform:capitalize}
+.vr-r{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:14px;align-items:center}.vr-r .lab{color:#6b6b6b;font-size:13px}
+.vr-no{color:#a3261f;font-weight:600}
+.vr-pres{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vr-bar-p{display:inline-block;width:120px;height:6px;border-radius:9px;background:#eee;overflow:hidden}.vr-bar-p i{display:block;height:100%;background:#1d6b3a}
+.vr-det summary{cursor:pointer;font-weight:600;color:#254ed8;font-size:13px}
+.vr-v{background:#fff;border:1px solid var(--line,#e6e1da);border-radius:14px;padding:14px 16px}.vr-v h3{margin:0 0 4px;font-size:16px}
+.vr-vuoto{padding:10px 2px}
+@media (max-width:900px){.vr-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.vr-r{grid-template-columns:1fr;gap:2px}}
 </style>
 <style>/* ==========================================================================
    2.9.3 – App del Gestionale sul telefono: grafica rivista
@@ -7092,7 +7112,7 @@ const CARTA = (function () {
   return { html, stampa, elenco };
 })();
 </script>
-<script>window.APP_VER = "2.12.0";</script>
+<script>window.APP_VER = "2.12.1";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -8056,7 +8076,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     if (connected() && LIV_NOTA[livello()] && !S.notaLivVista) { S.notaLivVista = true; toast(LIV_NOTA[livello()], "ok"); }
     const mf = $("#mfind"); if (mf) mf.hidden = true;
     if (isM()) {
-      if (!["cittadini", "direttivo", "interni", "mappa", "avvisi", "eventi", "tessere", "tavoli", "riunioni", "menu"].includes(S.view)) { S.view = "cittadini"; S.lastTab = "cittadini"; }
+      if (!["cittadini", "direttivo", "interni", "mappa", "avvisi", "eventi", "tessere", "tavoli", "riunioni", "menu", "volontari"].includes(S.view)) { S.view = "cittadini"; S.lastTab = "cittadini"; }
       mChrome(); main.className = "mmain";
       if (!connected()) main.append(el("p", { class: "box" }, "Stai lavorando solo su questo dispositivo. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati")));
       if (S.view === "interni") await mInterni(main);
@@ -8066,6 +8086,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       else if (S.view === "menu") mSchedaMenu(main);
       else if (S.view === "riunioni") await TAV.renderRiunioni(main);
       else if (S.view === "avvisi") await renderAvvisi(main);
+      else if (S.view === "volontari") await renderVolontari(main);
       else if (S.view === "direttivo") await CONS.render(main, S.dirTab || "uff");
       else if (S.view === "mappa") { main.append(el("div", { class: "mtitle" }, el("h2", {}, "Mappa"), el("span", {}, "Comunicazioni con il punto indicato"))); renderMappa(main); }
       else mPratiche(main);   // Figma D-APP 01: lo sportello sta nella pagina Avvisi
@@ -8079,6 +8100,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       mappa: ["Mappa", "Pratiche con il punto indicato sulla mappa."],
       avvisi: ["Avvisi ai cittadini", "Avvisi del Comitato che compaiono nella pagina «Avvisi» dell'App Cittadino."],
       eventi: ["Eventi e criticità", ""],
+      volontari: ["Attività dei volontari", "Riepilogo delle attività pubblicate per i volontari dell'Albo: referenti, risposte dall'App Cittadino e partecipanti del Direttivo."],
       riunioni: ["Riunioni del Direttivo", "Convocazioni con l'ordine del giorno per e-mail e sulla chat del Direttivo almeno 5 giorni prima (48 ore in caso di urgenza), risposte dei componenti, presenze e numero legale (art. 7 Regolamento interno)."],
       tavoli: ["Tavoli tematici", "Gruppi di lavoro istituiti dal Direttivo: studiano, preparano proposte e progetti, riferiscono almeno ogni due mesi; decide il Direttivo (artt. 23–27 Regolamento interno)."],
       tessere: ["Aderenti, Albo e Direttivo", "Aderenti al Comitato, iscritti all'Albo dei Volontari e componenti del Consiglio Direttivo, con le tessere: rilascio, invio del codice e revoca."],
@@ -8093,6 +8115,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     else if (S.view === "mappa") renderMappa(col);
     else if (S.view === "direttivo") await CONS.render(col, S.dirTab || "uff");
     else if (S.view === "avvisi") await renderAvvisi(col);
+    else if (S.view === "volontari") await renderVolontari(col);
     else if (S.view === "eventi") await EVT.render(col);
     else if (S.view === "tessere") await TES.render(col);
     else if (S.view === "tavoli") await TAV.render(col);
@@ -8213,6 +8236,55 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     S.avvisi = r.avvisi || []; S.avvisiPuoi = !!r.puoi; S.avvisiConserva = r.conserva; S.avvisiDir = r.direttivo || S.avvisiDir || [];
     if (r.eliminati) toast(`${r.eliminati} avvisi vecchi cancellati dall'archivio (conservazione: ${conservaTesto(r.conserva)}).`, "ok");
     disegnaAvvisi(w);
+  }
+  /* 2.12.1 Cittadini e territorio › Attività dei volontari: riepilogo (in programma, concluse, comunicazioni e bozze) */
+  let volFiltro = "programma";
+  async function renderVolontari(box) {
+    if (isM()) box.append(el("div", { class: "mtitle" }, el("h2", {}, "Attività dei volontari"), el("span", {}, "Riepilogo, referenti e risposte")));
+    if (!connected()) { box.append(el("p", { class: "box" }, "Le attività stanno nell'archivio: per vederle serve il collegamento. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati"))); return; }
+    const w = el("div", { class: "vr" }); box.append(w); w.append(el("p", { class: "muted" }, "Caricamento…"));
+    let r; try { r = await apiC("vol_riepilogo"); } catch (e) { w.innerHTML = ""; w.append(el("p", { class: "box warnbox" }, "Riepilogo non disponibile: " + (e.message || e))); return; }
+    const A = r.attivita || [], V = r.volontari;
+    const disegna = () => {
+      w.innerHTML = "";
+      const n = (f) => A.filter(a => a.fase === f).length, rispTot = A.reduce((t, a) => t + a.conta.si + a.conta.forse + a.conta.no + a.conta.msg, 0);
+      const prog = A.filter(a => a.fase === "programma"), senzaRef = prog.filter(a => !a.referenti.length).length, scoperte = prog.filter(a => a.posti && a.conta.si + a.direttivo.length < a.posti).length;
+      const kpi = (num, t, s, tono) => el("div", { class: "vr-k" + (tono ? " " + tono : "") }, el("b", {}, String(num)), el("span", {}, t), s ? el("small", {}, s) : null);
+      w.append(el("div", { class: "vr-kpi" }, kpi(n("programma"), "In programma", scoperte ? scoperte + " con posti ancora da coprire" : "posti coperti", scoperte ? "warn" : ""),
+        kpi(n("conclusa"), "Concluse", ""), kpi(rispTot, "Risposte dei volontari", "dall'App Cittadino con la tessera"), V ? kpi(V.length, "Volontari che hanno risposto", "") : kpi(n("comunicazione"), "Comunicazioni", "")));
+      if (senzaRef) w.append(el("p", { class: "box warnbox" }, senzaRef === 1 ? "Un'attività in programma non ha referenti: aprila in «Avvisi ai cittadini» e scegline almeno uno." : senzaRef + " attività in programma non hanno referenti."));
+      const F = [["programma", "In programma"], ["conclusa", "Concluse"], ["comunicazione", "Comunicazioni"], ["bozza", "Bozze"], ["tutte", "Tutte"]];
+      w.append(el("div", { class: "vr-bar" }, el("div", { class: "avv-tipi", role: "group", "aria-label": "Filtro" }, F.map(([k, l]) => el("button", { type: "button", class: "avv-f" + (volFiltro === k ? " on" : ""), "aria-pressed": volFiltro === k ? "true" : "false",
+        onclick: () => { volFiltro = k; disegna(); } }, l + (k === "tutte" ? "" : " (" + n(k) + ")")))),
+        S.avvisiPuoi !== false ? el("button", { type: "button", class: "btn", onclick: () => { S.view = "avvisi"; S.lastTab = "avvisi"; renderHome(); } }, svgI("piu", 16), "Nuova attività in «Avvisi»") : null));
+      const L = A.filter(a => volFiltro === "tutte" || a.fase === volFiltro);
+      if (!L.length) w.append(el("p", { class: "muted vr-vuoto" }, "Nessuna attività in questo elenco."));
+      const gg = (a) => a.data ? new Date(a.data + "T12:00").toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + (a.inizio ? " · " + a.inizio + (a.fine ? "–" + a.fine : "") : "") : (a.dal ? "dal " + a.dal.split("-").reverse().join("/") : "");
+      const pill = (t, k) => el("span", { class: "avv-st " + k }, t);
+      const FASE = { programma: ["In programma", "info"], conclusa: ["Conclusa", "off"], comunicazione: ["Comunicazione", "ok"], bozza: ["Bozza", "warn"] };
+      L.forEach(a => {
+        const c = a.conta, pres = c.si + a.direttivo.length;
+        const card = el("article", { class: "vr-c" },
+          el("div", { class: "vr-h" }, el("div", {}, el("small", { class: "vr-d" }, gg(a) + (a.ambito ? " · " + a.ambito : "")), el("b", {}, a.titolo)), pill(...FASE[a.fase])),
+          el("div", { class: "vr-r" }, el("span", { class: "lab" }, "Referenti"), a.referenti.length ? el("span", {}, a.referenti.join(" e ")) : el("span", { class: "vr-no" }, "nessun referente")),
+          a.ritrovo ? el("div", { class: "vr-r" }, el("span", { class: "lab" }, "Ritrovo"), el("span", {}, a.ritrovo)) : null,
+          a.data ? el("div", { class: "vr-r" }, el("span", { class: "lab" }, a.fase === "conclusa" ? "Presenti (dichiarati)" : "Partecipano"),
+            el("span", { class: "vr-pres" }, el("b", {}, String(pres)), a.posti ? el("span", { class: "muted" }, " su " + a.posti + " che servono") : null,
+              a.posti ? el("span", { class: "vr-bar-p", "aria-hidden": "true" }, el("i", { style: "width:" + Math.min(100, Math.round(pres / a.posti * 100)) + "%" })) : null)) : null,
+          el("div", { class: "avv-risp-n" }, a.data ? [pill(c.si + " partecipano", "ok"), pill(c.forse + " forse", "warn"), pill(c.no + " non possono", "off")] : null, c.msg ? pill(c.msg + (c.msg === 1 ? " messaggio" : " messaggi"), "info") : null,
+            a.direttivo.length ? pill("Direttivo: " + a.direttivo.join(", "), "info") : null));
+        if (a.risposte && a.risposte.length) card.append(el("details", { class: "vr-det" }, el("summary", {}, `Risposte dei volontari (${a.risposte.length})`),
+          el("div", { class: "tbl-wrap" }, el("table", { class: "avv-risp-t" }, el("thead", {}, el("tr", {}, el("th", {}, "Volontario"), el("th", {}, "Tessera"), el("th", {}, "Partecipa"), el("th", {}, "Messaggio"), el("th", {}, "Aggiornata"))),
+            el("tbody", {}, a.risposte.map(x => el("tr", {}, el("td", {}, x.nome), el("td", {}, x.tessera), el("td", {}, x.disp || "—"), el("td", {}, x.testo || ""), el("td", {}, x.agg))))))));
+        else if (!a.risposte && c.si + c.forse + c.no + c.msg) card.append(el("small", { class: "muted" }, "Nomi e messaggi li vedono i Coordinatori, il Segretario e i referenti dell'attività."));
+        w.append(card);
+      });
+      if (V) w.append(el("section", { class: "vr-v" }, el("h3", {}, "Volontari che hanno risposto"), el("p", { class: "muted" }, "Conteggio dalle risposte nell'App Cittadino: «Svolte» sono le attività concluse a cui il volontario aveva risposto «Partecipo». Visibile solo ai Coordinatori e al Segretario."),
+        V.length ? el("div", { class: "tbl-wrap" }, el("table", { class: "avv-risp-t" }, el("thead", {}, el("tr", {}, ["Volontario", "Tessera", "Svolte", "Partecipo", "Forse", "Non posso", "Messaggi", "Ultima risposta"].map(t => el("th", {}, t)))),
+          el("tbody", {}, V.map(v => el("tr", {}, el("td", {}, v.nome), el("td", {}, v.tessera), el("td", {}, el("b", {}, String(v.fatte))), el("td", {}, String(v.si)), el("td", {}, String(v.forse)), el("td", {}, String(v.no)), el("td", {}, String(v.msg)), el("td", {}, v.ultima))))))
+          : el("p", { class: "muted" }, "Nessun volontario ha ancora risposto dall'App Cittadino.")));
+    };
+    disegna();
   }
   function disegnaAvvisi(w) {
     document.querySelectorAll(".spo-g").forEach(b => b.replaceWith(bannerSportello()));      // il banner segue subito chiusure e spostamenti
@@ -8372,13 +8444,13 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     tit.focus();
   }
   /* menu laterale del PC (voci di menu della grafica Figma) */
-  const VOCI = [["cittadini", "Pratiche dei cittadini", "inbox"], ["direttivo", "Consiglio Direttivo", "send"], ["tavoli", "Tavoli tematici", "persone"], ["interni", "Documenti interni", "file"], ["avvisi", "Avvisi ai cittadini", "megafono"], ["mappa", "Mappa", "map"], ["cartaceo", "Modulo cartaceo", "pen"], ["eventi", "Eventi e criticità", "allerta"], ["tessere", "Aderenti, Albo e Direttivo", "tessera"]];
+  const VOCI = [["cittadini", "Pratiche dei cittadini", "inbox"], ["direttivo", "Consiglio Direttivo", "send"], ["tavoli", "Tavoli tematici", "persone"], ["interni", "Documenti interni", "file"], ["avvisi", "Avvisi ai cittadini", "megafono"], ["volontari", "Attività dei volontari", "cuore"], ["mappa", "Mappa", "map"], ["cartaceo", "Modulo cartaceo", "pen"], ["eventi", "Eventi e criticità", "allerta"], ["tessere", "Aderenti, Albo e Direttivo", "tessera"]];
   function sideNav() {
     const nav = $("#snav"); if (!nav) return; nav.innerHTML = "";
     const cnt = { eventi: EVT ? EVT.nonLette() : 0, cittadini: S.items.filter(i => i.stato === "Nuovo").length, interni: S.items.filter(i => daFirmare(i) && !FORMS[i.type]?.uscita).length, direttivo: S.items.filter(i => daFirmare(i) && FORMS[i.type]?.uscita).length };
     const att = ["record", "settings"].includes(S.view) ? (S.view === "settings" ? "" : S.lastTab) : S.view;
     // 2.9.10: voci raggruppate per argomento (stessi gruppi del Menu sul telefono)
-    const GRP = [["Pratiche", ["cittadini", "cartaceo", "mappa"]], ["Consiglio Direttivo", ["direttivo", "tavoli", "interni"]], ["Cittadini e territorio", ["avvisi", "eventi", "tessere"]]];
+    const GRP = [["Pratiche", ["cittadini", "cartaceo", "mappa"]], ["Consiglio Direttivo", ["direttivo", "tavoli", "interni"]], ["Cittadini e territorio", ["avvisi", "volontari", "eventi", "tessere"]]];
     const ord = GRP.flatMap(g => g[1]).concat(VOCI.map(v => v[0]).filter(k => !GRP.some(g => g[1].includes(k))));
     const gTit = {}; GRP.forEach(([t, ks]) => { gTit[ks[0]] = t; });
     ord.map(k => VOCI.find(v => v[0] === k)).filter(Boolean).filter(([k]) => !isEnte() || k === "eventi").forEach(([k, l, icn]) => (!isEnte() && gTit[k] ? nav.append(el("div", { class: "snav-g", role: "presentation" }, gTit[k])) : null, nav.append(el("button", { class: "tab" + (att === k ? " on" : ""), type: "button", role: "tab", "aria-selected": att === k ? "true" : "false",
@@ -9350,6 +9422,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     sync: '<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     tessera: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+    cuore: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     ente: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/>',
   };
   const svgI = (name, size) => { const s0 = document.createElementNS("http:" + "/" + "/www.w3.org/2000/svg", "svg"); s0.setAttribute("viewBox", "0 0 24 24"); s0.setAttribute("class", "si"); s0.setAttribute("aria-hidden", "true");
@@ -9397,7 +9470,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         S.outbox.length ? el("span", { class: "badge new", title: "Modifiche da inviare" }, String(S.outbox.length)) : null].filter(Boolean)); }
   }
   /* 2.9.10 – telefono: cinque schede (Pratiche, Direttivo, Nuova, Eventi, Menu); le altre voci stanno nella scheda «Menu», divise per gruppi */
-  const MSEZ = { interni: "menu", mappa: "menu", avvisi: "menu", tessere: "menu", tavoli: "menu", riunioni: "direttivo" };
+  const MSEZ = { interni: "menu", mappa: "menu", avvisi: "menu", tessere: "menu", volontari: "menu", tavoli: "menu", riunioni: "direttivo" };
   function mSchedaMenu(main) {
     const ente = isEnte(), comune = !!permessi()?.comune, pieno = !ente && !comune;
     const nNew = S.items.filter(i => i.stato === "Nuovo").length, nInt = S.items.filter(i => daFirmare(i) && !FORMS[i.type]?.uscita).length,
@@ -9415,7 +9488,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       pieno ? gruppo("Consiglio Direttivo", [voce("uff", "send", "Comunicazioni ufficiali", "Lettere, firme e PEC", vai("direttivo", "uff"), nUsc), voce("mdir", "megafono", "Al Direttivo", "Messaggi dei Coordinatori", vai("direttivo", "mdir")),
         voce("riunioni", "firma", "Riunioni", "Convocazioni e presenze", vai("direttivo", "riunioni")), voce("componenti", "persone", "Componenti e zone", "Referenti di zona e incarichi", vai("direttivo", "componenti")),
         voce("tavoli", "persone", "Tavoli tematici", "Componenti, pratiche, resoconti", vai("tavoli")), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
-      gruppo("Cittadini e territorio", [pieno ? voce("avvisi", "megafono", "Avvisi ai cittadini", "Pagina «Avvisi» dell'App Cittadino", vai("avvisi")) : null, voce("eventi", "allerta", "Eventi e criticità", "Allerta, presidio, esercitazioni", vai("eventi"), nEv),
+      gruppo("Cittadini e territorio", [pieno ? voce("avvisi", "megafono", "Avvisi ai cittadini", "Pagina «Avvisi» dell'App Cittadino", vai("avvisi")) : null, voce("volontari", "cuore", "Attività dei volontari", "Riepilogo, referenti e risposte", vai("volontari")), voce("eventi", "allerta", "Eventi e criticità", "Allerta, presidio, esercitazioni", vai("eventi"), nEv),
         pieno ? voce("tessere", "tessera", "Aderenti, Albo e Direttivo", "Elenchi e tessere", vai("tessere")) : null]),
       gruppo("Il mio profilo", [pieno ? voce("mia", "tessera", "La mia tessera", "QR per farti riconoscere", () => TES && TES.mia()) : null, voce("set", "impostazioni", "Impostazioni", "Archivio, chiave, conservazione", () => renderSettings()),
         voce("sync", "sync", "Sincronizza ora", S.lastSync ? "Ultimo aggiornamento " + new Date(S.lastSync).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : "Invia e ricevi le modifiche", () => $("#msync")?.click())]));

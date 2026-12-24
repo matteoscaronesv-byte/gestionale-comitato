@@ -20,6 +20,9 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.16
+- Loghi del Consiglio Direttivo e dei Tavoli tematici in pagine, menu, verbali e resoconti (dall'archivio, file Marchio_loghi.gs).
+
 NOVITÀ 2.15
 - Appunti inoltrati al Direttivo o a un Tavolo: ordine del giorno automatico e allegati in PDF alla convocazione, al verbale e al resoconto.
 - Documenti interni e comunicazioni ufficiali: pulsanti «+ Dagli appunti» e «+ Da carta intestata» tra gli allegati.

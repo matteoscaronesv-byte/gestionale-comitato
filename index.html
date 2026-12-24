@@ -2051,6 +2051,12 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 .vr-v{background:#fff;border:1px solid var(--line,#e6e1da);border-radius:14px;padding:14px 16px}.vr-v h3{margin:0 0 4px;font-size:16px}
 .vr-vuoto{padding:10px 2px}
 @media (max-width:900px){.vr-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.vr-r{grid-template-columns:1fr;gap:2px}}
+
+/* 2.16 loghi di Consiglio Direttivo e Tavoli tematici */
+.ph-lg{width:96px;height:96px;object-fit:contain;flex:none;background:#fff;border-radius:20px;padding:6px;box-sizing:border-box;border:1px solid var(--line,#e5e0d8)}.phead.con-lg{flex-direction:row;align-items:center;gap:18px}.phead.con-lg h1{margin:0 0 4px}
+.mtitle.con-lg{display:grid!important;column-gap:16px!important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.mtitle.con-lg .ph-lg{width:76px;height:76px;border-radius:16px;grid-row:1/3}.mtitle.con-lg h2{align-self:end}.mtitle.con-lg span{align-self:start}
+.mvo-ic.lg{background:#fff;border:1px solid var(--line,#e5e0d8);width:52px;height:52px}.mvo-ic.lg img{width:46px;height:46px;object-fit:contain}.tv-logo.s{width:44px!important;height:44px!important}.tv-logo.l{width:76px!important;height:76px!important}.tv-logo{padding:2px;box-sizing:border-box}.it-cd{height:120px!important;width:auto!important}
+.int-tav img{object-fit:contain!important;border-radius:0!important;height:76px!important;width:auto!important;max-height:none!important}.int-tav .it-cd{height:120px!important}
 </style>
 <style>/* ==========================================================================
    2.9.3 – App del Gestionale sul telefono: grafica rivista
@@ -2359,6 +2365,7 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
 .apn-od{font-style:normal;font-size:13px;color:var(--apn-a);font-weight:600}.apn-sed{margin:16px 0}.apn-sed>h3{font-size:16px;margin:0 0 8px}.apn-sd{border:1px solid var(--apn-l);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .apn-sh{flex:1 1 240px;min-width:0;display:flex;gap:10px;align-items:flex-start}.apn-sh b,.apn-sh small{display:block;overflow-wrap:anywhere}.apn-sf{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.apn-sf .apn-b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .apn-pt .apn-b{min-width:0}.apn-pt .apn-b span:last-child{white-space:normal;line-height:1.2;text-align:left}
+.apn-tv label img{object-fit:contain!important;background:#fff}
 </style><style>/* Documenti su carta intestata (2.13) */
 .dcw-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.dcw-top .tes-q{margin-left:auto;max-width:280px}.dcw-top .btn{display:inline-flex;gap:8px;align-items:center}
 .dcw-n{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;cursor:pointer;padding:4px 0;font:inherit;color:inherit}.dcw-n b{display:block;font-size:15px}.dcw-n small{color:var(--muted,#6b665f)}.dcw-n:hover b{text-decoration:underline}
@@ -3579,7 +3586,8 @@ const PDFGEN = (function () {
     const emb = async (du) => { try { return !du || !String(du).startsWith("data:image") ? null : String(du).startsWith("data:image/png") ? await pdf.embedPng(duBytes(du)) : await pdf.embedJpg(duBytes(du)); } catch (e) { return null; } };
     /* 2.11.2 patto di collaborazione: intestazione del Comune (stemma + nome), come il modulo comunale; gli altri documenti restano del Comitato */
     const PE = (typeof FORMS !== "undefined" && F === FORMS.patto && typeof MARCHIO !== "undefined" && MARCHIO.pattoEnte && MARCHIO.pattoEnte.nome) ? MARCHIO.pattoEnte : null;
-    const logo = await emb(PE ? PE.logo || "" : LG || "");   // 2.11: senza marchio del Comitato il PDF esce senza logo
+    const CD = typeof FORMS !== "undefined" && F === FORMS.verbale_direttivo && typeof MARCHIO !== "undefined" && MARCHIO.logoDirettivo || "";       // 2.16 il verbale del Direttivo porta il logo del Consiglio Direttivo
+    const logo = await emb(PE ? PE.logo || "" : CD || LG || "");   // 2.11: senza marchio del Comitato il PDF esce senza logo
     const logoTav = await emb(opts.logoTavolo || meta.logoTavolo || "");   // 2.11: logo del Tavolo, secondario rispetto a quello del Comitato
     const PW = 595.28, PH = 841.89, ML = 48, MR = 48, MT = 46, MB = 56, W = PW - ML - MR, LABW = 150;
     const GRAY = rgb(0.38, 0.38, 0.38), LINE = rgb(0.6, 0.6, 0.6), SHADE = rgb(0.955, 0.955, 0.955), HEAD = rgb(0.905, 0.9, 0.9), BOX = rgb(0.95, 0.95, 0.95), ACC = rgb(0.545, 0.118, 0.118);
@@ -3611,7 +3619,7 @@ const PDFGEN = (function () {
 
     // ---- intestazione
     newPage();
-    const lw = PE ? 44 : 78, lh = logo ? lw * logo.height / logo.width : 0;
+    const lw = PE ? 44 : CD ? 104 : 78, lh = logo ? lw * logo.height / logo.width : 0;
     if (logoTav) {                                             // 2.11.4 Comitato e Tavolo affiancati al centro, senza testo
       const tw = 52, th = tw * logoTav.height / logoTav.width, gap = 26, tot = (logo ? lw + gap : 0) + tw, x0 = (PW - tot) / 2;
       if (logo) page.drawImage(logo, { x: x0, y: y - lh, width: lw, height: lh });
@@ -6533,7 +6541,8 @@ function creaTavoli(G) {
   /* 2.10 logo del Tavolo, ricerca senza accenti */
   const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`.,;:_\-\/]+/g, " ").replace(/\s+/g, " ").trim();
   const iniziali = (n) => String(n || "").split(/[\s,]+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "T";
-  const logoT = (t, cls) => t.logo ? el("img", { class: "tv-logo " + (cls || ""), src: t.logo, alt: "Logo del Tavolo " + t.nome }) : el("span", { class: "tv-logo vuoto " + (cls || ""), "aria-hidden": "true" }, iniziali(t.nome));
+  const gen = () => (typeof MARCHIO !== "undefined" && MARCHIO.logoTavoli) || "";      // 2.16 senza un logo proprio il Tavolo mostra quello dei Tavoli tematici
+  const logoT = (t, cls) => !t.logo && gen() ? el("img", { class: "tv-logo " + (cls || ""), src: gen(), alt: "" }) : t.logo ? el("img", { class: "tv-logo " + (cls || ""), src: t.logo, alt: "Logo del Tavolo " + t.nome }) : el("span", { class: "tv-logo vuoto " + (cls || ""), "aria-hidden": "true" }, iniziali(t.nome));
   let D = null, selT = null, tabT = "info", selS = null, inCarico = null;
   const io = () => S.settings.operatore?.nome || "";
   const chip = (t, tono) => el("span", { class: "chipx " + (tono || "") }, t);
@@ -6572,7 +6581,7 @@ function creaTavoli(G) {
   /* ============================================================ TAVOLI TEMATICI */
   async function render(col) {
     const box = el("div", { class: "tv" }); col.append(box);
-    if (isM()) col.prepend(el("div", { class: "mtitle" }, el("h2", {}, "Tavoli tematici"), el("span", {}, "Studiano e propongono: decide il Direttivo")));
+    if (isM()) col.prepend(el("div", { class: "mtitle" + (gen() ? " con-lg" : "") }, gen() ? el("img", { class: "ph-lg", src: gen(), alt: "" }) : null, el("h2", {}, "Tavoli tematici"), el("span", {}, "Studiano e propongono: decide il Direttivo")));
     if (!connected()) { box.append(bloccato("Collegati all'archivio per vedere i Tavoli tematici.")); return; }
     box.append(el("p", { class: "hint" }, "Caricamento…")); await carica(true); box.innerHTML = "";
     if (!D) { box.append(bloccato("Tavoli non disponibili in questo momento.")); return; }
@@ -7196,7 +7205,8 @@ function creaConsiglio(G) {
   /* pagina «Consiglio Direttivo»: le schede chiamano le funzioni del Gestionale passate da G */
   async function render(col, tab) {
     const vai = (k) => { S.dirTab = k; G.renderHome(); };
-    if (isM()) col.append(el("div", { class: "mtitle" }, el("h2", {}, "Consiglio Direttivo"), el("span", {}, "Comunicazioni, riunioni, componenti e zone")));
+    const lg = typeof MARCHIO !== "undefined" && MARCHIO.logoDirettivo;
+    if (isM()) col.append(el("div", { class: "mtitle" + (lg ? " con-lg" : "") }, lg ? el("img", { class: "ph-lg", src: lg, alt: "" }) : null, el("h2", {}, "Consiglio Direttivo"), el("span", {}, "Comunicazioni, riunioni, componenti e zone")));
     col.append(schede(tab, vai));
     if (tab === "mdir") await renderMdir(col);
     else if (tab === "componenti") await renderComponenti(col);
@@ -7546,8 +7556,8 @@ const APPUNTI = (function () {
     /* 2.15 si può inoltrare di nuovo dopo la riunione che l'ha discusso, o se il Tavolo l'ha già chiuso */
     const gia = new Map((a.inoltri || []).filter(i => i.seduta ? i.seduta.data >= oggi() : ["Da valutare", "Presa in carico"].includes(i.stato)).map(i => [i.tavolo, i]));
     const nota = h("textarea", { rows: "2", maxlength: "300", id: "apn-nota", placeholder: "Cosa chiedi (facoltativo)" }), ok = h("button", { type: "button", class: "apn-b pri", id: "apn-inv", disabled: true }, "Inoltra");
-    const dove = [{ id: "Direttivo", nome: "Consiglio Direttivo", materia: "Lo leggono tutti i componenti", logo: "" }, ...T];
-    const L = h("div", { class: "apn-tv" }, dove.map(t => { const g = gia.get(t.id), c = h("input", { type: "checkbox", value: t.id, disabled: !!g, onchange: () => { ok.disabled = !L.querySelector("input:checked"); } }); return h("label", { class: g ? "gia" : "" }, c, t.logo ? h("img", { src: t.logo, alt: "" }) : h("span", { class: "apn-lg" }, t.id === "Direttivo" ? "CD" : t.nome.slice(0, 1)), h("span", {}, h("b", {}, t.nome), h("small", {}, g ? "Già inoltrato. " + riunione(g) : t.materia))); }));
+    const dove = [{ id: "Direttivo", nome: "Consiglio Direttivo", materia: "Lo leggono tutti i componenti", logo: lgM("logoDirettivo") }, ...T];
+    const L = h("div", { class: "apn-tv" }, dove.map(t => { const g = gia.get(t.id), c = h("input", { type: "checkbox", value: t.id, disabled: !!g, onchange: () => { ok.disabled = !L.querySelector("input:checked"); } }); return h("label", { class: g ? "gia" : "" }, c, t.logo || (t.id !== "Direttivo" && lgM("logoTavoli")) ? h("img", { src: t.logo || lgM("logoTavoli"), alt: "" }) : h("span", { class: "apn-lg" }, t.id === "Direttivo" ? "CD" : t.nome.slice(0, 1)), h("span", {}, h("b", {}, t.nome), h("small", {}, g ? "Già inoltrato. " + riunione(g) : t.materia))); }));
     const o = finestra("Inoltra l'appunto", h("p", {}, "Chi lo riceve lo legge subito, con i suoi allegati. Entra da solo nell'ordine del giorno della prossima convocazione, che lo allega in PDF."), L,
       h("p", { class: "apn-nota" }, "Se lo inoltri a un Tavolo lo leggono anche aderenti, volontari ed esterni che vi partecipano, dall'App Cittadino. L'appunto diventa visibile a tutto il Direttivo: togli prima i dati personali dei cittadini."), h("label", { class: "apn-lb" }, "Messaggio", nota), h("div", { class: "apn-az" }, ok, h("button", { type: "button", class: "apn-b", onclick: () => o.remove() }, "Annulla")));
     ok.onclick = async () => { ok.disabled = true; ok.textContent = "Inoltro…"; try { const id = await conId(), r = await H.call("appunto_inoltra", { id, tavoli: [...L.querySelectorAll("input:checked")].map(x => x.value), nota: nota.value.trim() }); o.remove(); H.toast("Inoltrato: " + r.tavoli.join(", ") + ".", "ok"); if (H.inoltrato) H.inoltrato(); if (P !== p) return; a.inoltri = r.appunto.inoltri; a.pubblicato = r.appunto.pubblicato; pagina(); } catch (e) { ok.disabled = false; ok.textContent = "Inoltra"; err(e); } };
@@ -7557,6 +7567,7 @@ const APPUNTI = (function () {
     try { clearTimeout(p.t); p.camp = {}; if (p.corso) await p.corso; p.camp = {}; if (a.id) await H.call("appunto_elimina", { id: a.id }); bz.set(a.id, null); P = null; D = null; H.toast("Pagina eliminata.", "ok"); vaiA(null); } catch (e) { err(e); }
   }
 
+  const lgM = (k) => { try { return (typeof MARCHIO !== "undefined" ? MARCHIO : M)[k] || ""; } catch (e) { return ""; } };      // 2.16 loghi dal marchio dell'archivio
   /* 2.15 dove si discute l'appunto: riunione già convocata o prossima convocazione */
   const riunione = (i) => i.seduta ? (i.seduta.data < oggi() ? "Discusso nella riunione n. " : "All'ordine del giorno della riunione n. ") + i.seduta.numero + " del " + dIt(i.seduta.data) + "." : ["Da valutare", "Presa in carico"].includes(i.stato) ? "Entra nella prossima convocazione." : "";
   /* appunti allegati a una convocazione: copia PDF e file, come sono stati inviati. Usato nelle pagine delle riunioni delle due app. */
@@ -7800,7 +7811,7 @@ function creaDocumenti(G) {
   return { render, aperto: () => !!ED, puoPdf, pdf };
 }
 </script>
-<script>window.APP_VER = "2.15.0";</script>
+<script>window.APP_VER = "2.16.0";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -7921,7 +7932,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   }
   function marchioUsa(m) {
     marchioApplica(m);
-    LOGO_DATA = MARCHIO.logo || ""; LOGO_SIDE = MARCHIO.logoAppGestionale || MARCHIO.logoSide || MARCHIO.logo || "";   // 2.11.5 logo «App Gestionale» LOGO_PDF = MARCHIO.logoPdf || ""; LOGO_CREST = MARCHIO.crest || "";
+    LOGO_DATA = MARCHIO.logo || ""; LOGO_SIDE = MARCHIO.logoAppGestionale || MARCHIO.logoSide || MARCHIO.logo || "";   // 2.11.5 logo «App Gestionale»
+    LOGO_PDF = MARCHIO.logoPdf || ""; LOGO_CREST = MARCHIO.crest || "";
     LOGO_STEMMA = MARCHIO.stemma || MARCHIO.crest || ""; LOGO_BIANCO = MARCHIO.logoBianco || "";
     const img = (sel, src) => { const x = document.querySelector(sel); if (x) { x.src = src || ""; x.hidden = !src; } };
     img("#logo", LOGO_DATA); img("#foot-logo", LOGO_CREST); img("#slogo", LOGO_SIDE); img("#mlogo", LOGO_STEMMA);
@@ -8806,7 +8818,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       cartaceo: ["Modulo cartaceo", "Moduli consegnati su carta al punto di ascolto o ricevuti per e-mail, da ricopiare nell'archivio."] }[S.view] || ["", ""];
     const col = el("div", { class: "gcol" }), rcol = S.view === "cittadini" ? colonnaDestra() : null;
     main.append(el("div", { class: "gwrap" + (rcol ? " has-r" : "") }, col, rcol));
-    if (S.view !== "eventi") col.append(el("div", { class: "phead" }, el("h1", {}, PH[0]), el("p", {}, PH[1])));
+    if (S.view !== "eventi") { const lg = { direttivo: MARCHIO.logoDirettivo, tavoli: MARCHIO.logoTavoli }[S.view], tx = [el("h1", {}, PH[0]), el("p", {}, PH[1])];      // 2.16 loghi di Direttivo e Tavoli
+      col.append(lg ? el("div", { class: "phead con-lg" }, el("img", { class: "ph-lg", src: lg, alt: "" }), el("div", {}, ...tx)) : el("div", { class: "phead" }, ...tx)); }
     if (S.view === "cittadini" || S.view === "avvisi") col.append(bannerSportello());
     if (!connected()) col.append(el("p", { class: "box" }, "Stai lavorando solo su questo dispositivo: i documenti interni restano qui finché non ti colleghi all'archivio. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati")));
     if (S.view === "cittadini") renderCittadini(col);
@@ -9605,6 +9618,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       };
       aggiornaInt(); const oc = cur.store.onChange; cur.store.onChange = () => { oc && oc(); aggiornaInt(); };
     }
+    if (rec.type === "verbale_direttivo" && MARCHIO.logoDirettivo) main.append(el("div", { class: "int-tav" }, el("img", { class: "it-lc it-cd", src: MARCHIO.logoDirettivo, alt: "Logo del Consiglio Direttivo" })));      // 2.16
     /* 2.11.2 patto di collaborazione: intestazione del Comune (stemma e nome) come nel modulo comunale */
     if (rec.type === "patto" && MARCHIO.pattoEnte && MARCHIO.pattoEnte.nome) main.append(el("div", { class: "int-ente" },
       MARCHIO.pattoEnte.logo ? el("img", { src: MARCHIO.pattoEnte.logo, alt: "Stemma del " + MARCHIO.pattoEnte.nome }) : null,
@@ -9874,7 +9888,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   function logoTavoloPdf(type, v) {
     if (type !== "verbale_tavolo" && type !== "scheda") return {};
     const n = (x => typeof x === "string" ? x : ((x && x.sel) || [])[0] || (x && x.other) || "")(v && v.tavolo);
-    const t = (S.tavoli || []).find(x => x.nome === n); return t ? { logoTavolo: t.logo || "", nomeTavolo: t.nome } : {};
+    const t = (S.tavoli || []).find(x => x.nome === n); return t ? { logoTavolo: t.logo || MARCHIO.logoTavoli || "", nomeTavolo: t.nome } : MARCHIO.logoTavoli ? { logoTavolo: MARCHIO.logoTavoli, nomeTavolo: "" } : {};
   }
   async function letteraPdf(rec) { const v = rec === cur?.rec ? cur.store.values : rec.values || {}; const atts = rec === cur?.rec ? cur.store.atts : rec.atts || [];
     await modelliMarchio(); const d = await datiLettera(rec, v, atts, true); return { bytes: await LETTERA.pdf(d), name: nomeLettera(v, "pdf"), d, v }; }
@@ -10230,7 +10244,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       nUsc = S.items.filter(i => daFirmare(i) && FORMS[i.type]?.uscita).length, nEv = EVT ? EVT.nonLette() : 0;
     const vai = (v, tab) => () => { if (tab) S.dirTab = tab; S.view = v; S.lastTab = v; renderHome(); };
     const voce = (id, icona, t, sub, fn, n) => el("button", { type: "button", class: "mvo", id: "mv-" + id, onclick: fn },
-      el("span", { class: "mvo-ic" }, svgI(icona, 21), n ? el("span", { class: "mvo-n" }, String(n)) : null), el("b", {}, t), sub ? el("small", {}, sub) : null);
+      el("span", { class: "mvo-ic" + (String(icona).startsWith("data:") ? " lg" : "") }, String(icona).startsWith("data:") ? el("img", { src: icona, alt: "" }) : svgI(icona, 21), n ? el("span", { class: "mvo-n" }, String(n)) : null), el("b", {}, t), sub ? el("small", {}, sub) : null);
     const gruppo = (t, voci) => { voci = voci.filter(Boolean); return voci.length ? el("section", { class: "mgrp" }, el("div", { class: "mlab" }, t), el("div", { class: "mgr" + (voci.length % 2 ? " dispari" : "") }, ...voci)) : null; };
     const o = S.settings.operatore;
     main.append(el("div", { class: "mtitle" }, el("h2", {}, "Menu"), el("span", {}, "Tutte le funzioni del Gestionale, divise per argomento")),
@@ -10239,8 +10253,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       gruppo("Pratiche", [voce("cittadini", "inbox", "Pratiche dei cittadini", "Segnalazioni, proposte, rifiuti, adesioni", vai("cittadini"), nNew), voce("mappa", "map", "Mappa", "Pratiche con il punto", vai("mappa")),
         voce("nuova", "piu", "Nuova pratica", "Anche da modulo cartaceo", () => mNuova()), pieno ? voce("carta", "pen", "Moduli vuoti", "Da stampare e compilare a penna", () => fogliVuoti()) : null]),
       pieno ? gruppo("Consiglio Direttivo", [voce("uff", "send", "Comunicazioni ufficiali", "Lettere, firme e PEC", vai("direttivo", "uff"), nUsc), voce("mdir", "megafono", "Al Direttivo", "Messaggi dei Coordinatori", vai("direttivo", "mdir")),
-        voce("riunioni", "firma", "Riunioni", "Convocazioni e presenze", vai("direttivo", "riunioni")), voce("componenti", "persone", "Componenti e zone", "Referenti di zona e incarichi", vai("direttivo", "componenti")),
-        voce("tavoli", "persone", "Tavoli tematici", "Componenti, pratiche, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
+        voce("riunioni", "firma", "Riunioni", "Convocazioni e presenze", vai("direttivo", "riunioni")), voce("componenti", MARCHIO.logoDirettivo || "persone", "Componenti e zone", "Referenti di zona e incarichi", vai("direttivo", "componenti")),
+        voce("tavoli", MARCHIO.logoTavoli || "persone", "Tavoli tematici", "Componenti, pratiche, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
       gruppo("Cittadini e territorio", [pieno ? voce("avvisi", "megafono", "Avvisi ai cittadini", "Pagina «Avvisi» dell'App Cittadino", vai("avvisi")) : null, voce("volontari", "cuore", "Attività dei volontari", "Riepilogo, referenti e risposte", vai("volontari")), voce("eventi", "allerta", "Eventi e criticità", "Allerta, presidio, esercitazioni", vai("eventi"), nEv),
         pieno ? voce("tessere", "tessera", "Aderenti, Albo e Direttivo", "Elenchi e tessere", vai("tessere")) : null]),
       gruppo("Il mio profilo", [pieno ? voce("mia", "tessera", "La mia tessera", "QR per farti riconoscere", () => TES && TES.mia()) : null, voce("set", "impostazioni", "Impostazioni", "Archivio, chiave, conservazione", () => renderSettings()),

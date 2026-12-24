@@ -7183,7 +7183,7 @@ function creaConsiglio(G) {
   /* 2.14 App Cittadino › Attività Comitato › Consiglio Direttivo: quali contatti personali vede chi ha una tessera */
   function contattiCitt(fatto) {
     const L = DC.componenti || [], R = L.map(c => { const k = (tipo, v) => el("input", { type: "checkbox", "data-cc": tipo, disabled: v ? null : "disabled", checked: v && c.citt && c.citt[tipo] ? "checked" : null, "aria-label": (tipo === "email" ? "Mostra l'e-mail di " : "Mostra il telefono di ") + c.nome }); return { c, e: k("email", c.email), t: k("telefono", c.telefono) }; });
-    const f = foglio("Contatti visibili ai cittadini", el("p", { class: "hint" }, "Chi ha una tessera del Comitato vede nell'App Cittadino i nomi, i ruoli e le zone dei componenti. Qui scegli chi mostra anche la propria e-mail o il telefono: chiedi prima il consenso all'interessato. Per gli altri compare l'e-mail del Comitato."),
+    const f = foglio("Contatti visibili ai cittadini", el("p", { class: "hint" }, "Chi ha una tessera del Comitato vede nell'App Cittadino i nomi, i ruoli e le zone dei componenti. Qui scegli chi mostra anche la propria e-mail o il telefono: chiedi prima il consenso all'interessato. Ognuno può sceglierlo anche da sé nell'App Direttivo, in «Messaggi dai cittadini». Per gli altri compare l'e-mail del Comitato."),
       el("div", { class: "tbl-wrap" }, el("table", { class: "tbl cc-t" }, el("thead", {}, el("tr", {}, ["Componente", "E-mail", "Telefono"].map(x => el("th", {}, x)))), el("tbody", {}, R.map(r => el("tr", {}, el("td", {}, el("b", {}, r.c.nome), el("small", { class: "muted", style: "display:block" }, r.c.ruolo)),
         el("td", {}, el("label", { class: "cc-l" }, r.e, el("span", {}, r.c.email || "manca"))), el("td", {}, el("label", { class: "cc-l" }, r.t, el("span", {}, r.c.telefono || "manca")))))))),
       el("div", { class: "inrow" }, el("button", { type: "button", class: "btn primary", id: "cc-ok", onclick: async (e) => { e.target.disabled = true;
@@ -7811,7 +7811,7 @@ function creaDocumenti(G) {
   return { render, aperto: () => !!ED, puoPdf, pdf };
 }
 </script>
-<script>window.APP_VER = "2.16.0";</script>
+<script>window.APP_VER = "2.17.0";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */

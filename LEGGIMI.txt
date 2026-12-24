@@ -20,6 +20,9 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.17
+- Archivio pronto per i messaggi dei cittadini ai componenti del Direttivo (si leggono nell'App Direttivo).
+
 NOVITÀ 2.16
 - Loghi del Consiglio Direttivo e dei Tavoli tematici in pagine, menu, verbali e resoconti (dall'archivio, file Marchio_loghi.gs).
 

@@ -687,11 +687,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .tes-sp{flex:1}.tes-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}.tes-wrap .tes-card{margin:0 auto}
 .tes-qrb{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;width:100%;max-width:400px;box-sizing:border-box}.tes-qrb b{font:700 17px "Inter",sans-serif;letter-spacing:.14em}.tes-qrb small{color:#6b6b6b;font-size:12px;text-align:center}
 .tes-qrb .tes-qr{margin:0;padding:0}
-.tes-card.dir{background:linear-gradient(150deg,#1D3F7A,#101C3A)}.tes-card.ade{background:linear-gradient(150deg,#8B1E1E,#5A1010)}.tes-card.vol{background:linear-gradient(150deg,#1F6B47,#0E3D27)}
+.tes-card.dir{background:linear-gradient(150deg,#1D3F7A,#101C3A)}.tes-card.est{background:linear-gradient(150deg,#5B3A7E,#33204A)}.tes-card.ade{background:linear-gradient(150deg,#8B1E1E,#5A1010)}.tes-card.vol{background:linear-gradient(150deg,#1F6B47,#0E3D27)}
 .tes-card.vuota{background:#f1f1f4;color:#555;box-shadow:none;border:1px dashed #c9c9d2;justify-content:center;align-items:center}
 .tes-h{display:flex;align-items:center;gap:8px;font:800 10.5px/1.2 "Inter",sans-serif;letter-spacing:.06em}.tes-h img{width:42px;height:42px;border-radius:10px;background:#fff;padding:2px;box-sizing:border-box;object-fit:contain}.tes-h small{display:block;font-weight:500;letter-spacing:0;opacity:.85}
 .tes-k{margin-left:auto;font:800 10px "Inter",sans-serif;letter-spacing:.08em;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 9px;color:#F5C451}
-.tes-card.ade .tes-k,.tes-card.vol .tes-k{color:#fff}
+.tes-card.est .tes-k,.tes-card.ade .tes-k,.tes-card.vol .tes-k{color:#fff}
 .tes-c{font:700 21px/1.2 "Inter",sans-serif;letter-spacing:.09em;margin-top:auto}.tes-n{font-weight:700;font-size:15px}.tes-card small{opacity:.85;font-size:12px}
 .tes-qr{align-self:center;background:#fff;border-radius:12px;padding:8px;margin-top:10px}.tes-qr svg{display:block;max-width:220px;height:auto}
 .tes-q{max-width:420px}
@@ -2297,6 +2297,74 @@ body.m .mtipi::-webkit-scrollbar{display:none}
 body.m .mtipi .mchip{flex:none}
 body.m .mchip-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F3F4F6;color:var(--m-mute);font:700 11.5px/20px "Inter",sans-serif;text-align:center;box-sizing:border-box}
 body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
+</style>
+<style>/* Appunti (2.13): stile Notion. Colore d'accento dal programma ospite: --apn-a / --apn-as */
+.apn{--apn-a:#8b1e1e;--apn-as:#fbeeee;--apn-l:#e9e7e3;--apn-m:#6f6e69;font-size:14.5px;color:#2b2a27}
+.apn *{box-sizing:border-box}.apn button,.apn input,.apn textarea{font:inherit;color:inherit}.apn-i{display:inline-flex;flex:none}
+.apn .apn-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--apn-l);border-radius:10px;background:#fff;font-weight:600;font-size:14px;cursor:pointer;width:auto;margin:0;white-space:nowrap}
+.apn .apn-b:hover{background:#f7f6f3}.apn .apn-b.pri{background:var(--apn-a);border-color:var(--apn-a);color:#fff}.apn .apn-b.pri:hover{filter:brightness(1.1)}.apn .apn-b.ros{background:#c0262d;border-color:#c0262d;color:#fff}.apn .apn-b:disabled{opacity:.45;cursor:default}
+.apn .apn-b.tr{border-color:transparent;background:none;padding:0 10px 0 4px}.apn .apn-b.att{background:#edf5ec;border-color:#cfe3cd;color:#2c6b36}.apn .apn-b.q{padding:0 11px;color:var(--apn-m)}.apn .apn-b.s{min-height:34px;font-size:13px;padding:0 11px}
+.apn :is(button,input,textarea,a):focus-visible{outline:2px solid var(--apn-a);outline-offset:2px}
+.apn-testa{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.apn-seg{display:inline-flex;gap:4px;background:#efeeea;border-radius:11px;padding:4px}.apn .apn-seg button{border:0;background:none;border-radius:8px;min-height:34px;padding:0 13px;font-weight:600;font-size:14px;color:var(--apn-m);cursor:pointer;margin:0;width:auto}
+.apn .apn-seg button[aria-selected=true]{background:#fff;color:#2b2a27;box-shadow:0 1px 3px rgba(0,0,0,.1)}.apn-seg em,.apn-c em{font-style:normal;font-weight:500;opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
+.apn-filtri{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}.apn-ch{display:flex;gap:6px;flex-wrap:wrap}
+.apn .apn-c,.apn .apn-f{display:inline-flex;align-items:center;gap:5px;min-height:34px;border:1px solid var(--apn-l);background:#fff;border-radius:999px;padding:0 13px;font-size:13.5px;font-weight:500;cursor:pointer;margin:0;width:auto}
+.apn .apn-c[aria-pressed=true],.apn .apn-f.on{background:var(--apn-as);border-color:var(--apn-a);color:var(--apn-a);font-weight:600}
+.apn-ql{display:flex;align-items:center;gap:7px;margin-left:auto;color:var(--apn-m);border:1px solid var(--apn-l);border-radius:10px;padding:0 10px;background:#fff;min-height:36px}.apn .apn-ql input{border:0;outline:0;background:none;width:170px;min-height:34px;padding:0;margin:0;box-shadow:none}
+.apn-tw{overflow-x:auto;border-top:1px solid var(--apn-l)}.apn .apn-tb{width:100%;border-collapse:collapse;background:none;table-layout:fixed;min-width:820px;margin:0}
+.apn-tb th{padding:0;text-align:left;border-bottom:1px solid var(--apn-l);width:124px;background:none}.apn-tb th:first-child{width:auto}.apn-tb th:nth-child(6){width:142px}.apn .apn-tb th button{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;padding:9px 8px;font-size:13px;font-weight:500;color:var(--apn-m);cursor:pointer;text-transform:none;letter-spacing:0;margin:0}.apn-tb th i{font-style:normal}
+.apn-tb th:nth-child(3),.apn-tb th:nth-child(4){width:118px}.apn-tb th:nth-child(5){width:104px}
+.apn-tb td{border-bottom:1px solid var(--apn-l);padding:5px 8px;font-size:14px;height:42px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none}.apn-tb td+td{border-left:1px solid #f1efeb}.apn-tb tbody tr{cursor:pointer}.apn-tb tbody tr:hover{background:#faf9f6}.apn-tb .scad{color:#c0262d;font-weight:600}
+.apn .apn-nm{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;width:100%;text-align:left;cursor:pointer;color:inherit;margin:0;min-height:0}.apn-nm .apn-i{color:#9b9a95}.apn-nm>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.apn-nm b{font-weight:600;text-decoration:underline;text-decoration-color:#d8d6d0;text-underline-offset:3px}
+.apn-se{font-style:normal;font-size:11.5px;color:var(--apn-m);border:1px solid var(--apn-l);border-radius:5px;padding:1px 6px;margin-left:7px;white-space:nowrap}
+.apn-t{display:inline-block;border-radius:5px;padding:2px 8px;font-size:13px;line-height:1.45;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.apn-t.gr{background:#e9e8e5;color:#37352f}.apn-t.bl{background:#d3e5ef;color:#183b56}.apn-t.vd{background:#dbeddb;color:#1c3829}.apn-t.ro{background:#ffe2dd;color:#5d1715}.apn-t.gi{background:#fdecc8;color:#4d3608}.apn-t.vi{background:#e8deee;color:#412454}.apn-t.ar{background:#fadec9;color:#49290e}
+.apn-vuoto{color:#8d8c87}.apn .apn-ce{border:0;background:none;padding:4px 6px;margin:0 -6px;border-radius:7px;cursor:pointer;max-width:100%;text-align:left;min-height:32px;width:auto}.apn .apn-ce:hover{background:#efeeea}
+.apn .apn-agg{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;color:var(--apn-m);padding:11px 8px;cursor:pointer;text-align:left;margin:0}.apn .apn-agg:hover{background:#faf9f6}
+.apn-nulla{text-align:center;padding:48px 20px;color:var(--apn-m);border-top:1px solid var(--apn-l)}.apn-nulla b{display:block;color:#2b2a27;margin-top:8px;font-size:16px}.apn-nulla p{margin:4px auto 0;max-width:420px}
+.apn-nota{font-size:13px;color:var(--apn-m);margin:12px 0 0;line-height:1.5}.apn-att{display:flex;gap:10px;align-items:center;color:var(--apn-m);padding:24px 4px}
+.apn-sp{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--apn-l);border-top-color:var(--apn-a);animation:apngira .9s linear infinite;flex:none;display:inline-block}@keyframes apngira{to{transform:rotate(1turn)}}
+/* pagina */
+.apn-pt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.apn-sx{flex:1}.apn-sv{font-size:13px;color:var(--apn-m)}.apn-sv.ko{color:#c0262d;font-weight:600}
+.apn-pg{background:#fff;border:1px solid var(--apn-l);border-radius:14px;padding:44px clamp(18px,8%,96px) 60px;min-height:60vh}
+.apn .apn-tit{display:block;width:100%;border:0;outline:0;resize:none;overflow:hidden;font-size:34px;font-weight:700;line-height:1.2;padding:0;margin:0 0 16px;background:none;min-height:0;box-shadow:none;border-radius:0}.apn-tit::placeholder{color:#c9c7c1}
+.apn-prs{display:grid;gap:2px;padding-bottom:14px;border-bottom:1px solid var(--apn-l)}.apn-pr{display:grid;grid-template-columns:160px 1fr;align-items:center;min-height:36px}.apn-pl{display:flex;align-items:center;gap:8px;color:var(--apn-m);font-size:14px}.apn-pv{min-width:0;padding-left:6px}
+.apn .apn-da{border:0;background:none;padding:4px 6px;margin:0 -6px;border-radius:7px;min-height:32px;width:auto;box-shadow:none}.apn .apn-da:hover{background:#efeeea}
+.apn-in{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--apn-l);font-size:14px}.apn-in>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.apn-in p{flex-basis:100%;margin:0 0 0 23px;color:var(--apn-m)}
+.apn-ba{display:flex;flex-wrap:wrap;gap:2px;align-items:center;position:sticky;top:0;background:#fff;padding:9px 0;z-index:3;border-bottom:1px solid #f1efeb}.apn .apn-ba button{border:0;background:none;border-radius:7px;min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:15px;margin:0;padding:0 8px;width:auto;color:#4a4945}.apn .apn-ba button:hover{background:#efeeea}.apn .apn-ba .l{font-size:13.5px;font-weight:500}.apn-ba>i{width:1px;height:20px;background:var(--apn-l);margin:0 6px}.apn .apn-ba .f-T{font-weight:700;font-size:18px}.apn .apn-ba .f-t{font-weight:700;font-size:14px}.apn .apn-ba .f-B{font-weight:800}.apn .apn-ba .f-I{font-style:italic;font-family:Georgia,serif}
+.apn-ed{outline:0;min-height:220px;padding:14px 0;font-size:16px;line-height:1.6;overflow-wrap:anywhere;position:relative}.apn-ed.vuoto::before{content:attr(data-ph);color:#a3a19b;position:absolute;pointer-events:none}
+.apn-ed p{margin:0 0 6px;min-height:1.6em}.apn-ed h2{font-size:23px;line-height:1.3;margin:22px 0 6px;font-weight:700}.apn-ed h3{font-size:18.5px;line-height:1.35;margin:16px 0 4px;font-weight:700}.apn-ed ul,.apn-ed ol{margin:4px 0 8px;padding-left:26px}.apn-ed li{margin:2px 0}.apn-ed a{color:var(--apn-a)}.apn-ed blockquote{margin:8px 0;padding:2px 0 2px 14px;border-left:3px solid #37352f}
+.apn-ed ul.apn-ck{list-style:none;padding-left:0}.apn-ed ul.apn-ck>li{position:relative;padding-left:28px;min-height:1.6em}.apn-ed ul.apn-ck>li::before{content:"";position:absolute;left:2px;top:.3em;width:17px;height:17px;border:1.8px solid #6f6e69;border-radius:4px;cursor:pointer}.apn-ed ul.apn-ck>li[data-c]{color:#8d8c87;text-decoration:line-through}.apn-ed ul.apn-ck>li[data-c]::before{background:var(--apn-a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='m5 12 5 5L19 7'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--apn-a)}
+.apn-ed figure{margin:10px 0}.apn-fo img{display:block;max-width:100%;max-height:560px;border-radius:8px;cursor:zoom-in}.apn-fi{display:flex;align-items:center;gap:10px;background:#f7f6f3;border-radius:9px;padding:11px 13px;cursor:pointer}.apn-fi b{flex:1;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}.apn-fi small{color:var(--apn-m)}
+.apn-up{display:flex;gap:10px;align-items:center;padding:11px 13px;background:var(--apn-as);border-radius:9px;font-size:14px}
+.apn-al h3{font-size:14px;color:var(--apn-m);font-weight:600;margin:18px 0 6px}.apn-all{display:grid;gap:6px}.apn-all>div{display:flex;align-items:center;border:1px solid var(--apn-l);border-radius:9px}.apn .apn-an{flex:1;min-width:0;display:flex;gap:10px;align-items:center;border:0;background:none;padding:9px 12px;text-align:left;cursor:pointer;margin:0}.apn-an b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis}.apn-an span:last-child{min-width:0}.apn-an small{color:var(--apn-m)}
+.apn .apn-x{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--apn-m);border-radius:9px;flex:none;margin:0;padding:0;min-height:0}
+/* menu e finestre */
+.apn.apn-mn{position:fixed;z-index:4000;background:#fff;border:1px solid var(--apn-l);border-radius:10px;box-shadow:0 10px 30px rgba(15,15,15,.16);padding:6px;min-width:190px;display:grid}.apn.apn-mn button{border:0;background:none;padding:7px 9px;text-align:left;border-radius:7px;cursor:pointer;min-height:38px;margin:0;width:auto}.apn.apn-mn button:hover,.apn.apn-mn button[aria-checked=true]{background:#f1f0ec}.apn.apn-mn .apn-mv{color:var(--apn-m);font-size:13.5px}
+.apn.apn-ov{position:fixed;inset:0;z-index:3900;background:rgba(20,18,15,.42);display:grid;place-items:center;padding:16px}.apn-dl{background:#fff;border-radius:16px;padding:20px 22px 22px;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}.apn-dh{display:flex;align-items:center;gap:10px}.apn-dh h2{flex:1;font-size:19px;margin:0;line-height:1.3}.apn-dl p{margin:8px 0 14px;line-height:1.5}.apn-az{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.apn-tv{display:grid;gap:7px}.apn-tv label{display:flex;gap:11px;align-items:center;border:1px solid var(--apn-l);border-radius:11px;padding:10px 12px;cursor:pointer;margin:0}.apn-tv label:has(input:checked){border-color:var(--apn-a);background:var(--apn-as)}.apn-tv .gia{opacity:.55;cursor:default}.apn .apn-tv input{width:19px;height:19px;accent-color:var(--apn-a);flex:none;margin:0;min-height:0}.apn-tv img,.apn-lg{width:36px;height:36px;border-radius:9px;object-fit:cover;flex:none}.apn-lg{display:grid;place-items:center;background:#efeeea;font-weight:700}.apn-tv b{display:block;font-size:14.5px}.apn-tv small{color:var(--apn-m);font-size:13px}
+.apn-lb{display:block;font-weight:600;font-size:14px;margin-top:14px}.apn .apn-lb textarea{display:block;width:100%;border:1px solid #d8d6d0;border-radius:10px;padding:10px 12px;margin-top:6px;font-weight:400;resize:vertical}
+/* nel Tavolo */
+.apn-tvs{margin:18px 0}.apn-tvs>h3{font-size:16px;margin:0 0 8px}.apn-prp{border:1px solid var(--apn-l);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.apn .apn-po{flex:1 1 260px;min-width:0;display:flex;gap:10px;border:0;background:none;text-align:left;padding:0;cursor:pointer;align-items:flex-start;margin:0}.apn-po b{display:block;font-size:15px}.apn-po small{display:block;color:var(--apn-m);font-size:13px;margin-top:2px}.apn-po .n{color:#2b2a27}.apn-pa{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+@media (max-width:760px){
+  .apn-testa .apn-seg{width:100%}.apn .apn-seg button{flex:1;padding:0 8px}.apn .apn-testa>.apn-b{width:100%;min-height:46px}.apn-ch{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}.apn .apn-c{flex:none;min-height:38px}.apn-ql{flex:1;margin:0;min-height:40px}.apn .apn-ql input{width:100%;font-size:16px}.apn .apn-f{min-height:40px}
+  .apn-tw{overflow:visible;border:0}.apn .apn-tb{min-width:0;display:block}.apn-tb thead{display:none}.apn-tb tbody{display:grid;gap:8px}.apn-tb tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#fff;border:1px solid var(--apn-l);border-radius:13px;padding:11px 13px}.apn-tb td,.apn-tb td+td{border:0;padding:0;height:auto;font-size:13px}.apn-tb .c-nome{flex-basis:100%;white-space:normal}.apn-nm b{font-size:15.5px;text-decoration:none}.apn-tb .c-inizio,.apn-tb .c-fine,.apn-tb .c-autore{color:var(--apn-m)}.apn-tb .c-inizio{order:2}.apn-tb .c-fine{order:3}.apn-tb .c-fine::before{content:"→ "}.apn-tb .c-autore{order:4;margin-left:auto}.apn .apn-tb .apn-ce{margin:0;padding:3px 0;min-height:36px}.apn-tb .c-priorita:has(.apn-vuoto){display:none}
+  .apn-pg{padding:20px 16px 40px;border-radius:16px}.apn .apn-tit{font-size:26px}.apn-pr{grid-template-columns:126px 1fr;min-height:42px}.apn-pt .apn-b:not(.tr) span:last-child{font-size:13.5px}.apn-pt .apn-sv{flex:1;text-align:right}.apn-pt #apn-del{order:0}.apn-pt .apn-sx{order:1;flex:1 0 100%;height:0}.apn-pt #apn-pub,.apn-pt #apn-ino{order:2;flex:1 1 40%;padding:0 8px;min-height:46px}.apn .apn-da{font-size:16px}.apn .apn-ba button{min-width:40px;min-height:42px}.apn-ba>i{display:none}
+  .apn.apn-ov{place-items:end center;padding:0}.apn-dl{border-radius:20px 20px 0 0;width:100%;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.apn-az .apn-b{flex:1;min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){.apn-sp{animation-duration:3s}}
+</style><style>/* Documenti su carta intestata (2.13) */
+.dcw-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.dcw-top .tes-q{margin-left:auto;max-width:280px}.dcw-top .btn{display:inline-flex;gap:8px;align-items:center}
+.dcw-n{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;cursor:pointer;padding:4px 0;font:inherit;color:inherit}.dcw-n b{display:block;font-size:15px}.dcw-n small{color:var(--muted,#6b665f)}.dcw-n:hover b{text-decoration:underline}
+.dcw-i{width:34px;height:40px;border-radius:6px;background:#8b1e1e;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.dcw-v{text-align:center;padding:56px 20px;background:#fff;border:1px solid #e4dfd6;border-radius:14px}.dcw-v b{display:block;font-size:17px;margin-top:10px}.dcw-v p{margin:4px auto 0;max-width:440px;color:#6b665f}
+.dcw-ed{position:fixed;inset:0;z-index:5000;background:#e6e6e6;display:flex;flex-direction:column}.dcw-b{display:flex;gap:12px;align-items:center;padding:9px 14px;background:#fff;border-bottom:1px solid #d9d3c9}.dcw-b .btn{margin:0;white-space:nowrap}
+.dcw-ed .dcw-nome{border:1px solid transparent;border-radius:8px;padding:7px 10px;font:600 16px/1.3 Inter,sans-serif;width:clamp(180px,28vw,420px);background:none;margin:0}.dcw-ed .dcw-nome:hover:not([readonly]),.dcw-ed .dcw-nome:focus{border-color:#cfc8bc;background:#fff}
+.dcw-ci{background:#e7f3ea;color:#1c5b32;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;white-space:nowrap}.dcw-st{font-size:13.5px;color:#6b665f}.dcw-st.ko{color:#b3261e;font-weight:600}
+.dcw-f{flex:1;border:0;width:100%;display:block}body.dcw-on{overflow:hidden}
+.dcw-att{position:fixed;inset:0;z-index:5000;background:rgba(255,255,255,.86);display:flex;gap:14px;align-items:center;justify-content:center;font-weight:600}.dcw-q{max-width:480px;padding:22px}
+@media (max-width:1100px){.dcw-b{flex-wrap:wrap}.dcw-ci{display:none}}
 </style>
 </head>
 <body>
@@ -5809,7 +5877,7 @@ if (typeof module !== "undefined") module.exports = ELENCHI;
 function creaTessere(G) {
   const { el, toast, api, isCoord, isM, svgI, S, connected, openRecord, ic } = G, apiC = G.apiC || api;
   let D = null, tab = "aderenti", q = "", box = null;
-  const TIPO = { aderente: "Tessera aderente", volontario: "Tessera dell'Albo dei Volontari", direttivo: "Tessera del Consiglio Direttivo" };
+  const TIPO = { aderente: "Tessera aderente", volontario: "Tessera dell'Albo dei Volontari", direttivo: "Tessera del Consiglio Direttivo", esterno: "Tessera Partecipante esterno" };
   const chip = (t, tono) => el("span", { class: "chipx " + (tono || "") }, t);
   const stT = (s) => chip(s, s === "Attiva" ? "ok" : s === "Cancellazione richiesta" ? "warn" : "acc");
   const RUOLO = (r) => /coordinat/i.test(r) ? "COORDINATORE" : /segretar/i.test(r) ? "SEGRETARIO" : /^\s*invitat/i.test(r) ? "INVITATO" : "CONSIGLIERE";
@@ -5822,13 +5890,13 @@ function creaTessere(G) {
   }
   /* tessera disegnata (stessa grafica dell'App Cittadino / App Direttivo) */
   function carta(t, conQr) {
-    const cls = t.tipo === "aderente" ? "ade" : t.tipo === "volontario" ? "vol" : "dir";
+    const cls = t.tipo === "aderente" ? "ade" : t.tipo === "volontario" ? "vol" : t.tipo === "esterno" ? "est" : "dir";
     const qr = el("div", { class: "tes-qr" }); if (conQr && t.qr) qr.innerHTML = QR.svg(t.qr, 4);
     const card = el("div", { class: "tes-card " + cls },
       el("div", { class: "tes-h" }, (typeof LOGO_BIANCO !== "undefined" && LOGO_BIANCO) || G.CREST ? el("img", { class: (typeof LOGO_BIANCO !== "undefined" && LOGO_BIANCO) ? "tes-lb" : "", src: (typeof LOGO_BIANCO !== "undefined" && LOGO_BIANCO) || G.CREST, alt: "" }) : null, el("span", {}, String(MARCHIO.etichetta || "Comitato").toUpperCase(), el("small", {}, [String(MARCHIO.breve || "").replace(/^Comitato\s+(Territoriale\s+)?/i, ""), MARCHIO.citta].filter(Boolean).join(" · "))),
-        el("span", { class: "tes-k" }, t.tipo === "direttivo" ? RUOLO(t.ruolo) : t.tipo === "aderente" ? "ADERENTE" : "VOLONTARIO")),
+        el("span", { class: "tes-k" }, t.tipo === "direttivo" ? RUOLO(t.ruolo) : t.tipo === "aderente" ? "ADERENTE" : t.tipo === "esterno" ? "PARTECIPANTE ESTERNO" : "VOLONTARIO")),
       el("b", { class: "tes-c" }, t.codice), el("span", { class: "tes-n" }, t.nome),
-      el("small", {}, [t.tipo === "direttivo" ? t.ruolo : t.zona, (t.tipo === "direttivo" ? "in carica dal " : t.tipo === "aderente" ? "aderente dal " : "nell'Albo dal ") + String(t.dal || t.rilasciata || "").slice(0, 10)].filter(Boolean).join(" · ")));
+      el("small", {}, [t.tipo === "direttivo" || t.tipo === "esterno" ? t.ruolo : t.zona, (t.tipo === "esterno" ? "Tavoli tematici dal " : t.tipo === "direttivo" ? "in carica dal " : t.tipo === "aderente" ? "aderente dal " : "nell'Albo dal ") + String(t.dal || t.rilasciata || "").slice(0, 10)].filter(Boolean).join(" · ")));
     /* 2.9.9: il QR sta sotto la tessera, in un riquadro bianco, così la tessera conserva le proporzioni di una carta (85,6 × 54 mm) */
     if (!(conQr && t.qr)) return card;
     return el("div", { class: "tes-wrap" }, card, el("div", { class: "tes-qrb" }, qr, el("b", {}, t.codice)));
@@ -5880,7 +5948,7 @@ function creaTessere(G) {
   async function ricarica() { try { D = await apiC("tessere_elenco"); disegna(); } catch (e) { toast(e.message, "warn"); } }
   function disegna() {
     if (!box) return; box.innerHTML = "";
-    const coord = D.puoi, nA = D.aderenti.length, nAt = D.aderenti.filter(x => x.tessera).length, nV = D.albo.length, nVt = D.albo.filter(x => x.tessera).length, nR = D.richieste.length;
+    const coord = D.puoi, nA = D.aderenti.length, nAt = D.aderenti.filter(x => x.tessera).length, nV = D.albo.length, nVt = D.albo.filter(x => x.tessera).length, nR = D.richieste.length, nE = EST().filter(x => x.stato === "In attesa").length;
     const m = D.mia;
     box.append(el("div", { class: "tes-top" },
       el("button", { type: "button", class: "tes-mia", onclick: mia }, m ? carta(m, false) : el("div", { class: "tes-card dir vuota" }, el("b", {}, "La mia tessera"), el("small", {}, "Non ancora rilasciata")),
@@ -5888,7 +5956,7 @@ function creaTessere(G) {
       el("div", { class: "tes-kpi" },
         kpi(nA, "Aderenti", nAt + " con tessera"), kpi(nV, "Albo dei Volontari", nVt + " con tessera · " + D.albo.filter(x => x.minorenne).length + " minorenni"),
         kpi(D.direttivo.length, "Consiglio Direttivo", D.direttivo.filter(x => x.tessera).length + " con tessera"), kpi(nR, "Cancellazioni", "da registrare", nR ? "warn" : ""))));
-    const T = [["aderenti", "Aderenti · " + nA], ["albo", "Albo dei Volontari · " + nV], ["direttivo", "Consiglio Direttivo · " + D.direttivo.length], ["richieste", "Cancellazioni" + (nR ? " · " + nR : "")], ["chiuse", "Tessere chiuse"]].concat(D.puoi ? [["operatori", "Operatori"]] : []);
+    const T = [["aderenti", "Aderenti · " + nA], ["albo", "Albo dei Volontari · " + nV], ["esterni", "Partecipanti esterni · " + EST().filter(x => x.stato !== "Non accettata").length + (nE ? " (" + nE + " da decidere)" : "")], ["direttivo", "Consiglio Direttivo · " + D.direttivo.length], ["richieste", "Cancellazioni" + (nR ? " · " + nR : "")], ["chiuse", "Tessere chiuse"]].concat(D.puoi ? [["operatori", "Operatori"]] : []);
     box.append(el("div", { class: "cards fchips ptabs", role: "tablist" }, T.map(([k, l]) => el("button", { type: "button", role: "tab", class: "fchip" + (tab === k ? " on" : ""), "aria-selected": tab === k ? "true" : "false", onclick: () => { tab = k; disegna(); } }, l))));
     const cerca = el("input", { type: "search", class: "tes-q", placeholder: "Cerca per nome, codice, pratica o zona", value: q, "aria-label": "Cerca" });
     let t0 = 0; cerca.oninput = () => { clearTimeout(t0); t0 = setTimeout(() => { q = cerca.value.trim().toLowerCase(); disegna(); const n = box.querySelector(".tes-q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
@@ -5900,6 +5968,8 @@ function creaTessere(G) {
     const ok = (x) => !q || JSON.stringify(x).toLowerCase().includes(q);
     if (tab === "aderenti") tabella(["Aderente", "Pratica", "Contatti", "Tessera", ""], D.aderenti.filter(ok).map(x => riga(x, "aderente")), "Nessuna dichiarazione di adesione.");
     else if (tab === "albo") tabella(["Volontario", "Pratica", "Contatti", "Tessera", ""], D.albo.filter(ok).map(x => riga(x, "volontario")), "Nessuna iscrizione all'Albo.");
+    else if (tab === "esterni") { box.append(el("p", { class: "hint" }, "Esperti e rappresentanti di associazioni che partecipano solo ai Tavoli tematici, su invito del Referente e con funzione consultiva (art. 24). Chiedono la tessera dall'App Cittadino; la rilasciano i Coordinatori."));
+      tabella(["Persona", "Richiesta", "Tavoli", "Tessera", ""], EST().filter(ok).map(rigaEst), "Nessuna richiesta di partecipanti esterni."); }
     else if (tab === "direttivo") { tabella(["Componente", "Ruolo", "Contatti", "Tessera", ""], D.direttivo.filter(ok).map(rigaDir), "Nessun componente attivo.");
       if (G.vaiComponenti) box.append(el("p", { class: "hint" }, "Zone, incarichi e Tavoli di ciascuno: ", el("button", { type: "button", class: "link", id: "tes-vai-comp", onclick: () => G.vaiComponenti() }, "Consiglio Direttivo › Componenti e ruoli"), ". I dati sono gli stessi: una modifica fatta qui si vede anche là.")); }
     else if (tab === "richieste") tabella(["Intestatario", "Tessera", "Richiesta", "", ""], D.richieste.filter(ok).map(rigaRich), "Nessuna richiesta di cancellazione da registrare.");
@@ -5952,6 +6022,33 @@ function creaTessere(G) {
     return [el("b", {}, t.nome), el("div", {}, el("span", { class: "mono" }, t.codice), " ", stT(t.stato)), el("small", {}, t.motivo || ""),
       el("button", { type: "button", class: "link", onclick: () => openRecord(t.rif) }, "Apri " + t.rif),
       D.puoi ? el("button", { type: "button", class: "btn small primary", onclick: () => registra(t) }, "Registra la cancellazione") : null];
+  }
+  /* 2.13 partecipanti esterni ai Tavoli tematici */
+  const EST = () => D.esterni || [];
+  const nomeTav = (id) => ((S.tavoli || []).find(t => t.id === id) || {}).nome || id;
+  function rigaEst(x) {
+    const at = x.stato === "In attesa";
+    return [el("div", {}, el("b", {}, x.nome), el("small", { class: "muted", style: "display:block" }, [x.ente, x.qualifica].filter(Boolean).join(" · "))),
+      el("div", {}, el("span", { class: "mono" }, x.id), " ", chip(x.stato, at ? "warn" : x.stato === "Accettata" ? "ok" : "acc"), el("small", { class: "muted", style: "display:block" }, String(x.ricevuto || "").slice(0, 10) + " · " + x.email + (x.telefono ? " · " + x.telefono : "")), x.motivo ? el("small", { style: "display:block" }, "«" + x.motivo + "»") : null),
+      (x.tavoli || []).map(nomeTav).join(", ") || "Nessuna preferenza", x.tessera ? cellaTessera(x.tessera) : "",
+      !D.puoi ? null : el("div", { class: "tes-az" }, at ? el("button", { type: "button", class: "btn small primary", "data-est": x.id, onclick: () => decidiEst(x) }, "Esamina la richiesta") : null,
+        x.tessera && x.tessera.stato === "Attiva" ? [el("button", { type: "button", class: "btn small", onclick: () => invia(x.tessera, x.email) }, svgI("mail", 15), x.tessera.inviata ? "Invia di nuovo" : "Invia il codice"), el("button", { type: "button", class: "btn small", onclick: () => mostra(x.tessera) }, "Vedi"), el("button", { type: "button", class: "link small", onclick: () => revoca(x.tessera) }, "Revoca")]
+          : x.stato === "Accettata" && !x.tessera ? el("button", { type: "button", class: "btn small", onclick: () => rilascia("esterno", x.id, x) }, "Rilascia di nuovo la tessera") : null)];
+  }
+  async function decidiEst(x) {
+    let T = []; try { T = (await apiC("tavoli_list")).tavoli.filter(t => t.stato === "Attivo"); } catch (e) { toast(e.message, "warn"); return; }
+    const ck = T.map(t => { const i = el("input", { type: "checkbox", value: t.id, checked: (x.tavoli || []).includes(t.id) ? "checked" : null }); return el("label", { class: "opt single" }, i, " " + t.nome + (t.referente ? " (Referente " + t.referente + ")" : "")); });
+    const nota = el("textarea", { rows: 2, id: "est-nota", maxlength: 300, placeholder: "Facoltativa: se non accogli la richiesta la legge la persona" }), sc = () => ck.filter(l => l.querySelector("input").checked).map(l => l.querySelector("input").value);
+    const manda = async (accetta, e) => { if (accetta && !sc().length) { toast("Scegli almeno un Tavolo.", "warn"); return; } if (!accetta && !confirm("Non accogliere la richiesta? " + x.nome + " riceve un'e-mail.")) return; e.target.disabled = true;
+      try { const r = await api("esterno_esito", { id: x.id, accetta, tavoli: sc(), nota: nota.value.trim() }); f.close();
+        if (!accetta) { toast("Richiesta non accolta: " + x.nome + " riceve un'e-mail.", "ok"); ricarica(); return; }
+        const g = foglio("Tessera rilasciata", carta(r.tessera, false), el("div", { class: "tes-att" }, el("span", {}, "Codice di attivazione"), el("b", {}, r.attivazione), el("small", {}, "Si vede solo ora. Vale una volta e collega la tessera a un solo telefono.")),
+          el("button", { type: "button", class: "btn primary", onclick: () => { g.close(); invia(r.tessera, x.email); } }, svgI("mail", 16), "Invia per e-mail a " + x.email), el("button", { type: "button", class: "btn", onclick: () => stampa(r.tessera, r.attivazione) }, "Stampa la ricevuta da consegnare"), el("button", { type: "button", class: "link", onclick: () => g.close() }, "Chiudi"));
+        ricarica(); } catch (y) { e.target.disabled = false; toast(y.message, "warn"); } };
+    const f = foglio("Richiesta di " + x.nome, el("div", { class: "tes-dl" }, ...[["Ente o associazione", x.ente], ["Competenza", x.qualifica], ["E-mail", x.email], ["Telefono", x.telefono], ["Motivo", x.motivo]].filter(r => r[1]).map(([k, v]) => el("div", {}, el("span", {}, k), el("b", {}, v)))),
+      el("div", { class: "field" }, el("label", { class: "lab" }, "A quali Tavoli partecipa"), ...(ck.length ? ck : [el("p", { class: "hint" }, "Nessun Tavolo attivo.")])), el("div", { class: "field" }, el("label", { class: "lab", for: "est-nota" }, "Nota"), nota),
+      el("p", { class: "hint" }, "Gli esterni partecipano su invito del Referente (art. 24, c. 2): sentilo prima di accogliere. La tessera non dà diritto di voto e non apre il Gestionale né l'App Direttivo."),
+      el("div", { class: "inrow" }, el("button", { type: "button", class: "btn primary", id: "est-si", onclick: e => manda(true, e) }, "Accogli e rilascia la tessera"), el("button", { type: "button", class: "btn", id: "est-no", onclick: e => manda(false, e) }, "Non accogliere")));
   }
   async function rilascia(tipo, rif, x) {
     if (!confirm("Rilasciare la " + TIPO[tipo].toLowerCase() + " a " + x.nome + "?" + (tipo === "direttivo" && x.tessera ? "\nLa tessera attuale " + x.tessera.codice + " verrà revocata." : ""))) return;
@@ -6425,7 +6522,7 @@ function creaTavoli(G) {
         el("div", { class: "tv-az" }, (t.guida || D.coordinatore) && t.stato !== "Chiuso" ? el("button", { type: "button", class: "btn small", id: "tv-logo-b", onclick: () => cambiaLogo(t, box) }, svgI("foto", 15), t.logo ? "Cambia il logo" : "Aggiungi il logo") : null, chip(t.stato, t.stato === "Attivo" ? "ok" : ""))),
       el("div", { class: "tv-tabs", role: "tablist" }, ...tabs.map(([k, l]) => el("button", { type: "button", role: "tab", class: "chipb" + (tabT === k ? " on" : ""), "data-tab": k, onclick: () => { tabT = k; box.querySelector(".tv-det").replaceWith(scheda(t, box)); } }, l))),
       corpo);
-    const parti = tabT === "pratiche" ? tabPratiche(t, box) : tabT === "schede" ? tabSchede(t, box) : tabT === "riunioni" ? tabRiunioni(t, box) : tabT === "proposte" ? tabProposte(t.proposte, box) : tabInfo(t, box);
+    const parti = tabT === "pratiche" ? tabPratiche(t, box) : tabT === "schede" ? tabSchede(t, box) : tabT === "riunioni" ? tabRiunioni(t, box) : tabT === "proposte" ? [APPUNTI.perTavolo(t, (t.guida || D.coordinatore) && t.stato === "Attivo", () => rifai(box, disegna)), el("h3", { class: "tv-h3" }, "Proposte del Tavolo al Direttivo")].concat(tabProposte(t.proposte, box)) : tabInfo(t, box);
     corpo.append(...parti.filter(Boolean));
     return s;
   }
@@ -6499,11 +6596,11 @@ function creaTavoli(G) {
     if (!R.length || !(t.guida || D.coordinatore)) return null;
     return el("div", { class: "tv-box tv-rich", id: "tv-richieste" }, el("h3", {}, "Richieste di entrare nel Tavolo · " + R.length),
       ...R.map(r => {
-        const ru = sel("tv-ru-" + r.nome.replace(/\W+/g, ""), ["Nucleo stabile", "Partecipante"], r.ruolo || "Nucleo stabile"); ru.setAttribute("aria-label", "Ruolo di " + r.nome);
+        const ru = sel("tv-ru-" + r.nome.replace(/\W+/g, ""), r.tipo === "Esterno" ? ["Esperto invitato"] : r.tipo === "Volontario" ? ["Partecipante"] : ["Nucleo stabile", "Partecipante"], r.ruolo || "Nucleo stabile"); ru.setAttribute("aria-label", "Ruolo di " + r.nome);
         const decidi = async (e, accetta) => { e.target.disabled = true; const nota = accetta ? "" : (prompt("Motivo (facoltativo, lo riceve " + r.nome + "):") || "");
-          try { await api("tavolo_richiesta_esito", { id: t.id, nome: r.nome, accetta, ruolo: ru.value, nota }); toast(accetta ? r.nome + " è entrato nel Tavolo." : "Richiesta non accolta.", "ok"); rifai(box, disegna); }
+          try { await api("tavolo_richiesta_esito", { id: t.id, nome: r.nome, tipo: r.tipo || "Direttivo", accetta, ruolo: ru.value, nota }); toast(accetta ? r.nome + " è entrato nel Tavolo." : "Richiesta non accolta.", "ok"); rifai(box, disegna); }
           catch (x) { e.target.disabled = false; toast(x.message, "warn"); } };
-        return el("div", { class: "tv-row" }, el("span", { class: "tv-row-t" }, el("b", {}, r.nome), el("small", {}, "Componente del Direttivo · " + String(r.t || "").slice(0, 10) + (r.motivo ? " · «" + r.motivo + "»" : ""))), ru,
+        return el("div", { class: "tv-row" }, el("span", { class: "tv-row-t" }, el("b", {}, r.nome), el("small", {}, ({ Aderente: "Aderente · dall'App Cittadino", Volontario: "Volontario dell'Albo · dall'App Cittadino", Esterno: "Partecipante esterno" + (r.ente ? " (" + r.ente + ")" : "") }[r.tipo] || "Componente del Direttivo") + " · " + String(r.t || "").slice(0, 10) + (r.motivo ? " · «" + r.motivo + "»" : ""))), ru,
           el("button", { type: "button", class: "btn small primary", "data-accetta": r.nome, onclick: (e) => decidi(e, true) }, "Accogli"),
           el("button", { type: "button", class: "link small", onclick: (e) => decidi(e, false) }, "Non accogliere"));
       }));
@@ -7112,7 +7209,411 @@ const CARTA = (function () {
   return { html, stampa, elenco };
 })();
 </script>
-<script>window.APP_VER = "2.12.1";</script>
+<script>/* 2.13 – Appunti: database personale in stile Notion, uguale nel Gestionale e nell'App Direttivo (stesso file, stile in appunti.css).
+   Elenco a colonne (Status, Data inizio, Data fine, Priorità, Categoria) e pagina aperta con le proprietà in alto e il testo libero sotto.
+   Una pagina resta personale finché non si pubblica al Direttivo o si inoltra a un Tavolo tematico come «Proposta Direttivo».
+   Il programma ospite passa: call(azione, dati), toast(testo), vai(id|null), fissa(id), riduci(file) facoltativo. */
+"use strict";
+const APPUNTI = (function () {
+  let H = {}, D = null, vista = "miei", cat = "", stato = "", q = "", ord = { k: "", v: 1 }, P = null, box = null;
+  const STATI = [["Nuovo", "gr"], ["In progress", "bl"], ["Fatto", "vd"]], PRIO = [["Alto", "ro"], ["Medio", "gi"], ["Basso", "vd"]], CAT = [["Idee/Proposte", "vi"], ["Problemi", "ar"], ["Altro", "gr"]];
+  const TONO = { stato: Object.fromEntries(STATI), priorita: Object.fromEntries(PRIO), categoria: Object.fromEntries(CAT), esito: { "Da valutare": "gi", "Presa in carico": "bl", "Conclusa": "vd", "Non accolta": "ro" } };
+  const h = (tag, a, ...k) => { const e = document.createElement(tag); for (const [n, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (n.startsWith("on")) e[n] = v; else if (n === "class") e.className = v; else if (n === "html") e.innerHTML = v; else e.setAttribute(n, v === true ? "" : v); }
+    k.flat(Infinity).forEach(x => { if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(String(x))); }); return e; };
+  const IC = { pag: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', piu: '<path d="M12 5v14M5 12h14"/>', cerca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', back: '<path d="m15 6-6 6 6 6"/>',
+    stato: '<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/>', data: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', prio: '<path d="M5 21V4h13l-3 4.5L18 13H5"/>', cat: '<path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    pub: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 14v5h14v-5"/>', inoltra: '<path d="m21 3-9.5 9.5M21 3l-6 18-3.5-8.5L3 9z"/>', cest: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', foto: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 17 5-4 4 3 3-2 4 3"/>', file: '<path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/>',
+    punti: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', ck: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', agg: '<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>', next: '<path d="m9 6 6 6-6 6"/>', num: '<path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M4 14h2.5L4 18h2.5"/>' };
+  const ic = (n, s) => { const e = document.createElement("span"); e.className = "apn-i"; e.setAttribute("aria-hidden", "true"); e.innerHTML = `<svg viewBox="0 0 24 24" width="${s || 18}" height="${s || 18}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ""}</svg>`; return e; };
+  const tag = (v, tono) => v ? h("span", { class: "apn-t " + (tono || "gr") }, v) : h("span", { class: "apn-vuoto" }, "Vuoto");
+  const dIt = (d) => { const m = String(d || "").match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${+m[3]} ${["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"][+m[2] - 1]} ${m[1]}` : ""; };
+  const oggi = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  const err = (e) => H.toast(e && e.message || String(e), "warn");
+  const bz = { get(id) { try { return JSON.parse(localStorage.getItem("apn_" + id) || "null"); } catch (e) { return null; } }, set(id, v) { try { v ? localStorage.setItem("apn_" + id, JSON.stringify(v)) : localStorage.removeItem("apn_" + id); } catch (e) { } } };
+
+  /* ---------------- testo della pagina: HTML semplice, sempre ricostruito da un elenco chiuso di elementi (niente codice da altri) */
+  const OKT = { P: "p", DIV: "p", BR: "br", H1: "h2", H2: "h2", H3: "h3", B: "b", STRONG: "b", I: "i", EM: "i", U: "u", S: "s", UL: "ul", OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", A: "a", FIGURE: "figure" };
+  function pulisci(html) {
+    const src = new DOMParser().parseFromString("<body>" + String(html || "") + "</body>", "text/html").body, out = document.createElement("div");
+    const giro = (da, a) => da.childNodes.forEach(n => {
+      if (n.nodeType === 3) { a.append(document.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|SVG|MATH)$/i.test(n.nodeName)) return;
+      const t = OKT[n.nodeName]; if (!t) { giro(n, a); return; }
+      const e = document.createElement(t);
+      if (t === "figure") { const id = n.getAttribute("data-f") || ""; if (!/^[\w-]{4,80}$/.test(id)) return; e.setAttribute("data-f", id); a.append(e); return; }
+      if (t === "ul" && n.classList.contains("apn-ck")) e.className = "apn-ck";
+      if (t === "li" && n.getAttribute("data-c") === "1") e.setAttribute("data-c", "1");
+      if (t === "a") { const u = n.getAttribute("href") || ""; if (/^(https?:|mailto:|tel:)/i.test(u)) { e.href = u; e.target = "_blank"; e.rel = "noopener noreferrer"; } }
+      a.append(e); giro(n, e);
+    });
+    giro(src, out);
+    for (let x; (x = out.querySelector("p ul,p ol,p p,p h2,p h3,p figure,p blockquote"));) { const g = x.closest("p") === x ? x.parentNode.closest("p") : x.closest("p"); g.replaceWith(...g.childNodes); }   // il browser a volte annida elenchi e paragrafi
+    while (out.lastChild && out.lastChild.nodeName === "P" && !out.lastChild.textContent && out.childNodes.length > 1 && !out.lastChild.querySelector("br")) out.lastChild.remove();
+    return out;
+  }
+  const serie = (ed) => { const c = pulisci(ed.innerHTML), t = c.textContent.trim(); return t || c.querySelector("figure") ? c.innerHTML : ""; };
+  const FC = new Map();
+  async function fileDi(id) { if (!FC.has(id)) FC.set(id, H.call("file", { fileId: id }).then(r => { const b = atob(r.file.b64), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return { nome: r.file.name, mime: r.file.mime, url: URL.createObjectURL(new Blob([u], { type: r.file.mime })) }; }).catch(e => { FC.delete(id); throw e; })); return FC.get(id); }
+  const peso = (n) => n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " kB";
+  async function scarica(a) { try { H.toast("Apro «" + a.nome + "»…"); const f = await fileDi(a.id), l = h("a", { href: f.url, target: "_blank", rel: "noopener" }); if (!/^(image|application\/pdf|text\/plain)/.test(f.mime)) l.download = a.nome; document.body.append(l); l.click(); l.remove(); } catch (e) { err(e); } }
+  function figure(ed) {                                     // foto e file dentro il testo
+    ed.querySelectorAll("figure[data-f]").forEach(f => {
+      if (f.dataset.ok) return; const a = (P.a.allegati || []).find(x => x.id === f.dataset.f);
+      f.contentEditable = "false"; f.dataset.ok = "1"; f.innerHTML = "";
+      if (!a) { f.remove(); return; }
+      if (/^image\//.test(a.mime)) { const im = h("img", { alt: a.nome }); f.className = "apn-fo"; f.append(h("span", { class: "apn-sp" }), im); fileDi(a.id).then(x => { im.src = x.url; f.querySelector(".apn-sp")?.remove(); }).catch(() => { f.textContent = "Foto non disponibile senza connessione"; }); im.onclick = () => scarica(a); }
+      else { f.className = "apn-fi"; f.append(ic("file"), h("b", {}, a.nome), h("small", {}, peso(a.dim))); f.onclick = () => scarica(a); }
+    });
+  }
+
+  /* ---------------- finestra */
+  function finestra(titolo, ...k) { const o = h("div", { class: "apn-ov", role: "dialog", "aria-modal": "true", "aria-label": titolo, onclick: e => { if (e.target === o) o.remove(); } }, h("div", { class: "apn-dl" }, h("div", { class: "apn-dh" }, h("h2", {}, titolo), h("button", { type: "button", class: "apn-x", "aria-label": "Chiudi", onclick: () => o.remove() }, ic("x"))), ...k)); o.classList.add("apn"); document.body.append(o); const f = o.querySelector(".apn-dl input,.apn-dl .apn-b"); if (f) f.focus(); return o; }
+  function chiedi(titolo, testo, si, rosso) { return new Promise(ok => { let r = false; const o = finestra(titolo, h("p", {}, testo), h("div", { class: "apn-az" }, h("button", { type: "button", class: "apn-b " + (rosso ? "ros" : "pri"), onclick: () => { r = true; o.remove(); } }, si), h("button", { type: "button", class: "apn-b", onclick: () => o.remove() }, "Annulla")));
+    const ob = new MutationObserver(() => { if (!o.isConnected) { ob.disconnect(); ok(r); } }); ob.observe(document.body, { childList: true }); }); }
+  /* menu a scelta come le proprietà di Notion */
+  function scegli(anc, voci, val, fn, vuoto) {
+    document.querySelectorAll(".apn-mn").forEach(x => x.remove());
+    const m = h("div", { class: "apn apn-mn", role: "menu" }, voci.map(([v, t]) => h("button", { type: "button", role: "menuitemradio", "aria-checked": v === val ? "true" : "false", onclick: () => { via(); fn(v); } }, tag(v, t))), vuoto && val ? h("button", { type: "button", class: "apn-mv", onclick: () => { via(); fn(""); } }, "Togli il valore") : null);
+    document.body.append(m); const r = anc.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + "px"; m.style.top = (r.bottom + m.offsetHeight + 8 > innerHeight ? Math.max(8, r.top - m.offsetHeight - 4) : r.bottom + 4) + "px";
+    const fuori = (e) => { if (!m.contains(e.target)) via(); }, tasto = (e) => { if (e.key === "Escape") { via(); anc.focus(); } }, via = () => { m.remove(); document.removeEventListener("pointerdown", fuori, true); document.removeEventListener("keydown", tasto); };
+    setTimeout(() => document.addEventListener("pointerdown", fuori, true), 0); document.addEventListener("keydown", tasto); m.querySelector("button")?.focus();
+  }
+
+  /* ================= elenco ================= */
+  async function carica(forza) { if (!D || forza) D = await H.call("appunti_list"); return D; }
+  async function render(b, id) {
+    box = b; await chiudiPagina();
+    b.innerHTML = ""; b.classList.add("apn");
+    if (id) { apri(id); return; }
+    if (D) elenco(); else b.append(h("p", { class: "apn-att" }, h("span", { class: "apn-sp" }), "Apro gli appunti…"));
+    try { const prima = JSON.stringify(D); await carica(true); if (box === b && !P && b.isConnected && JSON.stringify(D) !== prima) elenco(); } catch (e) { if (!D) { b.innerHTML = ""; b.append(h("p", { class: "apn-att" }, e.message)); } }
+  }
+  const lista = () => { const v = q.toLowerCase(); let L = (vista === "miei" ? D.miei : D.direttivo).filter(x => (!cat || x.categoria === cat) && (!stato || x.stato === stato) && (!v || (x.titolo + " " + x.estratto + " " + x.autore).toLowerCase().includes(v)));
+    if (ord.k) { const pr = { Alto: 1, Medio: 2, Basso: 3, "": 4 }, st = { Nuovo: 1, "In progress": 2, Fatto: 3 }, val = (x) => ord.k === "priorita" ? pr[x.priorita] : ord.k === "stato" ? st[x.stato] : String(x[ord.k] || (ord.v > 0 ? "￿" : "")).toLowerCase(); L = L.slice().sort((a, c) => (val(a) > val(c) ? 1 : val(a) < val(c) ? -1 : 0) * ord.v); } return L; };
+  function elenco() {
+    const b = box; b.innerHTML = "";
+    const cerca = h("input", { type: "search", class: "apn-q", placeholder: "Cerca", value: q, "aria-label": "Cerca negli appunti" }); cerca.oninput = () => { q = cerca.value.trim(); corpo(); };
+    const tb = h("div", { class: "apn-lista" }), conta = (k) => (vista === "miei" ? D.miei : D.direttivo).filter(x => !k || x.categoria === k).length;
+    const st = h("button", { type: "button", class: "apn-f" + (stato ? " on" : ""), onclick: () => scegli(st, STATI, stato, v => { stato = v; elenco(); }, true) }, ic("stato", 15), stato || "Status");
+    b.append(h("div", { class: "apn-testa" },
+        h("div", { class: "apn-seg", role: "tablist" }, [["miei", "I miei appunti", D.miei.length], ["direttivo", "Direttivo", D.direttivo.length]].map(([k, l, n]) => h("button", { type: "button", role: "tab", "aria-selected": vista === k ? "true" : "false", "data-v": k, onclick: () => { vista = k; elenco(); } }, l, h("em", {}, n)))),
+        h("button", { type: "button", class: "apn-b pri", id: "apn-nuovo", onclick: () => vaiA("nuovo") }, ic("piu"), "Nuovo appunto")),
+      h("div", { class: "apn-filtri" }, h("div", { class: "apn-ch", role: "group", "aria-label": "Categoria" }, [["", "Tutti"], ...CAT.map(c => [c[0], c[0]])].map(([k, l]) => h("button", { type: "button", class: "apn-c", "aria-pressed": cat === k ? "true" : "false", "data-c": k, onclick: () => { cat = k; elenco(); } }, l, h("em", {}, conta(k))))),
+        st, h("label", { class: "apn-ql" }, ic("cerca", 16), cerca)), tb);
+    const corpo = () => {
+      tb.innerHTML = ""; const L = lista(), dir = vista === "direttivo";
+      if (!L.length) { tb.append(h("div", { class: "apn-nulla" }, ic("pag", 30), h("b", {}, q || cat || stato ? "Nessun appunto con questi filtri" : dir ? "Nessun appunto pubblicato" : "Il tuo spazio è vuoto"), h("p", {}, q || cat || stato ? "Cambia i filtri o la ricerca." : dir ? "Qui compaiono le pagine che i componenti pubblicano al Direttivo." : "Segna idee, problemi e cose da fare. Le pagine le vedi solo tu finché non le pubblichi."))); return; }
+      const cl = [["titolo", "Nome", "pag"], ["stato", "Status", "stato"], ["inizio", "Data inizio", "data"], ["fine", "Data fine", "data"], ["priorita", "Priorità", "prio"], ["categoria", "Categoria", "cat"]].concat(dir ? [["autore", "Autore", "user"]] : []);
+      tb.append(h("div", { class: "apn-tw" }, h("table", { class: "apn-tb" + (dir ? " dir" : "") }, h("thead", {}, h("tr", {}, cl.map(([k, l, i]) => h("th", { "aria-sort": ord.k === k ? (ord.v > 0 ? "ascending" : "descending") : null }, h("button", { type: "button", onclick: () => { ord = ord.k === k ? (ord.v > 0 ? { k, v: -1 } : { k: "", v: 1 }) : { k, v: 1 }; corpo(); } }, ic(i, 15), l, ord.k === k ? h("i", {}, ord.v > 0 ? "↑" : "↓") : null))))),
+        h("tbody", {}, L.map(x => {
+          const cel = (k, voci, vuoto) => { const td = h("td", { class: "c-" + k, "data-l": { stato: "Status", priorita: "Priorità", categoria: "Categoria" }[k] }), p = () => { td.innerHTML = ""; const t = x[k] ? tag(x[k], TONO[k][x[k]]) : h("span", { class: "apn-vuoto" }, "—");
+              td.append(x.mio ? h("button", { type: "button", class: "apn-ce", "aria-label": td.dataset.l + ": " + (x[k] || "vuoto") + ". Cambia", onclick: e => { e.stopPropagation(); scegli(e.currentTarget, voci, x[k], async v => { const old = x[k]; x[k] = v; p(); try { const r = await H.call("appunto_salva", { id: x.id, campi: { [k]: v } }); x.ver = r.appunto.ver; } catch (e2) { x[k] = old; p(); err(e2); } }, vuoto); } }, t) : t); }; p(); return td; };
+          const scad = x.fine && x.stato !== "Fatto" && x.fine < oggi();
+          return h("tr", { "data-id": x.id, onclick: () => vaiA(x.id) }, h("td", { class: "c-nome" }, h("button", { type: "button", class: "apn-nm" }, ic("pag", 17), h("span", {}, h("b", {}, x.titolo || "Senza titolo"), x.pubblicato && !dir ? h("em", { class: "apn-se" }, "Direttivo") : null, (x.inoltri || []).length ? h("em", { class: "apn-se" }, x.inoltri.length === 1 ? "Tavolo " + x.inoltri[0].nome : x.inoltri.length + " Tavoli") : null))),
+            cel("stato", STATI), h("td", { class: "c-inizio", "data-l": "Inizio" }, dIt(x.inizio) || "—"), h("td", { class: "c-fine" + (scad ? " scad" : ""), "data-l": "Fine" }, dIt(x.fine) || "—"), cel("priorita", PRIO, true), cel("categoria", CAT), dir ? h("td", { class: "c-autore", "data-l": "Autore" }, x.mio ? "Tu" : x.autore) : null); })))));
+      if (!dir) tb.append(h("button", { type: "button", class: "apn-agg", onclick: () => vaiA("nuovo") }, ic("piu", 16), "Nuova pagina"));
+    };
+    corpo();
+    b.append(h("p", { class: "apn-nota" }, vista === "miei" ? "Le pagine sono personali. Nelle app le vedi solo tu finché non le pubblichi al Direttivo o le inoltri a un Tavolo; restano nell'archivio Google del Comitato, quindi non scriverci dati riservati." : "Pagine pubblicate dai componenti. Le modifica solo chi le ha scritte."));
+  }
+  function vaiA(id) { if (H.vai) H.vai(id); else render(box, id); }
+
+  /* ================= pagina ================= */
+  async function apri(id) {
+    const b = box, nuovo = id === "nuovo"; b.innerHTML = "";
+    let a;
+    if (nuovo) a = { id: "", mio: true, titolo: "", stato: "Nuovo", inizio: oggi(), fine: "", priorita: "", categoria: cat || "Idee/Proposte", testo: "", allegati: [], inoltri: [], pubblicato: "", ver: 0 };
+    else { b.append(h("p", { class: "apn-att" }, h("span", { class: "apn-sp" }), "Apro la pagina…")); try { a = (await H.call("appunto_leggi", { id })).appunto; } catch (e) { b.innerHTML = ""; b.append(torna(), h("p", { class: "apn-att" }, e.message)); return; } if (box !== b || !b.isConnected) return; }
+    P = { a, camp: {}, t: 0, corso: null, token: Math.random().toString(36).slice(2) + Date.now().toString(36), stato: "" };
+    const z = !nuovo && bz.get(id); if (z && a.mio) { if (z.ver === a.ver) { Object.assign(a, z.campi); P.camp = z.campi; } else H.toast("C'era una modifica non inviata, ma la pagina è cambiata nel frattempo: vedi l'ultima versione salvata.", "warn"); bz.set(id, null); }
+    pagina(); if (Object.keys(P.camp).length) salvaTra(300);
+  }
+  const torna = () => h("button", { type: "button", class: "apn-b tr", id: "apn-torna", onclick: () => vaiA(null) }, ic("back"), "Appunti");
+  function segna(k, v) { P.a[k] = v; P.camp[k] = v; salvaTra(900); }
+  function salvaTra(ms) { clearTimeout(P.t); indica("Modifiche da salvare…"); const p = P; P.t = setTimeout(() => salva(p), ms); }
+  function indica(t, ko) { const s = box && box.querySelector(".apn-sv"); if (s) { s.textContent = t; s.classList.toggle("ko", !!ko); } }
+  async function salva(p) {
+    clearTimeout(p.t); if (p.corso) { await p.corso; }
+    if (!Object.keys(p.camp).length) return true;
+    const campi = p.camp; p.camp = {};
+    if (!p.a.id) Object.assign(campi, { stato: p.a.stato, inizio: p.a.inizio, categoria: p.a.categoria }, campi);
+    if (P === p) indica("Salvataggio…");
+    let ok = false;
+    p.corso = (async () => { try {
+      const r = await H.call("appunto_salva", p.a.id ? { id: p.a.id, ver: p.a.ver, campi } : { campi, token: p.token }); const nuovo = !p.a.id;
+      p.a.ver = r.appunto.ver; p.a.id = r.appunto.id; p.a.aggiornato = r.appunto.aggiornato; p.err = null; bz.set(p.a.id, null); ok = true; if (nuovo && P === p && H.fissa) H.fissa(p.a.id);
+      if (P === p) indica(Object.keys(p.camp).length ? "Modifiche da salvare…" : "Salvato");
+    } catch (e) { p.camp = Object.assign(campi, p.camp); p.err = e; if (p.a.id) bz.set(p.a.id, { ver: p.a.ver, campi: p.camp }); if (P === p) { indica("Non salvato: " + e.message, true); if (!/modificato da un altro|dopo|troppo lungo|prima della data|non valid/.test(e.message)) { p.t = setTimeout(() => salva(p), 15000); } } } })();
+    await p.corso; p.corso = null; return ok;
+  }
+  async function chiudiPagina() { const p = P; if (!p) return; P = null; clearTimeout(p.t); document.querySelectorAll(".apn-mn,.apn-ov").forEach(x => x.remove()); if (Object.keys(p.camp).length || p.corso) { const ok = await salva(p); if (!ok && p.err) err(p.err); D = null; } else D = null; }
+  async function conId() { if (!P.a.id && !Object.keys(P.camp).length) P.camp.titolo = P.a.titolo; const ok = await salva(P); if (!ok || !P.a.id) throw P.err || new Error("Pagina non ancora salvata: controlla la connessione."); return P.a.id; }
+  function pagina() {
+    const a = P.a, b = box, mio = a.mio; b.innerHTML = "";
+    const tit = h("textarea", { class: "apn-tit", rows: "1", placeholder: "Senza titolo", maxlength: "200", "aria-label": "Titolo", readonly: !mio }); tit.value = a.titolo;
+    const alt = () => { tit.style.height = "auto"; tit.style.height = tit.scrollHeight + "px"; };
+    tit.oninput = () => { tit.value = tit.value.replace(/\n/g, " "); alt(); segna("titolo", tit.value); }; tit.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); ed.focus(); } };
+    const prop = (i, l, v) => h("div", { class: "apn-pr" }, h("span", { class: "apn-pl" }, ic(i, 16), l), h("div", { class: "apn-pv" }, v));
+    const sel = (k, voci, vuoto) => { const s = h("div", {}), p = () => { s.innerHTML = ""; s.append(mio ? h("button", { type: "button", class: "apn-ce", "data-p": k, onclick: e => scegli(e.currentTarget, voci, a[k], v => { segna(k, v); p(); }, vuoto) }, tag(a[k], TONO[k][a[k]])) : tag(a[k], TONO[k][a[k]])); }; p(); return s; };
+    const dt = (k) => mio ? h("input", { type: "date", class: "apn-da", value: a[k] || "", "data-p": k, "aria-label": k === "inizio" ? "Data inizio" : "Data fine", onchange: e => { const v = e.target.value; if (k === "fine" && v && a.inizio && v < a.inizio || k === "inizio" && v && a.fine && v > a.fine) { H.toast("La data di fine non può essere prima dell'inizio.", "warn"); e.target.value = a[k] || ""; return; } segna(k, v); } }) : h("span", {}, dIt(a[k]) || h("span", { class: "apn-vuoto" }, "Vuoto"));
+    const ed = h("div", { class: "apn-ed", id: "apn-testo", contenteditable: mio ? "true" : "false", role: "textbox", "aria-multiline": "true", "aria-label": "Testo della pagina", "data-ph": mio ? "Scrivi qui. Con «#» fai un titolo, con «-» un elenco, con «[]» una lista di cose da fare." : "Pagina senza testo" });
+    ed.append(...pulisci(a.testo).childNodes);
+    const input = h("input", { type: "file", multiple: true, hidden: true }), carica = (acc) => { input.accept = acc; input.value = ""; ricordaPunto(); input.click(); };
+    input.onchange = () => aggiungi([...input.files], ed);
+    let punto = null; const ricordaPunto = () => { const s = getSelection(); punto = s.rangeCount && ed.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null; };
+    ed.addEventListener("blur", ricordaPunto); P.punto = () => punto;
+    const cmd = (c, v) => { ed.focus(); document.execCommand(c, false, v); cambia(); };
+    const barra = mio ? h("div", { class: "apn-ba", role: "toolbar", "aria-label": "Formato del testo" }, [["T", "Titolo", () => blocco("h2")], ["t", "Sottotitolo", () => blocco("h3")], ["B", "Grassetto", () => cmd("bold")], ["I", "Corsivo", () => cmd("italic")]].map(([l, t, f]) => h("button", { type: "button", title: t, "aria-label": t, class: "f-" + l, onmousedown: e => e.preventDefault(), onclick: f }, l)),
+      [["punti", "Elenco", () => cmd("insertUnorderedList")], ["num", "Elenco numerato", () => cmd("insertOrderedList")], ["ck", "Cose da fare", () => { cmd("insertUnorderedList"); const u = suSel("ul"); if (u) { u.classList.toggle("apn-ck"); cambia(); } }]].map(([i, t, f]) => h("button", { type: "button", title: t, "aria-label": t, onmousedown: e => e.preventDefault(), onclick: f }, ic(i, 17))),
+      h("i"), h("button", { type: "button", class: "l", id: "apn-foto", onmousedown: e => e.preventDefault(), onclick: () => carica("image/*") }, ic("foto", 17), "Foto"), h("button", { type: "button", class: "l", id: "apn-file", onmousedown: e => e.preventDefault(), onclick: () => carica("") }, ic("file", 17), "File o documento")) : null;
+    const suSel = (s) => { let n = getSelection().anchorNode; if (n && n.nodeType === 3) n = n.parentNode; const x = n && n.closest && n.closest(s); return x && ed.contains(x) ? x : null; };
+    const blocco = (t) => { ed.focus(); const x = suSel(t); document.execCommand("formatBlock", false, x ? "p" : t); cambia(); };
+    const cambia = () => { P.a.testo = P.camp.testo = serie(ed); ed.classList.toggle("vuoto", !P.a.testo); salvaTra(1000); };
+    if (mio) {
+      try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) { }
+      ed.onfocus = () => { if (!ed.firstChild) { const v = h("p", {}, h("br")); ed.append(v); const g = document.createRange(); g.setStart(v, 0); const z = getSelection(); z.removeAllRanges(); z.addRange(g); } };
+      ed.oninput = (e) => {
+        if (e.inputType === "insertText" && e.data === " ") {           // scorciatoie come Notion, all'inizio della riga
+          const s = getSelection(), n = s.anchorNode; if (n && n.nodeType === 3 && !suSel("li")) { const pre = n.nodeValue.slice(0, s.anchorOffset).replace(/\u00a0/g, " "), m = { "# ": "h2", "## ": "h3", "### ": "h3", "- ": "ul", "* ": "ul", "1. ": "ol", "[] ": "ck", "[ ] ": "ck", "> ": "blockquote" }[pre];
+            if (m && !n.previousSibling) { n.nodeValue = n.nodeValue.slice(pre.length); if (!n.nodeValue && n.parentNode !== ed && !n.parentNode.querySelector("br")) n.parentNode.append(document.createElement("br")); if (m === "ul" || m === "ck") { document.execCommand("insertUnorderedList"); if (m === "ck") { const u = suSel("ul"); if (u) u.className = "apn-ck"; } } else if (m === "ol") document.execCommand("insertOrderedList"); else document.execCommand("formatBlock", false, m); } } }
+        if (e.inputType === "insertParagraph") { const li = suSel("ul.apn-ck > li"); if (li && li.dataset.c && !li.textContent.trim()) li.removeAttribute("data-c"); if (!suSel("li") && suSel("h2,h3,blockquote") && !suSel("h2,h3,blockquote").textContent.trim()) document.execCommand("formatBlock", false, "p"); }
+        cambia(); };
+      ed.onpaste = (e) => { const f = [...(e.clipboardData.files || [])]; e.preventDefault(); if (f.length) { ricordaPunto(); aggiungi(f, ed); return; } const ht = e.clipboardData.getData("text/html"), tx = e.clipboardData.getData("text/plain"); if (ht) { const c = pulisci(ht); c.querySelectorAll("figure").forEach(x => x.remove()); document.execCommand("insertHTML", false, c.innerHTML); } else document.execCommand("insertText", false, tx); };
+      ed.ondragover = (e) => { if ([...e.dataTransfer.types].includes("Files")) e.preventDefault(); }; ed.ondrop = (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); punto = null; aggiungi([...e.dataTransfer.files], ed); } };
+    }
+    ed.addEventListener("click", (e) => { const li = e.target.closest("ul.apn-ck > li"); if (mio && li && e.clientX < li.getBoundingClientRect().left + 24) { if (li.dataset.c) li.removeAttribute("data-c"); else li.dataset.c = "1"; cambia(); return; } const l = e.target.closest("a[href]"); if (l) { e.preventDefault(); window.open(l.href, "_blank", "noopener"); } });
+    ed.classList.toggle("vuoto", !a.testo); P.ed = ed; P.cambia = cambia;
+    const coord = H.puoInoltrare && H.puoInoltrare(), inol = h("div", { class: "apn-in" }); (a.inoltri || []).forEach(i => inol.append(h("div", {}, ic("inoltra", 15), h("span", {}, "Tavolo ", h("b", {}, i.nome), " · ", String(i.t || "").slice(0, 10)), tag(i.stato, TONO.esito[i.stato]), i.risposta ? h("p", {}, i.risposta) : null)));
+    const sch = h("div", { class: "apn-al" });
+    P.allegati = () => { sch.innerHTML = ""; const L = P.a.allegati || []; if (!L.length) return; sch.append(h("h3", {}, "Allegati · " + L.length), h("div", { class: "apn-all" }, L.map(x => h("div", {}, h("button", { type: "button", class: "apn-an", onclick: () => scarica(x) }, ic(/^image/.test(x.mime) ? "foto" : "file"), h("span", {}, h("b", {}, x.nome), h("small", {}, peso(x.dim)))), mio ? h("button", { type: "button", class: "apn-x", "aria-label": "Togli " + x.nome, onclick: async () => { if (!await chiedi("Togliere l'allegato?", "«" + x.nome + "» si elimina dalla pagina e dall'archivio.", "Togli", true)) return; try { const r = await H.call("appunto_togli", { id: a.id, file: x.id }); P.a.allegati = r.appunto.allegati; ed.querySelectorAll('figure[data-f="' + x.id + '"]').forEach(f => f.remove()); P.allegati(); cambia(); } catch (e) { err(e); } } }, ic("x", 16)) : null)))); };
+    b.append(h("div", { class: "apn-pt" }, torna(), h("span", { class: "apn-sv", role: "status" }, a.id ? (mio ? "Salvato" : "Sola lettura") : ""), h("span", { class: "apn-sx" }),
+        mio ? h("button", { type: "button", class: "apn-b" + (a.pubblicato ? " att" : ""), id: "apn-pub", onclick: pubblica }, ic("pub"), h("span", {}, a.pubblicato ? "Pubblicato al Direttivo" : "Pubblica al Direttivo")) : null,
+        mio || coord ? h("button", { type: "button", class: "apn-b pri", id: "apn-ino", onclick: inoltra }, ic("inoltra"), h("span", {}, "Inoltra a un Tavolo")) : null,
+        mio ? h("button", { type: "button", class: "apn-b q", id: "apn-del", "aria-label": "Elimina la pagina", title: "Elimina la pagina", onclick: elimina }, ic("cest")) : null),
+      h("article", { class: "apn-pg" }, tit, h("div", { class: "apn-prs" }, mio ? null : prop("user", "Autore", a.autore), prop("stato", "Status", sel("stato", STATI)), prop("data", "Data inizio", dt("inizio")), prop("data", "Data fine", dt("fine")), prop("prio", "Priorità", sel("priorita", PRIO, true)), prop("cat", "Categoria", sel("categoria", CAT))),
+        (a.inoltri || []).length ? inol : null, barra, ed, sch, input));
+    figure(ed); P.allegati(); requestAnimationFrame(alt); if (!a.id) tit.focus();
+  }
+  /* foto (ridotte) e file: vanno nell'archivio e compaiono nel punto del testo in cui si stava scrivendo */
+  async function aggiungi(files, ed) {
+    if (!files.length) return; const p = P, att = h("div", { class: "apn-up", role: "status" }, h("span", { class: "apn-sp" }), h("span", {}, "")); ed.after(att);
+    try { for (let i = 0; i < files.length; i++) {
+      let f = files[i]; att.lastChild.textContent = "Carico «" + f.name + "»" + (files.length > 1 ? " (" + (i + 1) + " di " + files.length + ")" : "") + "…";
+      const id = await conId(); if (P !== p) return;
+      let x = { name: f.name, mime: f.type || "application/octet-stream", blob: f };
+      if (/^image\/(jpeg|png|webp|heic|heif)/.test(f.type)) { try { x = await riduci(f); } catch (e) { } }
+      if (x.blob.size > 15 * 1048576) { H.toast("«" + f.name + "» supera i 15 MB.", "warn"); continue; }
+      const b64 = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = ko; r.readAsDataURL(x.blob); });
+      const r = await H.call("appunto_allega", { id, file: { name: x.name, mime: x.mime, b64 } }, 240000); p.a.allegati = r.appunto.allegati; if (P !== p) return;
+      const fg = h("figure", { "data-f": r.allegato.id }), dopo = h("p", {}, h("br")), pt = p.punto && p.punto(); let blk = null;
+      if (pt && ed.contains(pt.startContainer)) { blk = pt.startContainer; while (blk && blk.parentNode !== ed) blk = blk.parentNode; }
+      if (blk) blk.after(fg, dopo); else ed.append(fg, dopo);
+      figure(ed); p.cambia(); p.allegati();
+    } } catch (e) { err(e); } finally { att.remove(); }
+  }
+  async function riduci(f) { const u = URL.createObjectURL(f); try { const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u; }), k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)); if (k === 1 && f.size < 700000) return { name: f.name, mime: f.type, blob: f };
+    const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); const bl = await new Promise(ok => c.toBlob(ok, "image/jpeg", .85)); return { name: f.name.replace(/\.\w+$/, "") + ".jpg", mime: "image/jpeg", blob: bl }; } finally { URL.revokeObjectURL(u); } }
+  async function pubblica() {
+    const p = P, a = p.a, si = !a.pubblicato;
+    if (!a.titolo.trim()) { H.toast("Scrivi il titolo prima di pubblicare.", "warn"); return; }
+    if (!await chiedi(si ? "Pubblicare al Direttivo?" : "Togliere dal Direttivo?", si ? "La pagina, con testo e allegati, diventa visibile a tutti i componenti nella scheda «Direttivo» degli Appunti. La modifichi solo tu." : "La pagina torna visibile solo a te.", si ? "Pubblica" : "Rendi personale")) return;
+    try { const id = await conId(), r = await H.call("appunto_pubblica", { id, pubblica: si }); if (P !== p) return; a.pubblicato = r.appunto.pubblicato; H.toast(si ? "Pubblicato al Direttivo." : "La pagina è di nuovo personale.", "ok"); pagina(); } catch (e) { err(e); }
+  }
+  async function inoltra() {
+    const p = P, a = p.a; if (!a.titolo.trim()) { H.toast("Scrivi il titolo prima di inoltrare.", "warn"); return; }
+    let T; try { T = (await carica(true)).tavoli; } catch (e) { err(e); return; } if (P !== p) return;
+    const gia = new Set((a.inoltri || []).map(i => i.tavolo)), nota = h("textarea", { rows: "2", maxlength: "300", id: "apn-nota", placeholder: "Cosa chiedi al Tavolo (facoltativo)" }), ok = h("button", { type: "button", class: "apn-b pri", id: "apn-inv", disabled: true }, "Inoltra");
+    const L = h("div", { class: "apn-tv" }, T.length ? T.map(t => { const c = h("input", { type: "checkbox", value: t.id, disabled: gia.has(t.id), onchange: () => { ok.disabled = !L.querySelector("input:checked"); } }); return h("label", { class: gia.has(t.id) ? "gia" : "" }, c, t.logo ? h("img", { src: t.logo, alt: "" }) : h("span", { class: "apn-lg" }, t.nome.slice(0, 1)), h("span", {}, h("b", {}, t.nome), h("small", {}, gia.has(t.id) ? "Già inoltrato" : t.materia))); }) : h("p", {}, "Non ci sono Tavoli tematici attivi."));
+    const o = finestra("Inoltra come «Proposta Direttivo»", h("p", {}, a.pubblicato ? "La pagina arriva al Referente e al vice del Tavolo, che la valutano." : "La pagina arriva al Referente e al vice del Tavolo e diventa visibile a tutto il Direttivo."), L, h("label", { class: "apn-lb" }, "Messaggio per il Tavolo", nota), h("div", { class: "apn-az" }, ok, h("button", { type: "button", class: "apn-b", onclick: () => o.remove() }, "Annulla")));
+    ok.onclick = async () => { ok.disabled = true; ok.textContent = "Inoltro…"; try { const id = await conId(), r = await H.call("appunto_inoltra", { id, tavoli: [...L.querySelectorAll("input:checked")].map(x => x.value), nota: nota.value.trim() }); o.remove(); H.toast("Inoltrato: " + r.tavoli.join(", ") + ".", "ok"); if (H.inoltrato) H.inoltrato(); if (P !== p) return; a.inoltri = r.appunto.inoltri; a.pubblicato = r.appunto.pubblicato; pagina(); } catch (e) { ok.disabled = false; ok.textContent = "Inoltra"; err(e); } };
+  }
+  async function elimina() {
+    const p = P, a = p.a; if (!await chiedi("Eliminare la pagina?", "Si eliminano anche gli allegati" + ((a.inoltri || []).length ? " e la proposta sparisce dai Tavoli che l'hanno ricevuta" : "") + ". Non si può annullare.", "Elimina", true)) return;
+    try { clearTimeout(p.t); p.camp = {}; if (p.corso) await p.corso; p.camp = {}; if (a.id) await H.call("appunto_elimina", { id: a.id }); bz.set(a.id, null); P = null; D = null; H.toast("Pagina eliminata.", "ok"); vaiA(null); } catch (e) { err(e); }
+  }
+
+  /* ================= «Proposte Direttivo» nella pagina del Tavolo ================= */
+  function perTavolo(t, guida, dopo) {
+    const L = t.appunti || [], S = h("section", { class: "apn apn-tvs", id: "tv-appunti" }, h("h3", {}, "Proposte Direttivo · " + L.length));
+    if (!L.length) S.append(h("p", { class: "apn-nota" }, "Nessuna proposta. I componenti le inoltrano dagli Appunti con «Inoltra a un Tavolo»."));
+    const esito = async (x, stato) => { let nota = ""; if (stato === "Non accolta") { nota = prompt("Motivo (lo riceve " + x.autore + "):", ""); if (nota === null) return; } try { await H.call("appunto_esito", { tavolo: t.id, id: x.id, stato, nota }); H.toast("Proposta: " + stato.toLowerCase() + ".", "ok"); dopo(); } catch (e) { err(e); } };
+    L.forEach(x => S.append(h("div", { class: "apn-prp" }, h("button", { type: "button", class: "apn-po", "data-app": x.id, onclick: () => vaiA(x.id) }, ic("pag"), h("span", {}, h("b", {}, x.titolo), h("small", {}, x.autore + (x.da !== x.autore ? ", inoltrata da " + x.da : "") + " · " + String(x.t || "").slice(0, 10)), x.nota ? h("small", { class: "n" }, "«" + x.nota + "»") : null, x.risposta ? h("small", { class: "n" }, "Risposta: " + x.risposta) : null)),
+      h("div", { class: "apn-pa" }, tag(x.categoria, TONO.categoria[x.categoria]), tag(x.stato, TONO.esito[x.stato]), guida && x.stato === "Da valutare" ? [h("button", { type: "button", class: "apn-b pri s", "data-prendi-app": x.id, onclick: () => esito(x, "Presa in carico") }, "Prendi in carico"), h("button", { type: "button", class: "apn-b s", onclick: () => esito(x, "Non accolta") }, "Non accogliere")] : guida && x.stato === "Presa in carico" ? h("button", { type: "button", class: "apn-b s", onclick: () => esito(x, "Conclusa") }, "Segna conclusa") : null))));
+    return S;
+  }
+  window.addEventListener("pagehide", () => { if (P && P.a.id && Object.keys(P.camp).length) bz.set(P.a.id, { ver: P.a.ver, campi: P.camp }); });
+  return { init: (o) => { H = o; }, render, perTavolo, chiudi: chiudiPagina, aperta: () => !!(P && box && box.isConnected), mostra: () => !!(box && box.isConnected), scorda: () => { D = null; } };
+})();
+</script><script>/* 2.13 – Documenti su carta intestata: WordCraft (github.com/storytold/wordcraft, licenza MIT/Apache-2.0) dentro il Gestionale, solo su PC.
+   WordCraft sta nella cartella «wordcraft» accanto all'app e parla con questa pagina con postMessage (?host=parent).
+   CARTAINT: la carta intestata viene dal modello Word della lettera, che arriva dall'archivio (marchio), mai dal codice. */
+"use strict";
+const CARTAINT = (function () {
+  const dec = new TextDecoder(), enc = new TextEncoder(), tutto = { includes: () => true };
+  const b64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  const modello = () => { if (typeof LETTERA_DOCX === "undefined" || !LETTERA_DOCX || !LETTERA_DOCX["word/document.xml"]) throw new Error("La carta intestata non è disponibile: nell'archivio manca il modello Word della lettera (dati del Comitato)."); return LETTERA_DOCX; };
+  const zip = (P) => XLSX.zip(Object.keys(P).sort((a, b) => (a === "[Content_Types].xml" ? -1 : b === "[Content_Types].xml" ? 1 : 0)).map(k => ({ name: k, data: P[k] })));
+  const testo = (x) => norm((x.match(/<w:t\b[^>]*>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, "")).join("")), SECT = /<w:sectPr\b[^>]*?(?:\/>|>[\s\S]*?<\/w:sectPr>)/g;
+  const M_ = () => { const D = modello(), dx = dec.decode(b64(D["word/document.xml"])), rel = dec.decode(b64(D["word/_rels/document.xml.rels"])), sect = (dx.match(SECT) || []).pop() || ""; return { D, dx, rel, sect }; };
+  /* intestazioni e piè di pagina del modello: tipo (default/first/even) → parte */
+  const parti = (sect, rel) => [...sect.matchAll(/<w:(header|footer)Reference\b[^>]*>/g)].map(m => { const id = (m[0].match(/r:id="([^"]+)"/) || [])[1], r = (rel.match(new RegExp("<Relationship\\b[^>]*\\bId=\"" + id + "\"[^>]*>")) || [""])[0]; return { q: m[1], tipo: (m[0].match(/w:type="([^"]+)"/) || [])[1] || "default", f: (r.match(/Target="([^"]+)"/) || [])[1] || "" }; }).filter(x => x.f);
+  function nuovo() {
+    const { D, dx, sect } = M_(), P = {}; for (const [k, v] of Object.entries(D)) P[k] = b64(v);
+    const testa = dx.slice(0, dx.indexOf("<w:body>") + 8), c = dx.indexOf("{{BODY}}"), r = c > 0 ? dx.slice(dx.lastIndexOf("<w:r>", c) > dx.lastIndexOf("<w:r ", c) ? dx.lastIndexOf("<w:r>", c) : dx.lastIndexOf("<w:r ", c), c) : "";
+    const car = (r.match(/<w:rPr>[\s\S]*?<\/w:rPr>/) || [""])[0];                    // stesso carattere del testo delle lettere
+    const vuoto = `<w:p><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/>${car}</w:pPr></w:p>`;
+    P["word/document.xml"] = enc.encode(testa + vuoto + sect + "</w:body></w:document>");
+    return zip(P);
+  }
+  /* true se la prima pagina o le altre hanno già l'intestazione del modello */
+  function ce(P) {
+    const x = dec.decode(P["word/document.xml"]), rel = P["word/_rels/document.xml.rels"] ? dec.decode(P["word/_rels/document.xml.rels"]) : "", { D, sect, rel: mr } = M_();
+    const att = parti(sect, mr).filter(p => p.q === "header" && p.tipo !== "even").map(p => testo(dec.decode(b64(D["word/" + p.f] || "")))).filter(t => t.length > 8);
+    const ss = x.match(SECT) || []; if (!ss.length) return false;
+    const pr = parti(ss[0], rel).filter(p => p.q === "header").map(p => testo(dec.decode(P["word/" + p.f.replace(/^\/?word\//, "")] || new Uint8Array())));
+    return att.length > 0 && att.every(t => pr.some(y => y.includes(t.slice(0, 40))));
+  }
+  /* mette la carta intestata a un documento Word qualsiasi (o la rimette se è stata tolta) */
+  async function applica(bytes) {
+    const P = await IMPORTA.unzip(bytes, tutto); for (const k of Object.keys(P)) if (/\/$/.test(k)) delete P[k];
+    if (!P["word/document.xml"] || !P["[Content_Types].xml"]) throw new Error("Il file non è un documento Word (.docx).");
+    if (ce(P)) return { bytes, aggiunta: false };
+    const { D, sect, rel: mr } = M_(); let x = dec.decode(P["word/document.xml"]), ct = dec.decode(P["[Content_Types].xml"]), n = 0;
+    let rel = P["word/_rels/document.xml.rels"] ? dec.decode(P["word/_rels/document.xml.rels"]) : '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+    const sigla = "ci" + Math.random().toString(36).slice(2, 7), img = {}, stili = new Set(); let refs = "";
+    for (const p of parti(sect, mr)) {
+      const file = sigla + "_" + p.f.replace(/^.*\//, ""), rid = "rId" + sigla + (++n), r0 = D["word/_rels/" + p.f + ".rels"];
+      P["word/" + file] = enc.encode(dec.decode(b64(D["word/" + p.f])).replace(/<w:pStyle w:val="([^"]+)"/g, (m, id) => { stili.add(id); return `<w:pStyle w:val="${sigla}-${id}"`; }));
+      if (r0) P["word/_rels/" + file + ".rels"] = enc.encode(dec.decode(b64(r0)).replace(/Target="(media\/)([^"]+)"/g, (m, a, f) => { const nf = sigla + "_" + f; if (!img[nf]) { img[nf] = 1; P["word/media/" + nf] = b64(D["word/media/" + f]); } return `Target="media/${nf}"`; }));
+      rel = rel.replace("</Relationships>", `<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${p.q}" Target="${file}"/></Relationships>`);
+      ct = ct.replace("</Types>", `<Override PartName="/word/${file}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${p.q}+xml"/></Types>`);
+      refs += `<w:${p.q}Reference w:type="${p.tipo}" r:id="${rid}"/>`;
+    }
+    for (const [e, t] of [["png", "image/png"], ["jpg", "image/jpeg"], ["jpeg", "image/jpeg"]]) if (Object.keys(img).some(f => f.toLowerCase().endsWith("." + e)) && !new RegExp('Extension="' + e + '"', "i").test(ct)) ct = ct.replace(/(<Types\b[^>]*>)/, `$1<Default Extension="${e}" ContentType="${t}"/>`);
+    /* stili di intestazione e piè di pagina, copiati con un nome proprio: gli stili del documento non cambiano */
+    const ms = dec.decode(b64(D["word/styles.xml"] || "")), rd = (ms.match(/<w:rPrDefault>\s*<w:rPr>([\s\S]*?)<\/w:rPr>/) || [])[1] || "";
+    if (P["word/styles.xml"] && stili.size) { let st = dec.decode(P["word/styles.xml"]), nuovi = "";
+      for (const id of stili) { const o = (ms.match(new RegExp('<w:style\\b[^>]*w:styleId="' + id + '"[^>]*>([\\s\\S]*?)</w:style>')) || [])[1] || ""; const pp = (o.match(/<w:pPr>[\s\S]*?<\/w:pPr>/) || ['<w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'])[0], rp = (o.match(/<w:rPr>[\s\S]*?<\/w:rPr>/) || ["<w:rPr>" + rd + "</w:rPr>"])[0];
+        nuovi += `<w:style w:type="paragraph" w:customStyle="1" w:styleId="${sigla}-${id}"><w:name w:val="${sigla} ${id}"/><w:semiHidden/>${pp}${rp}</w:style>`; }
+      P["word/styles.xml"] = enc.encode(st.replace("</w:styles>", () => nuovi + "</w:styles>")); }
+    /* caratteri incorporati nel modello, usati dall'intestazione */
+    const mf = D["word/fontTable.xml"] ? dec.decode(b64(D["word/fontTable.xml"])) : "", mfr = D["word/_rels/fontTable.xml.rels"] ? dec.decode(b64(D["word/_rels/fontTable.xml.rels"])) : "", usati = Object.keys(P).filter(k => k.startsWith("word/" + sigla + "_")).map(k => dec.decode(P[k])).join("");
+    if (P["word/fontTable.xml"] && mf) { let ft = dec.decode(P["word/fontTable.xml"]), fr = P["word/_rels/fontTable.xml.rels"] ? dec.decode(P["word/_rels/fontTable.xml.rels"]) : '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+      for (const m of mf.matchAll(/<w:font w:name="([^"]+)">[\s\S]*?<\/w:font>/g)) { if (!/<w:embed/.test(m[0]) || !usati.includes('"' + m[1] + '"') || ft.includes(`<w:font w:name="${m[1]}"`)) continue;
+        const f = m[0].replace(/r:id="([^"]+)"/g, (z, id) => { const t = ((mfr.match(new RegExp('<Relationship\\b[^>]*\\bId="' + id + '"[^>]*>')) || [""])[0].match(/Target="([^"]+)"/) || [])[1]; if (!t) return z; const nf = "fonts/" + sigla + "_" + t.replace(/^.*\//, ""), ri = "r" + sigla + id; P["word/" + nf] = b64(D["word/" + t]);
+          if (!fr.includes('"' + ri + '"')) fr = fr.replace("</Relationships>", `<Relationship Id="${ri}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/font" Target="${nf}"/></Relationships>`); return `r:id="${ri}"`; });
+        ft = ft.replace("</w:fonts>", () => f + "</w:fonts>"); }
+      if (!/<w:fonts\b[^>]*xmlns:r=/.test(ft)) ft = ft.replace(/<w:fonts\b/, '<w:fonts xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"');
+      P["word/fontTable.xml"] = enc.encode(ft); P["word/_rels/fontTable.xml.rels"] = enc.encode(fr); if (!/Extension="odttf"/i.test(ct)) ct = ct.replace(/(<Types\b[^>]*>)/, '$1<Default Extension="odttf" ContentType="application/vnd.openxmlformats-officedocument.obfuscatedFont"/>'); }
+    if (!/<w:document\b[^>]*xmlns:r=/.test(x)) x = x.replace(/<w:document\b/, '<w:document xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"');
+    if (!SECT.test(x)) x = x.replace("</w:body>", "<w:sectPr></w:sectPr></w:body>"); SECT.lastIndex = 0;
+    const mar = (sect.match(/<w:pgMar\b[^>]*\/>/) || [""])[0], pag = (sect.match(/<w:pgSz\b[^>]*\/>/) || [""])[0]; let i = 0;
+    x = x.replace(SECT, (s) => { const prima = i++ === 0, ap = s.replace(/\/>$/, ">").match(/^<w:sectPr\b[^>]*>/)[0]; let c = s.endsWith("/>") && !s.includes("</w:sectPr>") ? "" : s.slice(ap.length, -"</w:sectPr>".length);
+      c = c.replace(/<w:(header|footer)Reference\b[^>]*\/>/g, "").replace(/<w:titlePg\b[^>]*\/>/g, "");
+      const oriz = /w:orient="landscape"/.test(c); if (!oriz) { c = c.replace(/<w:pgSz\b[^>]*\/>/, pag); c = c.includes("<w:pgMar") ? c.replace(/<w:pgMar\b[^>]*\/>/, mar) : c.includes("<w:pgSz") ? c.replace(/(<w:pgSz\b[^>]*\/>)/, "$1" + mar) : pag + mar + c; }
+      if (prima) { const m = c.match(/<w:(textDirection|bidi|rtlGutter|docGrid|printerSettings|sectPrChange)\b/); c = m ? c.slice(0, m.index) + "<w:titlePg/>" + c.slice(m.index) : c + "<w:titlePg/>"; }
+      return ap + refs + c + "</w:sectPr>"; });
+    P["word/document.xml"] = enc.encode(x); P["word/_rels/document.xml.rels"] = enc.encode(rel); P["[Content_Types].xml"] = enc.encode(ct);
+    return { bytes: zip(P), aggiunta: true };
+  }
+  return { nuovo, applica, pronto: () => { try { modello(); return true; } catch (e) { return false; } } };
+})();
+
+function creaDocumenti(G) {
+  const { el, toast, api, apiC, isM, svgI, S, connected, modelli } = G;
+  let D = null, box = null, ED = null, q = "";
+  const web = () => /^https?:$/.test(location.protocol) && !!window.APP_PWA;
+  const peso = (n) => n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " kB";
+  const b64B = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const scarica = (nome, bytes, mime) => { const a = el("a", { href: URL.createObjectURL(new Blob([bytes], { type: mime || "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })), download: nome }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  async function render(col) {
+    box = el("div", { class: "dcw" }, el("p", { class: "muted" }, "Caricamento…")); col.append(box);
+    if (!connected()) { box.innerHTML = ""; box.append(el("p", { class: "box" }, "Collegati all'archivio per aprire i documenti.")); return; }
+    try { D = await apiC("doc_elenco"); disegna(); } catch (e) { box.innerHTML = ""; box.append(el("p", { class: "box" }, e.message)); }
+  }
+  async function ricarica() { try { D = await apiC("doc_elenco", {}, { forza: true }); if (box && box.isConnected) disegna(); } catch (e) { toast(e.message, "warn"); } }
+  function disegna() {
+    box.innerHTML = "";
+    if (!web()) box.append(el("p", { class: "box warn" }, "L'editor dei documenti funziona nel Gestionale aperto dal suo indirizzo web (o installato da lì), non nel file aperto dal computer. Da qui puoi solo scaricare i documenti."));
+    const imp = el("input", { type: "file", id: "dcw-file", hidden: true, accept: ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document", onchange: async e => { const f = e.target.files[0]; e.target.value = ""; if (f) daFile(f); } });
+    const cerca = el("input", { type: "search", class: "tes-q", placeholder: "Cerca un documento", value: q, "aria-label": "Cerca un documento", oninput: () => { q = cerca.value.trim().toLowerCase(); righe(); } });
+    box.append(el("div", { class: "dcw-top" }, D.puoi && web() ? el("button", { type: "button", class: "btn primary", id: "dcw-nuovo", onclick: () => nuovo() }, svgI("piu", 17), "Nuovo documento") : null,
+      D.puoi && web() ? el("button", { type: "button", class: "btn", id: "dcw-apri", onclick: () => imp.click() }, svgI("upload", 17), "Apri un file Word dal computer") : null, imp, cerca));
+    const T = el("div", { class: "dcw-l" }); box.append(T);
+    const righe = () => { T.innerHTML = ""; const L = D.documenti.filter(d => !q || (d.nome + " " + d.id + " " + d.autore).toLowerCase().includes(q));
+      if (!L.length) { T.append(el("div", { class: "dcw-v" }, svgI("file", 34), el("b", {}, q ? "Nessun documento trovato" : "Nessun documento"), el("p", {}, q ? "Prova con un'altra parola." : D.puoi ? "Crea il primo documento: si apre già con l'intestazione e il piè di pagina del Comitato." : "Qui compaiono i documenti scritti dai Coordinatori e dal Segretario."))); return; }
+      T.append(el("div", { class: "tbl-wrap" }, el("table", { class: "tbl dcw-t" }, el("thead", {}, el("tr", {}, ["Documento", "Ultima modifica", "Versione", ""].map(x => el("th", {}, x)))), el("tbody", {}, L.map(d => el("tr", { "data-doc": d.id },
+        el("td", {}, el("button", { type: "button", class: "dcw-n", onclick: () => web() ? apriDoc(d) : giu(d) }, el("span", { class: "dcw-i" }, "W"), el("span", {}, el("b", {}, d.nome), el("small", {}, d.id + " · creato da " + d.autore)))),
+        el("td", {}, d.aggiornato, el("small", { class: "muted", style: "display:block" }, d.agg_da)), el("td", {}, String(d.ver), el("small", { class: "muted", style: "display:block" }, peso(d.dim))),
+        el("td", {}, el("div", { class: "tes-az" }, web() ? el("button", { type: "button", class: "btn small primary", onclick: () => apriDoc(d) }, D.puoi ? "Apri e modifica" : "Apri") : null, el("button", { type: "button", class: "btn small", onclick: () => giu(d) }, "Scarica"),
+          D.puoi ? el("button", { type: "button", class: "btn small", onclick: () => rinomina(d) }, "Rinomina") : null, D.elimina ? el("button", { type: "button", class: "link small", onclick: () => elimina(d) }, "Elimina") : null)))))))); };
+    righe();
+    box.append(el("p", { class: "hint" }, "Ogni documento ha sempre la carta intestata del Comitato: se manca, il Gestionale la aggiunge all'apertura e al salvataggio. Per le lettere con numero di protocollo e firma dei Coordinatori usa «Comunicazioni ufficiali». Editor: WordCraft (licenza MIT/Apache-2.0)."));
+  }
+  async function giu(d) { try { toast("Scarico «" + d.nome + "»…"); const r = await api("doc_apri", { id: d.id }, 180000); scarica(d.nome + ".docx", b64B(r.b64)); } catch (e) { toast(e.message, "warn"); } }
+  async function rinomina(d) { const n = prompt("Nome del documento:", d.nome); if (!n || n.trim() === d.nome) return; try { await api("doc_rinomina", { id: d.id, nome: n }); toast("Documento rinominato.", "ok"); ricarica(); } catch (e) { toast(e.message, "warn"); } }
+  async function elimina(d) { if (!confirm("Eliminare «" + d.nome + "»?\nIl file resta 30 giorni nel cestino di Google Drive.")) return; try { await api("doc_elimina", { id: d.id }); toast("Documento eliminato.", "ok"); ricarica(); } catch (e) { toast(e.message, "warn"); } }
+  async function nuovo() { const n = prompt("Nome del nuovo documento:", ""); if (!n || !n.trim()) return; try { await modelli(); editor({ nome: n.trim() }, CARTAINT.nuovo(), false, true); } catch (e) { toast(e.message, "warn"); } }
+  async function daFile(f) { try { if (!/\.docx$/i.test(f.name)) throw new Error("Si aprono i file Word .docx. Un .doc va prima salvato come .docx."); if (f.size > 20 * 1048576) throw new Error("Documento troppo grande: massimo 20 MB."); await modelli(); const r = await CARTAINT.applica(new Uint8Array(await f.arrayBuffer())); editor({ nome: f.name.replace(/\.docx$/i, "") }, r.bytes, r.aggiunta, true); } catch (e) { toast(e.message, "warn"); } }
+  async function apriDoc(d) { if (ED) return; const w = attesa("Apro «" + d.nome + "»…"); try { const [r] = await Promise.all([api("doc_apri", { id: d.id }, 180000), modelli()]); const c = await CARTAINT.applica(b64B(r.b64)); w.remove(); editor(r.documento, c.bytes, c.aggiunta, false); } catch (e) { w.remove(); toast(e.message, "warn"); } }
+  const attesa = (t) => { const w = el("div", { class: "dcw-att", role: "status" }, el("span", { class: "spin" }), t); document.body.append(w); return w; };
+
+  /* ================= editor a tutta pagina */
+  function editor(doc, bytes, aggiunta, daSalvare) {
+    if (ED) return; const puoi = D ? D.puoi : false;
+    const st = el("span", { class: "dcw-st", role: "status" }, "Avvio dell'editor…"), sal = el("button", { type: "button", class: "btn primary", id: "dcw-salva", disabled: true, onclick: () => chiediSalva() }, "Salva nell'archivio");
+    const nome = el("input", { type: "text", class: "dcw-nome", id: "dcw-nome", value: doc.nome, maxlength: "120", "aria-label": "Nome del documento", readonly: !puoi, oninput: () => segna() });
+    const fr = el("iframe", { class: "dcw-f", id: "dcw-f", title: "WordCraft, editor del documento", src: "wordcraft/index.html?host=parent&author=" + encodeURIComponent(S.settings.operatore?.nome || ""), allow: "clipboard-read; clipboard-write; fullscreen" });
+    const o = el("div", { class: "dcw-ed", role: "dialog", "aria-modal": "true", "aria-label": "Documento " + doc.nome }, el("div", { class: "dcw-b" }, el("button", { type: "button", class: "btn", id: "dcw-chiudi", onclick: () => chiudi() }, "← Documenti"), nome,
+      el("span", { class: "dcw-ci", title: "Intestazione e piè di pagina del Comitato" }, "✓ Carta intestata"), st, el("span", { style: "flex:1" }), puoi ? null : el("span", { class: "dcw-st" }, "Sola lettura"), el("button", { type: "button", class: "btn", id: "dcw-giu", disabled: true, onclick: () => scarica(nomeFile(), ED.bytes) }, "Scarica .docx"), puoi ? sal : null), fr);
+    ED = { o, fr, doc, bytes, daSalvare, sporco: false, salvando: false, chiudere: false, pronto: false }; document.body.append(o); document.body.classList.add("dcw-on");
+    const nomeFile = () => (nome.value.trim() || "Documento") + ".docx";
+    const segna = () => { if (!ED || !ED.pronto) return; const da = ED.daSalvare || ED.sporco || nome.value.trim() !== doc.nome; sal.disabled = ED.salvando || !da; if (!ED.salvando) { st.textContent = !puoi ? "" : da ? "Modifiche da salvare" : "Salvato"; st.classList.toggle("ko", false); } };
+    ED.segna = segna; ED.st = st;
+    const apriIn = (b) => { const c = b.slice(); fr.contentWindow.postMessage({ type: "wordcraft:open", name: nomeFile(), bytes: c }, location.origin, [c.buffer]); };
+    ED.msg = async (e) => {
+      if (!ED || e.source !== fr.contentWindow || e.origin !== location.origin) return; const m = e.data || {};
+      if (m.type === "wordcraft:ready") { ED.pronto = true; clearTimeout(ED.t); apriIn(ED.bytes); document.querySelector("#dcw-giu").disabled = false; segna(); if (aggiunta) toast("Il file non aveva la carta intestata: l'ho aggiunta.", "ok"); }
+      else if (m.type === "wordcraft:dirty") { ED.sporco = !!m.dirty; segna(); }
+      else if (m.type === "wordcraft:failed") { st.textContent = "L'editor non si avvia su questo computer: serve un browser aggiornato con la grafica WebGL2 o WebGPU (Chrome o Edge)."; st.classList.add("ko"); }
+      else if (m.type === "wordcraft:save") { const b = new Uint8Array(m.bytes instanceof ArrayBuffer ? m.bytes : m.bytes.buffer ? m.bytes.buffer.slice(m.bytes.byteOffset, m.bytes.byteOffset + m.bytes.byteLength) : m.bytes), n = String(m.name || "");
+        if (!/\.docx$/i.test(n)) { scarica(n, b, /\.pdf$/i.test(n) ? "application/pdf" : "application/octet-stream"); toast("Esportato: " + n, "ok"); return; }
+        if (!puoi) { scarica(nomeFile(), b); toast("I documenti li modificano i Coordinatori e il Segretario: ho scaricato una copia sul computer.", "warn"); return; }
+        await salva(b); }
+    };
+    window.addEventListener("message", ED.msg); window.addEventListener("beforeunload", ED.via = (e) => { if (ED && puoi && (ED.sporco || ED.daSalvare)) { e.preventDefault(); e.returnValue = ""; } });
+    ED.t = setTimeout(() => { if (ED && !ED.pronto && !st.classList.contains("ko")) st.textContent = "Il primo avvio scarica l'editor (circa 25 MB)…"; }, 6000);
+    async function chiediSalva() {
+      if (!ED || ED.salvando) return;
+      if (!ED.sporco) { await salva(ED.bytes); return; }             // documento nuovo non ancora toccato, o solo il nome cambiato
+      ED.attesa = true; st.classList.remove("ko"); st.textContent = "Salvataggio…";
+      try { await fr.contentWindow.wordcraft.execute("file.save", {}); } catch (e) { }                 // il file arriva con il messaggio «wordcraft:save»
+      setTimeout(() => { if (ED && ED.attesa) { ED.attesa = false; st.textContent = "Premi Ctrl+S dentro il documento per salvare."; st.classList.add("ko"); } }, 6000);
+    }
+    async function salva(b) {
+      ED.attesa = false; ED.salvando = true; sal.disabled = true; st.classList.remove("ko"); st.textContent = "Salvataggio nell'archivio…"; const me = ED;
+      try {
+        const c = await CARTAINT.applica(b), r = await api("doc_salva", { id: doc.id, ver: doc.ver, nome: nome.value.trim() || doc.nome, b64: UI.bytesToB64(c.bytes) }, 240000);
+        Object.assign(doc, r.documento); if (ED !== me) return; ED.bytes = c.bytes; ED.daSalvare = false; ED.salvato = true;
+        if (c.aggiunta) { toast("Ho rimesso la carta intestata che era stata tolta.", "ok"); apriIn(c.bytes); ED.sporco = false; }
+        ED.salvando = false; segna(); toast("Salvato nell'archivio: " + doc.id + ".", "ok"); if (ED.chiudere) fine();
+      } catch (e) { if (ED !== me) return; ED.salvando = false; ED.chiudere = false; sal.disabled = false; ED.bytes = b; ED.daSalvare = true; st.textContent = "Non salvato: " + e.message; st.classList.add("ko"); toast(e.message, "warn"); }
+    }
+    function fine() { window.removeEventListener("message", ED.msg); window.removeEventListener("beforeunload", ED.via); clearTimeout(ED.t); const s = ED.salvato; o.remove(); document.body.classList.remove("dcw-on"); ED = null; if (s) ricarica(); }
+    function chiudi() {
+      if (ED.salvando || ED.attesa) { ED.chiudere = true; st.textContent = "Salvo e poi chiudo…"; return; }
+      if (!puoi || !(ED.sporco || ED.daSalvare || nome.value.trim() !== doc.nome) || ED.st.textContent.startsWith("L'editor non")) return fine();
+      const f = el("div", { class: "sheet-bg" }, el("div", { class: "sheet dcw-q" }, el("h2", {}, "Salvare le modifiche?"), el("p", {}, "Il documento «" + (nome.value.trim() || doc.nome) + "» ha modifiche non salvate nell'archivio."), el("div", { class: "inrow" },
+        el("button", { type: "button", class: "btn primary", id: "dcw-q-si", onclick: () => { f.remove(); ED.chiudere = true; chiediSalva(); } }, "Salva e chiudi"), el("button", { type: "button", class: "btn", id: "dcw-q-no", onclick: () => { f.remove(); fine(); } }, "Chiudi senza salvare"), el("button", { type: "button", class: "link", onclick: () => f.remove() }, "Resta nel documento"))));
+      f.style.zIndex = 5200; document.body.append(f);
+    }
+    ED.chiudiDoc = chiudi;
+  }
+  return { render, aperto: () => !!ED };
+}
+</script>
+<script>window.APP_VER = "2.13.0";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -7191,7 +7692,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
 
   /* ============================================================ stato */
   let S = { settings: {}, items: [], outbox: [], seen: [], lastSync: null, online: navigator.onLine, view: "cittadini", filters: { type: "", stato: "", q: "", origine: "" }, lists: [] };
-  let pollTimer = null, syncing = false, PRIV = null, EVT = null, TES = null, TAV = null, CONS = null;
+  let pollTimer = null, syncing = false, PRIV = null, EVT = null, TES = null, TAV = null, CONS = null, DOCW = null;
 
   async function loadState() {
     S.settings = (await DB.get("settings")) || (window.DEMO_SETTINGS ? JSON.parse(JSON.stringify(window.DEMO_SETTINGS)) : {});
@@ -7261,7 +7762,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   /* 2.10 – apertura veloce delle pagine Consiglio Direttivo, Tavoli tematici, Albo-aderenti-tessere e Avvisi.
      La risposta resta in memoria (e nel dispositivo) finché l'archivio non cambia: stessa revisione → la pagina si apre subito,
      senza chiedere nulla all'archivio. Ogni scrittura svuota la memoria; dopo la sincronizzazione le pagine si preparano in sottofondo. */
-  const LETTURE = new Set(["list", "get", "file", "whoami", "notifiche", "tavoli_list", "dir_componenti", "mdir_list", "tessere_elenco", "avvisi_list", "tavolo_cerca", "ops", "firma_info", "tessera_mia", "tessera_verifica", "rubrica", "dump", "ocr_testo", "com_esporta", "avvisi_config"]);
+  const LETTURE = new Set(["list", "get", "file", "whoami", "notifiche", "tavoli_list", "dir_componenti", "mdir_list", "tessere_elenco", "avvisi_list", "tavolo_cerca", "ops", "firma_info", "tessera_mia", "tessera_verifica", "rubrica", "dump", "appunti_list", "appunto_leggi", "doc_elenco", "doc_apri", "ocr_testo", "com_esporta", "avvisi_config"]);
   let MC = null, mcT = 0;
   const mcChiave = (a, b) => a + (b && Object.keys(b).length ? JSON.stringify(b) : "");
   async function mcCarica() { if (!MC) { try { MC = (await DB.get("apiCache")) || {}; } catch (e) { MC = {}; } } return MC; }
@@ -8076,7 +8577,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     if (connected() && LIV_NOTA[livello()] && !S.notaLivVista) { S.notaLivVista = true; toast(LIV_NOTA[livello()], "ok"); }
     const mf = $("#mfind"); if (mf) mf.hidden = true;
     if (isM()) {
-      if (!["cittadini", "direttivo", "interni", "mappa", "avvisi", "eventi", "tessere", "tavoli", "riunioni", "menu", "volontari"].includes(S.view)) { S.view = "cittadini"; S.lastTab = "cittadini"; }
+      if (!["cittadini", "direttivo", "interni", "mappa", "avvisi", "eventi", "tessere", "tavoli", "riunioni", "menu", "volontari", "appunti"].includes(S.view)) { S.view = "cittadini"; S.lastTab = "cittadini"; }
       mChrome(); main.className = "mmain";
       if (!connected()) main.append(el("p", { class: "box" }, "Stai lavorando solo su questo dispositivo. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati")));
       if (S.view === "interni") await mInterni(main);
@@ -8087,6 +8588,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       else if (S.view === "riunioni") await TAV.renderRiunioni(main);
       else if (S.view === "avvisi") await renderAvvisi(main);
       else if (S.view === "volontari") await renderVolontari(main);
+      else if (S.view === "appunti") { main.append(el("div", { class: "mtitle" }, el("h2", {}, "Appunti"), el("span", {}, "Idee, problemi e cose da fare"))); await renderAppunti(main); }
       else if (S.view === "direttivo") await CONS.render(main, S.dirTab || "uff");
       else if (S.view === "mappa") { main.append(el("div", { class: "mtitle" }, el("h2", {}, "Mappa"), el("span", {}, "Comunicazioni con il punto indicato"))); renderMappa(main); }
       else mPratiche(main);   // Figma D-APP 01: lo sportello sta nella pagina Avvisi
@@ -8101,6 +8603,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       avvisi: ["Avvisi ai cittadini", "Avvisi del Comitato che compaiono nella pagina «Avvisi» dell'App Cittadino."],
       eventi: ["Eventi e criticità", ""],
       volontari: ["Attività dei volontari", "Riepilogo delle attività pubblicate per i volontari dell'Albo: referenti, risposte dall'App Cittadino e partecipanti del Direttivo."],
+      appunti: ["Appunti", "Il tuo spazio per idee, problemi e cose da fare. Una pagina si può pubblicare al Direttivo o inoltrare a un Tavolo come «Proposta Direttivo»."],
+      documenti: ["Documenti su carta intestata", "Scrivi, apri e modifica documenti Word senza uscire dal Gestionale, sempre con l'intestazione del Comitato."],
       riunioni: ["Riunioni del Direttivo", "Convocazioni con l'ordine del giorno per e-mail e sulla chat del Direttivo almeno 5 giorni prima (48 ore in caso di urgenza), risposte dei componenti, presenze e numero legale (art. 7 Regolamento interno)."],
       tavoli: ["Tavoli tematici", "Gruppi di lavoro istituiti dal Direttivo: studiano, preparano proposte e progetti, riferiscono almeno ogni due mesi; decide il Direttivo (artt. 23–27 Regolamento interno)."],
       tessere: ["Aderenti, Albo e Direttivo", "Aderenti al Comitato, iscritti all'Albo dei Volontari e componenti del Consiglio Direttivo, con le tessere: rilascio, invio del codice e revoca."],
@@ -8116,6 +8620,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     else if (S.view === "direttivo") await CONS.render(col, S.dirTab || "uff");
     else if (S.view === "avvisi") await renderAvvisi(col);
     else if (S.view === "volontari") await renderVolontari(col);
+    else if (S.view === "appunti") await renderAppunti(col);
+    else if (S.view === "documenti") await DOCW.render(col);
     else if (S.view === "eventi") await EVT.render(col);
     else if (S.view === "tessere") await TES.render(col);
     else if (S.view === "tavoli") await TAV.render(col);
@@ -8443,18 +8949,23 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       el("p", { class: "hint" }, "Scrivi per tutti i cittadini: niente nomi di persone o dati personali negli avvisi.")));
     tit.focus();
   }
+  /* 2.13 Appunti: modulo comune con l'App Direttivo (src/appunti.js) */
+  async function renderAppunti(box) {
+    if (!connected()) { box.append(el("p", { class: "box" }, "Collegati all'archivio per usare gli Appunti.")); return; }
+    const b = el("div", {}); box.append(b); await APPUNTI.render(b, S.appId || null);
+  }
   /* menu laterale del PC (voci di menu della grafica Figma) */
-  const VOCI = [["cittadini", "Pratiche dei cittadini", "inbox"], ["direttivo", "Consiglio Direttivo", "send"], ["tavoli", "Tavoli tematici", "persone"], ["interni", "Documenti interni", "file"], ["avvisi", "Avvisi ai cittadini", "megafono"], ["volontari", "Attività dei volontari", "cuore"], ["mappa", "Mappa", "map"], ["cartaceo", "Modulo cartaceo", "pen"], ["eventi", "Eventi e criticità", "allerta"], ["tessere", "Aderenti, Albo e Direttivo", "tessera"]];
+  const VOCI = [["cittadini", "Pratiche dei cittadini", "inbox"], ["direttivo", "Consiglio Direttivo", "send"], ["tavoli", "Tavoli tematici", "persone"], ["appunti", "Appunti", "nota"], ["documenti", "Documenti su carta intestata", "word"], ["interni", "Documenti interni", "file"], ["avvisi", "Avvisi ai cittadini", "megafono"], ["volontari", "Attività dei volontari", "cuore"], ["mappa", "Mappa", "map"], ["cartaceo", "Modulo cartaceo", "pen"], ["eventi", "Eventi e criticità", "allerta"], ["tessere", "Aderenti, Albo e Direttivo", "tessera"]];
   function sideNav() {
     const nav = $("#snav"); if (!nav) return; nav.innerHTML = "";
     const cnt = { eventi: EVT ? EVT.nonLette() : 0, cittadini: S.items.filter(i => i.stato === "Nuovo").length, interni: S.items.filter(i => daFirmare(i) && !FORMS[i.type]?.uscita).length, direttivo: S.items.filter(i => daFirmare(i) && FORMS[i.type]?.uscita).length };
     const att = ["record", "settings"].includes(S.view) ? (S.view === "settings" ? "" : S.lastTab) : S.view;
     // 2.9.10: voci raggruppate per argomento (stessi gruppi del Menu sul telefono)
-    const GRP = [["Pratiche", ["cittadini", "cartaceo", "mappa"]], ["Consiglio Direttivo", ["direttivo", "tavoli", "interni"]], ["Cittadini e territorio", ["avvisi", "volontari", "eventi", "tessere"]]];
+    const GRP = [["Pratiche", ["cittadini", "cartaceo", "mappa"]], ["Consiglio Direttivo", ["direttivo", "tavoli", "appunti", "documenti", "interni"]], ["Cittadini e territorio", ["avvisi", "volontari", "eventi", "tessere"]]];
     const ord = GRP.flatMap(g => g[1]).concat(VOCI.map(v => v[0]).filter(k => !GRP.some(g => g[1].includes(k))));
     const gTit = {}; GRP.forEach(([t, ks]) => { gTit[ks[0]] = t; });
     ord.map(k => VOCI.find(v => v[0] === k)).filter(Boolean).filter(([k]) => !isEnte() || k === "eventi").forEach(([k, l, icn]) => (!isEnte() && gTit[k] ? nav.append(el("div", { class: "snav-g", role: "presentation" }, gTit[k])) : null, nav.append(el("button", { class: "tab" + (att === k ? " on" : ""), type: "button", role: "tab", "aria-selected": att === k ? "true" : "false",
-      onclick: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; S.view = k; S.lastTab = k; S.filters.type = ""; renderHome(); } }, svgI(icn, 20), el("span", { class: "tl" }, l),
+      onclick: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; if (APPUNTI.aperta()) APPUNTI.chiudi(); S.appId = null; S.view = k; S.lastTab = k; S.filters.type = ""; renderHome(); } }, svgI(icn, 20), el("span", { class: "tl" }, l),
       cnt[k] ? el("span", { class: "badge new", title: k === "cittadini" ? "Nuove da vedere" : k === "eventi" ? "Criticità non lette" : "Da firmare" }, String(cnt[k])) : null))));
     const set = $("#btn-settings"); if (set) set.classList.toggle("on", S.view === "settings" || S.view === "privacy");
     // Figma D-PC 01: riquadro «Modalità evento attiva» in fondo alla barra laterale (non sul cruscotto stesso)
@@ -9422,6 +9933,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     sync: '<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     tessera: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+    nota: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', word: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.6 6L12 9.8l2.4 5.2L16 9"/>',
     cuore: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     ente: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/>',
   };
@@ -9470,7 +9982,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         S.outbox.length ? el("span", { class: "badge new", title: "Modifiche da inviare" }, String(S.outbox.length)) : null].filter(Boolean)); }
   }
   /* 2.9.10 – telefono: cinque schede (Pratiche, Direttivo, Nuova, Eventi, Menu); le altre voci stanno nella scheda «Menu», divise per gruppi */
-  const MSEZ = { interni: "menu", mappa: "menu", avvisi: "menu", tessere: "menu", volontari: "menu", tavoli: "menu", riunioni: "direttivo" };
+  const MSEZ = { interni: "menu", mappa: "menu", avvisi: "menu", tessere: "menu", volontari: "menu", appunti: "menu", tavoli: "menu", riunioni: "direttivo" };
   function mSchedaMenu(main) {
     const ente = isEnte(), comune = !!permessi()?.comune, pieno = !ente && !comune;
     const nNew = S.items.filter(i => i.stato === "Nuovo").length, nInt = S.items.filter(i => daFirmare(i) && !FORMS[i.type]?.uscita).length,
@@ -9487,7 +9999,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         voce("nuova", "piu", "Nuova pratica", "Anche da modulo cartaceo", () => mNuova()), pieno ? voce("carta", "pen", "Moduli vuoti", "Da stampare e compilare a penna", () => fogliVuoti()) : null]),
       pieno ? gruppo("Consiglio Direttivo", [voce("uff", "send", "Comunicazioni ufficiali", "Lettere, firme e PEC", vai("direttivo", "uff"), nUsc), voce("mdir", "megafono", "Al Direttivo", "Messaggi dei Coordinatori", vai("direttivo", "mdir")),
         voce("riunioni", "firma", "Riunioni", "Convocazioni e presenze", vai("direttivo", "riunioni")), voce("componenti", "persone", "Componenti e zone", "Referenti di zona e incarichi", vai("direttivo", "componenti")),
-        voce("tavoli", "persone", "Tavoli tematici", "Componenti, pratiche, resoconti", vai("tavoli")), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
+        voce("tavoli", "persone", "Tavoli tematici", "Componenti, pratiche, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
       gruppo("Cittadini e territorio", [pieno ? voce("avvisi", "megafono", "Avvisi ai cittadini", "Pagina «Avvisi» dell'App Cittadino", vai("avvisi")) : null, voce("volontari", "cuore", "Attività dei volontari", "Riepilogo, referenti e risposte", vai("volontari")), voce("eventi", "allerta", "Eventi e criticità", "Allerta, presidio, esercitazioni", vai("eventi"), nEv),
         pieno ? voce("tessere", "tessera", "Aderenti, Albo e Direttivo", "Elenchi e tessere", vai("tessere")) : null]),
       gruppo("Il mio profilo", [pieno ? voce("mia", "tessera", "La mia tessera", "QR per farti riconoscere", () => TES && TES.mia()) : null, voce("set", "impostazioni", "Impostazioni", "Archivio, chiave, conservazione", () => renderSettings()),
@@ -9759,6 +10271,9 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   CONS = creaConsiglio({ el, toast, api, apiC, tes: () => TES, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), ic, renderHome: () => renderHome(), riunioni: (c) => TAV.renderRiunioni(c), ufficiali: (c) => renderDirettivo(c) });
   TAV = creaTavoli({ el, toast, api, apiC, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), ic });
   TES = creaTessere({ el, toast, api, apiC, vaiComponenti: () => { S.dirTab = "componenti"; S.view = "direttivo"; S.lastTab = "direttivo"; renderHome(); }, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), ic, CREST: LOGO_CREST });
+  DOCW = creaDocumenti({ el, toast, api, apiC, isM, svgI, S, connected, modelli: modelliMarchio });
+  APPUNTI.init({ call: api, toast, puoInoltrare: () => ["coordinatore", "segretario"].includes(livello()) || isCoord(), inoltrato: () => svuotaMC(), fissa: (id) => { S.appId = id; },
+    vai: (id) => { S.appId = id; S.view = "appunti"; S.lastTab = "appunti"; renderHome(); window.scrollTo(0, 0); } });
   PRIV = creaPrivacy({ el, toast, api, isCoord, isM, svgI, iniziali, renderHome, renderSettings, sync, S, mChrome, sideNav, saveFile });
   window.__gest = { get S() { return S; }, DB, sync, PRIV, openRecord: (id) => openRecord(id) };
 })();

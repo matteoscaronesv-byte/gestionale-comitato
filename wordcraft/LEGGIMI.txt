@@ -1,0 +1,3 @@
+WordCraft 0.22.0 – https://github.com/storytold/wordcraft – licenza MIT oppure Apache-2.0 (file allegati).
+Versione per browser compilata dal codice originale, senza modifiche. Il programma è nei file motore-N.bin (compresso
+e diviso, perché GitHub accetta file fino a 25 MB). index.html e avvio.js sono del Gestionale.

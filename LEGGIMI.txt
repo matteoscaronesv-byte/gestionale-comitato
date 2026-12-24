@@ -20,6 +20,18 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.15
+- Appunti inoltrati al Direttivo o a un Tavolo: ordine del giorno automatico e allegati in PDF alla convocazione, al verbale e al resoconto.
+- Documenti interni e comunicazioni ufficiali: pulsanti «+ Dagli appunti» e «+ Da carta intestata» tra gli allegati.
+
+NOVITÀ 2.14
+- Aderenti, Albo e Direttivo: si aggiungono partecipanti esterni a mano, da zero o prendendo i dati da Albo e aderenti; un aderente
+  si aggiunge all'Albo (e un volontario agli aderenti) con il modulo già compilato.
+- Nuovo modulo cartaceo «Partecipante esterno ai Tavoli tematici», da stampare e da trascrivere.
+- Documenti su carta intestata: si sceglie «Lettera» o «Relazione» (modelli Word nell'archivio, file Marchio_docLettera.html e
+  Marchio_docRelazione.html).
+- Consiglio Direttivo › Componenti: scelta dei contatti visibili ai cittadini nell'App Cittadino.
+
 NOVITÀ 2.13
 - Appunti (PC e telefono), Documenti su carta intestata (solo PC), partecipanti esterni ai Tavoli.
 - La cartella «wordcraft» contiene l'editor dei documenti (WordCraft, licenza MIT/Apache-2.0): va caricata intera su GitHub,

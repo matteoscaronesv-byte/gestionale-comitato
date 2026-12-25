@@ -1,4 +1,4 @@
-GESTIONALE DEL COMITATO 2.11.1 – app per PC e telefono
+GESTIONALE DEL COMITATO – app per PC e telefono
 ======================================================
 
 App installabile (PWA) per il Consiglio Direttivo di un Comitato di quartiere.
@@ -19,6 +19,10 @@ Le app li ricevono da sole dopo l'accesso: nessuno deve importare nulla.
 INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
+
+NOVITÀ 2.18
+- Verifica completa: Esc chiude le finestre, un solo pulsante Excel nei documenti interni, comandi della mappa non più sovrapposti sul telefono, testi più leggibili.
+- Archivio: allerta meteo senza attese quando il sito regionale non risponde.
 
 NOVITÀ 2.17
 - Archivio pronto per i messaggi dei cittadini ai componenti del Direttivo (si leggono nell'App Direttivo).

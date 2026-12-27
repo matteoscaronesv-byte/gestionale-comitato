@@ -20,6 +20,13 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.23 (serve l'archivio Code.gs 2.23.1)
+- Progetti dei Tavoli: scheda e relazione le scrivono il Referente e il vice del Tavolo e le persone che delegano per quel progetto (pulsante «Delega»).
+  Gli altri componenti del Tavolo leggono la pagina, vedono l'anteprima, scrivono nel diario e aggiungono appunti.
+- Responsabile e vice del progetto: li scelgono e li cambiano i Coordinatori, il Referente o il vice del Tavolo, finché il progetto è aperto.
+- Appunti del progetto: si creano o si collegano dalla pagina del progetto e si mettono nella relazione con un tocco, foto comprese.
+- «Importa una relazione già fatta»: un documento Word diventa la pagina da modificare; un PDF si allega alla scheda (solo Referente e vice).
+
 NOVITÀ 2.22 (serve l'archivio Code.gs 2.22)
 - Relazione di progetto: ci lavorano tutti i componenti del Tavolo, anche gli esterni, e tutti vedono
   l'anteprima PDF. Word e PDF li crea, li scarica e li allega solo il Referente del Tavolo o il vice.

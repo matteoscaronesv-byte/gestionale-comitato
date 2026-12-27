@@ -20,6 +20,10 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.24 (serve l'archivio Code.gs 2.24)
+- Archivio del progetto: Coordinatori, Referente o vice del Tavolo collegano a un progetto cartelle o file di Google Drive con il link.
+  I componenti del Tavolo aprono «Archivio del progetto» e sfogliano cartelle, foto, PDF e documenti dall'app, senza account Google.
+
 NOVITÀ 2.23 (serve l'archivio Code.gs 2.23.1)
 - Progetti dei Tavoli: scheda e relazione le scrivono il Referente e il vice del Tavolo e le persone che delegano per quel progetto (pulsante «Delega»).
   Gli altri componenti del Tavolo leggono la pagina, vedono l'anteprima, scrivono nel diario e aggiungono appunti.

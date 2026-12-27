@@ -20,6 +20,18 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.22 (serve l'archivio Code.gs 2.22)
+- Relazione di progetto: ci lavorano tutti i componenti del Tavolo, anche gli esterni, e tutti vedono
+  l'anteprima PDF. Word e PDF li crea, li scarica e li allega solo il Referente del Tavolo o il vice.
+- La cartella «anteprima» contiene il lettore PDF (pdf.js, licenza Apache-2.0): va caricata con il resto.
+- La stampa della scheda progetto non unisce più la relazione.
+- Tolte le citazioni del Regolamento interno, che non è ancora approvato.
+
+NOVITÀ 2.21 (serve l'archivio Code.gs 2.21)
+- Relazione di progetto scritta come una pagina: titoli, sottotitoli, testo, elenchi, tabelle, note, riferimenti normativi e foto; «/» apre il menu. Si parte dalla scheda, dalla traccia o da zero. Si salva da sola e scrive una persona alla volta.
+- «Crea Word e PDF» la mette sul modello Relazione, con capitoli numerati e indice, e la allega alla scheda.
+- Menu «Cittadini e territorio» › «Messaggi dai cittadini»: le conversazioni con chi scrive a te dall'App Cittadino, come nell'App Direttivo.
+
 NOVITÀ 2.20 (serve l'archivio Code.gs 2.20)
 - Relazione di progetto: nel progetto, «Prepara la relazione» crea un documento Word e PDF sul modello Relazione del Comitato, con le foto del diario se si vuole.
 - «Allega alla scheda» mette Word e PDF tra gli allegati della scheda; il PDF si unisce anche alla stampa della scheda. Si può allegare anche il Word corretto a mano.

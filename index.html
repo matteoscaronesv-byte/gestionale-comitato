@@ -2386,6 +2386,70 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
 .apn-sh{flex:1 1 240px;min-width:0;display:flex;gap:10px;align-items:flex-start}.apn-sh b,.apn-sh small{display:block;overflow-wrap:anywhere}.apn-sf{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.apn-sf .apn-b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .apn-pt .apn-b{min-width:0}.apn-pt .apn-b span:last-child{white-space:normal;line-height:1.2;text-align:left}
 .apn-tv label img{object-fit:contain!important;background:#fff}
+</style><style>/* 2.19 Progetti dei Tavoli: grafica Figma «Progetti dei Tavoli». Colore d'accento dal programma ospite: --prj-a */
+.prj{--prj-a:#8b1e1e;--prj-l:#e9e9e7;--prj-t:#37352f;--prj-m:#6a6862;--prj-p:#f7f6f3;--prj-v:#1f7a4d;font-size:15px;line-height:1.45;color:var(--prj-t);text-align:left}
+.prj *{box-sizing:border-box}.prj [hidden]{display:none!important}.prj :is(button,input,textarea,select){font:inherit;color:inherit;margin:0;letter-spacing:normal}.prj button{cursor:pointer;width:auto;text-align:left}.prj button:disabled{cursor:default}
+.prj :is(h1,h2,p,ol,ul,dl,dd,header){margin:0;padding:0}.prj :is(ol,ul){list-style:none}.prj :is(h1,h2,b){font-family:inherit}.prj small{font-size:13px;color:var(--prj-m)}.prj-i{display:inline-flex;flex:none}
+.prj :is(button,input,textarea,select,a):focus-visible{outline:2px solid var(--prj-a);outline-offset:2px}
+.prj .prj-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #d3d1cb;border-radius:8px;background:#fff;font-weight:600;font-size:14.5px;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:none}
+.prj .prj-b:hover{background:var(--prj-p)}.prj .prj-b.pri{background:var(--prj-a);border-color:var(--prj-a);color:#fff}.prj .prj-b.ver{background:var(--prj-v);border-color:var(--prj-v);color:#fff}.prj .prj-b.vio{background:#4b2a7b;border-color:#4b2a7b;color:#fff}.prj .prj-b.ros{color:#a3201c;border-color:#e3bdb8}.prj .prj-b:is(.pri,.ver,.vio):hover{filter:brightness(1.12)}
+.prj .prj-b.tr{border-color:transparent;background:none;padding:0 10px 0 5px;color:var(--prj-t)}.prj .prj-b.q{min-height:36px;padding:0 10px}.prj .prj-b.occ,.prj .prj-b:disabled{opacity:.55}
+.prj-ro{font-style:normal;color:#9a3412;font-weight:500}.prj-m{color:var(--prj-m);font-size:13.5px}.prj-e{font-style:normal;line-height:1}
+.prj-f{display:inline-flex;align-items:center;gap:6px;border-radius:11px;padding:2px 10px 2px 8px;font-size:13px;font-weight:500;line-height:1.45;white-space:nowrap;background:#e8e7e3;color:#45433e}.prj-f:before{content:"";width:8px;height:8px;border-radius:50%;background:#91918e;flex:none}
+.prj-f.sc{background:#dbe7f6;color:#1d3f66}.prj-f.sc:before{background:#4a86c9}.prj-f.de{background:#fbe9c5;color:#5a3b06}.prj-f.de:before{background:#cf9322}.prj-f.co{background:#dcecdc;color:#1f4430}.prj-f.co:before{background:#5a9a72}.prj-f.fi{background:#e9dff0;color:#45285a}.prj-f.fi:before{background:#9268b0}.prj-f.no{background:#f7dcd7;color:#6b1f19}.prj-f.no:before{background:#c65a4f}
+.prj-av{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:9px;font-weight:700;flex:none}.prj-av.g{width:30px;height:30px;font-size:11.5px}.prj-chi{display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:400;font-size:14px}.prj-chi>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.prj-br{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:inherit}.prj-bt{width:76px;height:6px;border-radius:3px;background:#e3e2df;overflow:hidden;flex:none}.prj-bt i{display:block;height:100%;border-radius:3px;background:#5a9a72}
+.prj-att{display:flex;gap:10px;align-items:center;color:var(--prj-m);padding:24px 4px!important}.prj-sp{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--prj-l);border-top-color:var(--prj-a);animation:prjgira .9s linear infinite;flex:none;display:inline-block}@keyframes prjgira{to{transform:rotate(1turn)}}
+/* riquadro «Tocca a te» / «Prossimo passo» */
+.prj-call{display:flex;align-items:center;gap:13px;flex-wrap:wrap;border-radius:12px;padding:14px 16px;margin:0 0 12px;background:#f1f0ed}.prj-call>.prj-e{font-size:23px;align-self:flex-start;margin-top:3px}.prj-call>div:nth-child(2){flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px}.prj-call small{font-weight:600;color:#45433e}.prj-call b{font-size:16.5px;font-weight:600;line-height:1.3}.prj-call div>span{font-size:14px;color:#55534e}.prj-call .gr{font-size:15px;color:var(--prj-t);white-space:pre-wrap}
+.prj-call.co{background:#eaf4ec}.prj-call.co small{color:#256241}.prj-call.sc{background:#eaf1fa}.prj-call.sc small{color:#1d4f8c}.prj-call.de{background:#fdf4df}.prj-call.de small{color:#6b4600}.prj-call.pa{background:#f3eef8}.prj-call.pa small{color:#4b2a7b}.prj-ca2{display:flex;gap:9px;flex-wrap:wrap}
+/* elenco */
+.prj-vs{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-bottom:1px solid var(--prj-l);margin-bottom:14px;padding-bottom:0}.prj-vt{display:flex;gap:2px;margin-right:auto}.prj .prj-vt button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0 11px;min-height:44px;font-weight:500;font-size:14.5px;color:var(--prj-m);border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px}.prj .prj-vt button[aria-selected=true]{color:var(--prj-t);font-weight:600;border-bottom-color:var(--prj-t)}
+.prj-mi{display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:40px;cursor:pointer}.prj-mi input{width:17px;height:17px;accent-color:var(--prj-a)}.prj-vs .prj-b{margin-bottom:6px}
+.prj .prj-lk{border:0;background:none;padding:10px 0;margin-top:12px;color:var(--prj-m);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+.prj-nulla{text-align:center;padding:36px 16px}.prj-nulla .prj-e{font-size:34px;display:block;margin-bottom:10px}.prj-nulla b{font-size:17px}.prj-nulla p{color:var(--prj-m);margin:4px 0 16px}.prj-no{color:var(--prj-m);font-size:14px;padding:10px 0!important}
+.prj-bo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}.prj-bo.sei{grid-template-columns:repeat(6,minmax(0,1fr))}.prj-co{background:#f8f8f6;border-radius:12px;padding:10px 8px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}.prj-co.sc{background:#f4f8fc}.prj-co.de{background:#fdf9f0}.prj-co.co{background:#f4f9f5}.prj-co.fi{background:#f9f6fb}.prj-co.no{background:#fcf5f3}
+.prj-co header{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--prj-m)}.prj-co>p{font-size:12.5px;color:var(--prj-m);padding-left:4px}
+.prj .prj-ca{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--prj-l);border-radius:10px;background:#fff;padding:13px 12px;box-shadow:0 2px 5px rgba(15,15,15,.06);width:100%;min-width:0}.prj .prj-ca:hover{border-color:#cfcdc7;background:#fdfdfc}.prj-ca .prj-e{font-size:21px}.prj-ca b{font-size:14.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.prj-ca .prj-chi,.prj-ca .prj-ro{font-size:13px}.prj-ca>*{max-width:100%}.prj-ca .prj-br{font-size:12.5px;color:var(--prj-m);gap:7px;flex-wrap:wrap}.prj-ca .prj-bt{width:60px}.prj-q{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--prj-m)}.prj .scad{color:#a3201c;font-weight:600}
+.prj .prj-ag{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--prj-m);font-weight:500;font-size:14px;min-height:40px;padding:0 4px}.prj .prj-ag:hover{color:var(--prj-t)}
+.prj .prj-tr{display:grid;grid-template-columns:minmax(0,2.3fr) 128px minmax(0,1.1fr) minmax(0,1.4fr) 124px 20px;gap:0 14px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--prj-l);background:none;border-radius:0;padding:11px 8px;font-size:14.5px;min-height:48px}.prj button.prj-tr:hover{background:#fafaf8}.prj-tr.th{color:var(--prj-m);font-size:13.5px;min-height:0;padding-block:8px}.prj-tr.th span{display:flex;gap:6px;align-items:center}.prj-tr .c1{display:flex;align-items:center;gap:10px;min-width:0}.prj-tr .c1 b{font-weight:600;overflow-wrap:anywhere}.prj-tr .c1 .prj-e{font-size:19px;flex:none}.prj-tr .c2 small{display:none}.prj-tr .c4{overflow-wrap:anywhere}.prj-tr .c6{color:#9b9992}
+.prj-cm{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}.prj-cm b{font-size:17px;font-weight:600}.prj-cm>span{display:flex;gap:5px}
+.prj-cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--prj-l);border-radius:10px;overflow:hidden;background:var(--prj-l);gap:1px}.prj-cg>*{background:#fff;min-width:0}.prj-cg .gg{padding:6px 10px;font-size:12.5px;color:var(--prj-m)}.prj-cg>div{min-height:88px;padding:6px 5px;display:flex;flex-direction:column;gap:5px;font-size:13px}.prj-cg>div>span{padding-left:4px}.prj-cg .we{background:#fbfbfa}.prj-cg .fuori>span{color:#8f8c84}.prj-cg .oggi>span{align-self:flex-start;background:var(--prj-a);color:#fff;border-radius:11px;padding:0 7px;font-weight:600}
+.prj .prj-ev{border:0;border-radius:6px;padding:4px 7px;font-size:12.5px;font-weight:500;line-height:1.35;background:#e8e7e3;color:#45433e;width:100%;overflow-wrap:anywhere}.prj .prj-ev.sc{background:#dbe7f6;color:#1d3f66}.prj .prj-ev.de{background:#fbe9c5;color:#5a3b06}.prj .prj-ev.co{background:#dcecdc;color:#1f4430}
+.prj-cl>div{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--prj-l);padding:9px 0}.prj-cl b{font-weight:600;font-size:14px}.prj-cl .prj-ev{font-size:14.5px!important;padding:9px 11px!important}
+/* pagina del progetto */
+.prj-tt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.prj-pg{background:#fff;border:1px solid var(--prj-l);border-radius:14px;padding:0 36px 34px;overflow:clip}.prj-fa{height:78px;margin:0 -36px;background:linear-gradient(90deg,#ecebe6,#f4f0e4)}.prj-fa.sc{background:linear-gradient(90deg,#dce8f5,#e9ecf8 55%,#f6eed6)}.prj-fa.de{background:linear-gradient(90deg,#fbeccb,#f8e3d3 55%,#f1e4ee)}.prj-fa.co{background:linear-gradient(90deg,#dfeedd,#eef3d9 55%,#f9efd2)}.prj-fa.fi{background:linear-gradient(90deg,#e9dff0,#e6e6f4 55%,#e3efe9)}
+.prj-pg .prj-ico{display:block;font-size:46px;line-height:1;margin:-30px 0 14px -5px;border:0;background:none;padding:4px;border-radius:10px;position:relative;width:max-content}.prj-pg button.prj-ico:hover{background:rgba(0,0,0,.06)}
+.prj-pg h1{font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--prj-t);overflow-wrap:anywhere}.prj-ps{margin:14px 0 18px}.prj-pr{display:grid;grid-template-columns:136px minmax(0,1fr);gap:8px;padding:5px 0;align-items:baseline;font-size:14.5px}.prj-pr>span{display:flex;gap:7px;align-items:center;color:var(--prj-m)}.prj-pr>div{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;overflow-wrap:anywhere;min-width:0}
+.prj-pf{display:flex;flex-wrap:wrap;gap:4px 0;align-items:center}.prj-pf li{display:inline-flex;align-items:center;gap:4px;color:#75726a;font-size:14px}.prj-pf li.ok{color:var(--prj-t)}.prj-pf li.ok .prj-i{color:#3f8159}.prj-pf li+li:before{content:"›";margin:0 8px 0 9px;color:#9b9992}.prj-di{display:none}
+.prj-se{margin-top:26px}.prj-se>h2{font-size:18.5px;font-weight:600;line-height:1.3;margin:0 0 4px;color:var(--prj-t)}.prj-so{color:var(--prj-m);font-size:14px;margin-bottom:6px!important}
+.prj-cd li{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--prj-l);padding:7px 0;min-height:52px}.prj .prj-ck{width:44px;height:40px;margin:0 -10px 0 -11px;border:0;background:none;display:grid;place-items:center;flex:none;padding:0;position:relative}.prj .prj-ck:before{content:"";position:absolute;width:20px;height:20px;border:1.6px solid #7d7a72;border-radius:5px;background:#fff}.prj .prj-ck[aria-checked=true]:before{background:#3f7fc4;border-color:#3f7fc4}.prj .prj-ck .prj-i{position:relative;color:#fff}.prj .prj-ck:disabled:not([aria-checked=true]):before{border-color:#c9c6bf;background:#f4f3f0}
+.prj-cd .t{flex:1;min-width:0;display:flex;flex-direction:column}.prj-cd .t>:first-child{font-weight:500;overflow-wrap:anywhere}.prj .prj-tx{border:0;background:none;padding:5px 0 3px;border-radius:4px}.prj .prj-tx:hover{text-decoration:underline}.prj-cd li.ok .t>:first-child{text-decoration:line-through;color:var(--prj-m);font-weight:400}.prj-cd time{font-size:13.5px;color:var(--prj-m);min-width:80px;white-space:nowrap;text-align:right}
+.prj-pt{border-bottom:1px solid #efeeeb}.prj .prj-ph{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:0 4px;min-height:44px;border-radius:6px}.prj .prj-ph:hover{background:#fafaf8}.prj-ph .prj-i:first-child{color:#7d7a72;transition:transform .15s}.prj-pt.on .prj-ph>.prj-i:first-child{transform:rotate(90deg)}.prj-ph b{flex:1;font-weight:500;font-size:15px;min-width:0}.prj-pt.on .prj-ph b{font-weight:600;font-size:17px}.prj-ph small{display:inline-flex;gap:4px;align-items:center;max-width:42%;text-align:right;margin:0}.prj-ph small.ok .prj-i{color:#3f8159}.prj-ph small.da{color:#1d5fa8}
+.prj-pc{padding:4px 4px 20px 29px}.prj-cp{margin:0 0 16px;display:flex;flex-direction:column;gap:5px}.prj-cp :is(label,.lb){font-weight:500;font-size:15px;color:var(--prj-t)}.prj-cp small{margin-top:-3px}
+.prj :is(input[type=text],input[type=date],textarea,select){width:100%;border:1px solid #c9c6bf;border-radius:8px;background:var(--prj-p);padding:10px 12px;font-size:16px;min-height:44px;line-height:1.4;box-shadow:none;height:auto}.prj textarea{resize:vertical;display:block}.prj :is(input[type=text],input[type=date],textarea,select):focus{background:#fff}.prj input[type=date]{max-width:230px}
+.prj-gr{display:flex;flex-wrap:wrap;gap:8px}.prj-gr.v{flex-direction:column;align-items:stretch}.prj .prj-gr button{border:1px solid #c9c6bf;border-radius:8px;background:#fff;padding:8px 14px;min-height:42px;font-weight:500;font-size:14.5px;line-height:1.3}.prj .prj-gr button:hover{background:var(--prj-p)}.prj .prj-gr button:is([aria-checked=true],[aria-pressed=true]){background:#dbe7f6;border-color:#3a74b4;color:#1d3f66;font-weight:600}.prj .prj-gr .alt{width:150px;flex:1 1 130px;max-width:260px;min-height:42px;padding:7px 12px}
+.prj-al{background:#fdf4df;border-radius:8px;padding:11px 14px!important;font-size:14px;margin-bottom:16px!important}.prj-lt{margin-bottom:12px}.prj-lt p{white-space:pre-wrap;overflow-wrap:anywhere}.prj-az{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:6px}.prj-dl2 dt{font-size:13px;color:var(--prj-m)}.prj-dl2 dd{margin:0 0 10px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.prj-sn{border:1px solid var(--prj-l);border-radius:10px;padding:8px;background:var(--prj-p);margin-top:6px}.prj .prj-sn textarea{border-color:transparent;background:none;min-height:54px;padding:6px 8px}.prj-sn>div{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.prj-sn .prj-m{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prj-sn+.prj-so{margin:7px 0 4px!important}
+.prj-no2{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #efeeeb}.prj-no2:last-child{border:0}.prj-no2>div{flex:1;min-width:0}.prj-no2 header{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap}.prj-no2 header b{font-weight:600;font-size:14.5px}.prj-no2 p{white-space:pre-wrap;overflow-wrap:anywhere}.prj-no2.ai p{background:#fdf4df;border-radius:8px;padding:8px 12px;margin-top:5px}.prj-no2.pa p{background:#f3eef8;border-radius:8px;padding:8px 12px;margin-top:5px}
+.prj .prj-ft{display:grid;place-items:center;border:1px solid var(--prj-l);border-radius:10px;background:var(--prj-p);padding:0;margin-top:8px;overflow:hidden;min-width:120px;min-height:80px;max-width:min(100%,360px)}.prj-ft img{display:block;max-width:100%;max-height:300px}.prj-no2 .prj-b{margin-top:8px;max-width:100%;white-space:normal}
+.prj .prj-x{border:0;background:none;padding:0;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;color:var(--prj-m);margin-left:auto;flex:none}.prj .prj-x:hover{background:var(--prj-p)}.prj .prj-x.s{width:32px;height:28px}
+.prj-nv{padding-top:28px;max-width:720px}.prj-nv h1{margin-bottom:2px}.prj-nv .prj-so{margin-bottom:20px!important}.prj-nt{background:#eaf1fa;color:#1d3f66;border-radius:8px;padding:11px 14px!important;font-size:14px;margin:0 0 14px!important}
+.prj-ii{display:flex;flex-wrap:wrap;gap:4px}.prj .prj-ii button{width:44px;height:44px;border:2px solid transparent;border-radius:9px;background:none;font-size:23px;line-height:1;display:grid;place-items:center;padding:0}.prj .prj-ii button:hover{background:var(--prj-p)}.prj .prj-ii button[aria-pressed=true]{border-color:var(--prj-a);background:var(--prj-p)}
+/* finestre */
+.prj-ov{position:fixed;inset:0;background:rgba(20,20,18,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px}.prj-dl{background:#fff;border-radius:14px;padding:20px 22px 22px;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 14px 44px rgba(0,0,0,.22)}.prj-dh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.prj-dh h2{font-size:19px;font-weight:600;line-height:1.3;color:var(--prj-t)}.prj-dl>p{margin-bottom:12px}.prj-dl .prj-az{margin-top:16px}
+.prj-pe{max-height:260px;overflow:auto;border:1px solid var(--prj-l);border-radius:10px}.prj-pe label{display:flex;align-items:center;gap:11px;padding:8px 12px;border-bottom:1px solid #efeeeb;min-height:50px;cursor:pointer}.prj-pe label:last-child{border:0}.prj-pe label>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.prj-pe b{font-weight:600;font-size:15px}.prj-pe small{margin:0}.prj-pe input{width:20px;height:20px;accent-color:var(--prj-a);flex:none}
+.prj-es{display:grid;gap:8px;margin-bottom:14px}.prj .prj-es button{display:flex;align-items:center;gap:12px;border:1px solid var(--prj-l);border-radius:10px;background:#fff;padding:10px 13px;min-height:54px}.prj .prj-es button>span:first-child{font-size:18px}.prj-es b,.prj-es small{display:block}.prj-es b{font-weight:600}.prj .prj-es button[aria-checked=true]{border-color:#b57a12;box-shadow:0 0 0 1px #b57a12;background:#fdf9f0}.prj-du{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prj-cf li{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid #efeeeb}.prj-cf li>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;background:#e8e7e3;color:#45433e}.prj-cf .sc>span{background:#dbe7f6;color:#1d3f66}.prj-cf .de>span{background:#fbe9c5;color:#5a3b06}.prj-cf .co>span{background:#dcecdc;color:#1f4430}.prj-cf .fi>span{background:#e9dff0;color:#45285a}.prj-cf b{font-weight:600}.prj-cf p{font-size:14.5px;color:#55534e}
+.prj-n b{font-weight:600}
+.prj-op{display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px}.prj-op input{width:20px;height:20px;margin-top:1px;accent-color:var(--prj-a);flex:none}.prj-op b,.prj-op small{display:block}.prj-op b{font-weight:500}.prj-rm{border-top:1px solid var(--prj-l);margin-top:14px;padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between}
+@media (max-width:760px){
+.prj-tr.th{display:none}.prj .prj-tr{grid-template-columns:26px minmax(0,1fr) 18px;gap:6px 10px;padding:12px 0}.prj-tr .c1{display:contents}.prj-tr .c1 .prj-e{grid-row:1/3;grid-column:1;align-self:center;font-size:22px}.prj-tr .c1 b{grid-column:2;font-size:15.5px}.prj-tr .c2{grid-column:2;grid-row:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prj-tr .c2 small{display:inline}.prj-tr .c6{grid-column:3;grid-row:1/3}.prj-tr :is(.c3,.c4,.c5),.prj-tr>:is(.c3,.c4,.c5){display:none}
+.prj-vs{padding-bottom:6px}.prj-vs .prj-b{flex:1 1 100%;order:3;min-height:46px}.prj-pg{border:0;border-radius:0;padding:0 0 20px;background:none;overflow:visible}.prj-fa{margin:0;height:62px;border-radius:10px}.prj-pg .prj-ico{margin:-26px 0 10px 8px;font-size:38px}.prj-pg h1{font-size:23px}.prj-pr{grid-template-columns:118px minmax(0,1fr)}.prj-pf li:not(.qui){display:none}.prj-pf li.qui:before{display:none}.prj-di{display:inline}
+.prj-pc{padding-left:4px}.prj-ca2{flex:1 1 100%}.prj-ca2 .prj-b{flex:1 1 40%;min-height:46px}.prj-nv{padding-top:6px}.prj-ov{align-items:flex-end;padding:0}.prj-dl{border-radius:16px 16px 0 0;max-height:92dvh;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}.prj-az .prj-b.pri{flex:1 1 60%;min-height:48px}.prj-tt .prj-b{font-size:14px}}
+.prj-corpo{container-type:inline-size}
+@container (max-width:719px){.prj-tr.th{display:none}.prj .prj-tr{grid-template-columns:26px minmax(0,1fr) 18px;gap:6px 10px;padding:12px 0}.prj-tr .c1{display:contents}.prj-tr .c1 .prj-e{grid-row:1/3;grid-column:1;align-self:center;font-size:22px}.prj-tr .c1 b{grid-column:2;font-size:15.5px}.prj-tr .c2{grid-column:2;grid-row:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prj-tr .c2 small{display:inline}.prj-tr .c6{grid-column:3;grid-row:1/3}.prj-tr :is(.c3,.c4,.c5),.prj-tr>:is(.c3,.c4,.c5){display:none}}
 </style><style>/* Documenti su carta intestata (2.13) */
 .dcw-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.dcw-top .tes-q{margin-left:auto;max-width:280px}.dcw-top .btn{display:inline-flex;gap:8px;align-items:center}
 .dcw-n{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;cursor:pointer;padding:4px 0;font:inherit;color:inherit}.dcw-n b{display:block;font-size:15px}.dcw-n small{color:var(--muted,#6b665f)}.dcw-n:hover b{text-decoration:underline}
@@ -4023,8 +4087,8 @@ const LETTERA = (function () {
         const ro = u16(ros + i * 2), d = s16(deltas + i * 2); if (!ro) return (u + d) & 0xffff; const g = u16(ros + i * 2 + ro + (u - st) * 2); return g ? (g + d) & 0xffff : 0; } return 0; };
     return { upm, bbox, asc, desc, cap, ital, adv, glyph };
   }
-  function fontiModello() {
-    if (typeof LETTERA_DOCX === "undefined" || !LETTERA_DOCX || !LETTERA_DOCX["word/fontTable.xml"]) return {};
+  function fontiModello(D) {
+    const LETTERA_DOCX = D; if (!LETTERA_DOCX || !LETTERA_DOCX["word/fontTable.xml"]) return {};
     const dec = new TextDecoder(), ft = dec.decode(b64ToBytes(LETTERA_DOCX["word/fontTable.xml"])), rels = dec.decode(b64ToBytes(LETTERA_DOCX["word/_rels/fontTable.xml.rels"] || ""));
     const out = {};
     for (const m of ft.matchAll(/<w:font w:name="([^"]+)"[^>]*>([\s\S]*?)<\/w:font>/g)) {
@@ -4080,7 +4144,7 @@ const LETTERA = (function () {
     // caratteri: quelli incorporati nel modello Word (Amasis MT Pro Light per il testo, Bell MT per intestazione e oggetto);
     // se mancano, Times
     const TR = std(await doc.embedFont(StandardFonts.TimesRoman)), TB = std(await doc.embedFont(StandardFonts.TimesRomanBold)), TI = std(await doc.embedFont(StandardFonts.TimesRomanItalic));
-    const FM = fontiModello(), am = FM["Amasis MT Pro Light"] || {}, bell = FM["Bell MT"] || {};
+    const FM = fontiModello(typeof LETTERA_DOCX !== "undefined" ? LETTERA_DOCX : null), am = FM["Amasis MT Pro Light"] || {}, bell = FM["Bell MT"] || {};
     const prova = (fn) => { try { return fn(); } catch (e) { console.warn("Carattere del modello non utilizzabile:", e); return null; } };
     const R = (am.regular && prova(() => caratteri(doc, am.regular, "AmasisMTPro-Light"))) || TR;
     const ugualeB = am.bold && am.regular && am.bold.length === am.regular.length && am.bold.every((v, i) => v === am.regular[i]);
@@ -4327,7 +4391,7 @@ const LETTERA = (function () {
       gestore: t("dati > gestore-emittente"), data: t("dati > data > giorno"), ora: t("dati > data > ora"), identificativo: t("dati > identificativo"),
       msgid: t("dati > msgid"), consegna: t("dati > consegna"), erroreEsteso: t("dati > errore-esteso") };
   }
-  return { pdf, docx, eml, pec, tabella, dataLunga, corpo };
+  return { fonti: fontiModello, caratteri, std, pdf, docx, eml, pec, tabella, dataLunga, corpo };
 })();
 
 /* Patto di collaborazione: proposta in Word sul modello del patto inviato al Comune (modello nel marchio del Comitato).
@@ -6557,13 +6621,13 @@ function creaTessere(G) {
    in seduta si registrano presenze e numero legale e si prepara il verbale; un terzo dei componenti può chiedere la convocazione.
    Aderenti e volontari del nucleo non hanno accesso: tutto qui è riservato al Direttivo (i controlli veri sono nell'archivio). */
 function creaTavoli(G) {
-  const { el, toast, api, isCoord, isM, svgI, S, connected, openRecord, openNew, ic } = G, apiC = G.apiC || api;
+  const { el, toast, api, isCoord, isM, svgI, S, connected, openRecord, openNew, ic, relazioneModelli } = G, apiC = G.apiC || api;
   /* 2.10 logo del Tavolo, ricerca senza accenti */
   const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`.,;:_\-\/]+/g, " ").replace(/\s+/g, " ").trim();
   const iniziali = (n) => String(n || "").split(/[\s,]+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "T";
   const gen = () => (typeof MARCHIO !== "undefined" && MARCHIO.logoTavoli) || "";      // 2.16 senza un logo proprio il Tavolo mostra quello dei Tavoli tematici
   const logoT = (t, cls) => !t.logo && gen() ? el("img", { class: "tv-logo " + (cls || ""), src: gen(), alt: "" }) : t.logo ? el("img", { class: "tv-logo " + (cls || ""), src: t.logo, alt: "Logo del Tavolo " + t.nome }) : el("span", { class: "tv-logo vuoto " + (cls || ""), "aria-hidden": "true" }, iniziali(t.nome));
-  let D = null, selT = null, tabT = "info", selS = null, inCarico = null;
+  let D = null, prgId = null, selT = null, tabT = "info", selS = null, inCarico = null;
   const io = () => S.settings.operatore?.nome || "";
   const chip = (t, tono) => el("span", { class: "chipx " + (tono || "") }, t);
   const ST_P = { "Da decidere": "warn", Approvata: "ok", Rinviata: "info", Respinta: "acc" };
@@ -6624,28 +6688,30 @@ function creaTavoli(G) {
     if (!T.length) { box.append(el("div", { class: "tv-vuoto" }, el("b", {}, "Nessun Tavolo tematico."), el("p", {}, "Il Direttivo può istituire Tavoli su verde e beni comuni, strade e viabilità, ambiente e rifiuti, scuole e socialità (art. 23). " + (D.coordinatore ? "Usa «Istituisci un Tavolo» indicando la delibera." : "Li istituiscono i Coordinatori.")))); return; }
     if (!selT || !T.some(t => t.id === selT)) selT = isM() ? null : (T.find(t => t.ruolo) || T.find(t => t.stato === "Attivo") || T[0]).id;
     const lista = el("div", { class: "tv-list" }, ...T.map(t => el("button", { type: "button", class: "tv-card" + (t.id === selT ? " on" : "") + (t.stato !== "Attivo" ? " off" : ""), "data-id": t.id,
-      onclick: () => { selT = t.id; tabT = "info"; disegna(box); } },
+      onclick: () => { selT = t.id; tabT = "info"; prgId = null; disegna(box); } },
       el("span", { class: "tv-card-h" }, el("span", { class: "tv-card-n" }, logoT(t, "s"), el("b", {}, t.nome)), t.ruolo ? chip(t.ruolo, "info") : t.stato !== "Attivo" ? chip(t.stato, "") : null),
       el("small", {}, "Referente " + (t.referente || "—") + (t.vice ? " · vice " + t.vice : "")),
-      el("small", {}, t.pratiche.length + (t.pratiche.length === 1 ? " pratica" : " pratiche") + " · " + (t.schede || []).length + ((t.schede || []).length === 1 ? " scheda" : " schede") + " · " + t.proposte.filter(p => p.stato === "Da decidere").length + " proposte in attesa"),
+      el("small", {}, t.pratiche.length + (t.pratiche.length === 1 ? " pratica" : " pratiche") + " · " + (t.schede || []).length + ((t.schede || []).length === 1 ? " progetto" : " progetti") + " · " + t.proposte.filter(p => p.stato === "Da decidere").length + " proposte in attesa"),
       (t.richieste || []).length && t.guida ? el("small", { class: "tv-acc" }, (t.richieste.length === 1 ? "1 richiesta" : t.richieste.length + " richieste") + " di entrare nel Tavolo") : null,
       (t.inoltri || []).length && t.guida ? el("small", { class: "tv-acc" }, t.inoltri.length + (t.inoltri.length === 1 ? " pratica inoltrata" : " pratiche inoltrate") + " da valutare") : null,
       t.stato === "Attivo" ? semaforo(t.relazione) : null)));
     const t = T.find(x => x.id === selT);
     if (isM()) { if (!t) { box.append(lista); return; } box.append(el("button", { type: "button", class: "link tv-back", onclick: () => { selT = null; disegna(box); } }, "← Tutti i Tavoli"), scheda(t, box)); return; }
+    if (tabT === "schede" && t) { box.append(el("button", { type: "button", class: "link tv-back", onclick: () => { tabT = "info"; prgId = null; disegna(box); } }, "← Tutti i Tavoli"), scheda(t, box)); return; }      // 2.19 i progetti usano tutta la larghezza
     box.append(el("div", { class: "tv-lay" }, lista, t ? scheda(t, box) : null));
   }
   function scheda(t, box) {
     const att = t.proposte.filter(p => p.stato === "Da decidere").length;
-    const tabs = [["info", "Panoramica" + ((t.richieste || []).length && t.guida ? " · " + t.richieste.length : "")], ["pratiche", "Pratiche " + t.pratiche.length + ((t.inoltri || []).length ? " + " + t.inoltri.length : "")], ["schede", "Schede progetto " + (t.schede || []).length], ["riunioni", "Riunioni e resoconti"], ["proposte", "Proposte" + (att ? " " + att : "")]];
+    const tabs = [["info", "Panoramica" + ((t.richieste || []).length && t.guida ? " · " + t.richieste.length : "")], ["pratiche", "Pratiche " + t.pratiche.length + ((t.inoltri || []).length ? " + " + t.inoltri.length : "")], ["schede", "Progetti " + (t.schede || []).length], ["riunioni", "Riunioni e resoconti"], ["proposte", "Proposte" + (att ? " " + att : "")]];
     const corpo = el("div", { class: "tv-corpo" });
     const s = el("section", { class: "tv-det" },
       el("div", { class: "tv-det-h" }, el("div", { class: "tv-det-n" }, logoT(t, "l"), el("div", {}, el("h2", {}, t.nome), t.materia ? el("small", { class: "muted" }, t.materia) : null)),
         el("div", { class: "tv-az" }, (t.guida || D.coordinatore) && t.stato !== "Chiuso" ? el("button", { type: "button", class: "btn small", id: "tv-logo-b", onclick: () => cambiaLogo(t, box) }, svgI("foto", 15), t.logo ? "Cambia il logo" : "Aggiungi il logo") : null, chip(t.stato, t.stato === "Attivo" ? "ok" : ""))),
-      el("div", { class: "tv-tabs", role: "tablist" }, ...tabs.map(([k, l]) => el("button", { type: "button", role: "tab", class: "chipb" + (tabT === k ? " on" : ""), "data-tab": k, onclick: () => { tabT = k; box.querySelector(".tv-det").replaceWith(scheda(t, box)); } }, l))),
+      el("div", { class: "tv-tabs", role: "tablist" }, ...tabs.map(([k, l]) => el("button", { type: "button", role: "tab", class: "chipb" + (tabT === k ? " on" : ""), "data-tab": k, onclick: () => { const era = tabT; tabT = k; prgId = null; if (era === "schede" || k === "schede") disegna(box); else box.querySelector(".tv-det").replaceWith(scheda(t, box)); } }, l))),
       corpo);
     const parti = tabT === "pratiche" ? tabPratiche(t, box) : tabT === "schede" ? tabSchede(t, box) : tabT === "riunioni" ? tabRiunioni(t, box) : tabT === "proposte" ? [APPUNTI.perTavolo(t, (t.guida || D.coordinatore) && t.stato === "Attivo", () => rifai(box, disegna)), el("h3", { class: "tv-h3" }, "Proposte del Tavolo al Direttivo")].concat(tabProposte(t.proposte, box)) : tabInfo(t, box);
     corpo.append(...parti.filter(Boolean));
+    if (tabT === "schede") requestAnimationFrame(() => { const b = s.querySelector("#tv-prj"); if (b && b.isConnected) PROGETTI.render(b, TP(t), prgId); });
     return s;
   }
   const kv = (rows) => el("dl", { class: "tv-kv" }, ...rows.filter(r => r[1]).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
@@ -6658,7 +6724,7 @@ function creaTavoli(G) {
             el("span", { class: "tv-mem-n" }, el("b", {}, m.nome), m.ente || m.contatto ? el("small", {}, [m.ente, m.contatto].filter(Boolean).join(" · ")) : null), el("small", { class: "tv-mem-ru" }, m.ruolo))))
             : t.nucleo ? kv([["Nucleo stabile", t.nucleo]]) : el("p", { class: "hint" }, "Nessun altro componente."),
           (t.guida || D.coordinatore) && t.stato !== "Chiuso" ? el("button", { type: "button", class: "btn small", id: "tv-membri", onclick: () => membri(t, box) }, "Gestisci i componenti") : null,
-          el("p", { class: "hint" }, "Aderenti, volontari ed esterni partecipano alle riunioni ma non entrano nel Gestionale."))),
+          el("p", { class: "hint" }, "Aderenti, volontari ed esterni partecipano alle riunioni e lavorano ai progetti del Tavolo dall'App Cittadino, con la loro tessera. Non entrano nel Gestionale."))),
       el("div", { class: "tv-box" }, el("h3", {}, "Relazione al Direttivo (art. 25, c. 3)"), semaforo(t.relazione),
         el("p", { class: "hint" }, t.relazione.ultima ? "Ultimo resoconto del " + dIt(t.relazione.ultima) + ". Il resoconto firmato e trasmesso al Segretario vale come aggiornamento: almeno ogni " + t.relazione.scadenza + " giorni." : "Il Tavolo non ha ancora un resoconto: il primo va consegnato entro " + t.relazione.scadenza + " giorni dall'istituzione.")),
       D.coordinatore ? el("div", { class: "tv-az" }, el("button", { type: "button", class: "btn", onclick: () => formTavolo(t, box) }, "Modifica"),
@@ -6727,23 +6793,18 @@ function creaTavoli(G) {
           el("button", { type: "button", class: "link small", onclick: (e) => decidi(e, false) }, "Non accogliere"));
       }));
   }
-  /* 2.10 schede progetto del Tavolo: nascono soprattutto nei Tavoli (art. 23–25); si collegano da sole se la scheda indica il Tavolo proponente */
+  /* 2.19 progetti del Tavolo (modulo comune progetti.js): ogni progetto è una scheda progetto, seguita dall'idea ai risultati */
+  const dentroT = (t) => !!(t.guida || t.ruolo || D.coordinatore || String(t.nucleo || "").includes(io()) || (t.membri || []).some(m => m.tipo === "Direttivo" && m.nome === io()));
+  const TP = (t) => ({ id: t.id, nome: t.nome, nuovo: t.stato === "Attivo" && dentroT(t) });
+  PROGETTI.init({ relazione: async (tav) => { const t = (D.tavoli || []).find(x => x.id === tav) || {}; return Object.assign(await relazioneModelli(), { logo: t.logo || gen() || "" }); }, toast, zone: () => ZONE_BREVI, modulo: (id) => openRecord(id),
+    lista: async (tavolo) => (await api("prg_list", { tavolo })).progetti, leggi: async (id) => (await api("prg_leggi", { id })).progetto,
+    fai: async (azione, dati) => { const r = await api("prg_fai", Object.assign({ azione }, dati)); if (azione === "nuovo") carica(true).then(() => { const t = D && (D.tavoli || []).find(x => x.id === dati.tavolo), b = document.querySelector("[data-tab=schede]"); if (t && b) b.textContent = "Progetti " + (t.schede || []).length; }); return r; }, file: async (id, file) => (await api("prg_file", { id, file })).file,
+    vai: async (tav, id) => { prgId = id; const b = document.querySelector("#tv-prj"); if (!b) return; const t = (D.tavoli || []).find(x => x.id === tav); b.closest(".tv-det").classList.toggle("prj-su", !!id); await PROGETTI.render(b, TP(t), id); } });
   function tabSchede(t, box) {
-    const out = [], L = t.schede || [], guida = (t.guida || D.coordinatore) && t.stato === "Attivo";
-    if (guida) out.push(el("div", { class: "tv-az" },
-      el("button", { type: "button", class: "btn primary", id: "tv-scheda-n", onclick: () => nuovaScheda(t) }, "+ Nuova scheda progetto"),
-      el("button", { type: "button", class: "btn", id: "tv-scheda-c", onclick: () => collegaScheda(t, box) }, "Collega una scheda esistente")));
-    if (!L.length) out.push(el("p", { class: "tv-vuoto" }, "Nessuna scheda progetto. La scheda descrive un intervento (problema, obiettivo, persone, tempi, strumento, sicurezza): la prepara il Tavolo e la approva il Direttivo."));
-    else out.push(el("div", { class: "tv-rows", id: "tv-schede" }, ...L.map(x => el("div", { class: "tv-row" },
-      el("button", { type: "button", class: "tv-row-t tv-link", onclick: () => openRecord(x.id) }, el("small", {}, x.id + (x.zona ? " · " + x.zona : "") + (x.data ? " · " + String(x.data).slice(0, 10) : "") + (x.resp ? " · resp. " + x.resp : "")), el("b", {}, x.titolo)),
-      x.esito ? chip(x.esito, /approv/i.test(x.esito) ? "ok" : /respint|non/i.test(x.esito) ? "acc" : "warn") : chip(x.chiusa ? "Chiusa" : x.stato || "In preparazione", x.chiusa ? "ok" : "info"),
-      x.collegata && guida ? el("button", { type: "button", class: "link small", onclick: async () => { try { await api("tavolo_scheda", { tavolo: t.id, id: x.id, togli: true }); toast("Scheda scollegata.", "ok"); rifai(box, disegna); } catch (e) { toast(e.message, "warn"); } } }, "Scollega") : null))));
-    out.push(el("p", { class: "hint" }, "La scheda si approva in seduta del Direttivo (sezione 8, a cura del Segretario); poi, se serve, diventa una proposta di patto di collaborazione con il Comune. Referente e vice del Tavolo possono scriverla anche dall'App Direttivo."));
-    return out;
-  }
-  function nuovaScheda(t) {
-    const OPZ = ["Verde e beni comuni", "Strade e viabilità", "Ambiente e rifiuti", "Scuole, giovani e socialità"];
-    openNew("scheda", undefined, true, { tavolo: { sel: [t.nome], other: "" }, origine: { sel: ["Tavolo"], other: "" }, resp_nome: t.referente || "", vice_nome: t.vice || "" });
+    const guida = (t.guida || D.coordinatore) && t.stato === "Attivo", C = (t.schede || []).filter(x => x.collegata);
+    return [el("div", { id: "tv-prj" }), guida ? el("details", { class: "tv-prj-c" }, el("summary", {}, "Schede già in archivio"), el("p", { class: "hint" }, "Le schede progetto che indicano questo Tavolo compaiono da sole. Le altre si collegano qui."),
+      el("button", { type: "button", class: "btn small", id: "tv-scheda-c", onclick: () => collegaScheda(t, box) }, "Collega una scheda esistente"),
+      ...C.map(x => el("div", { class: "tv-row" }, el("span", { class: "tv-row-t" }, el("small", {}, x.id), el("b", {}, x.titolo)), el("button", { type: "button", class: "link small", onclick: async () => { try { await api("tavolo_scheda", { tavolo: t.id, id: x.id, togli: true }); toast("Scheda scollegata.", "ok"); rifai(box, disegna); } catch (e) { toast(e.message, "warn"); } } }, "Scollega")))) : null];
   }
   function collegaScheda(t, box) {
     const gia = new Set((t.schede || []).map(x => x.id)), L = (D.schede || []).filter(x => !gia.has(x.id));
@@ -7055,6 +7116,7 @@ function creaTavoli(G) {
       (D.tavoli || []).filter(x => x.stato === "Attivo" && x.relazione && x.relazione.scaduta).forEach(x => sugg.push(["Relazione del Tavolo «" + x.nome + "» (scaduta)", "Promemoria"]));
       (D.richieste || []).filter(r => r.stato === "Richiesta completa").forEach(r => sugg.push([r.rich_arg, "Richiesta di un terzo"]));
     } else (t.pratiche || []).filter(p => !/^(Chiuso|Respinto)/.test(p.stato)).forEach(p => sugg.push([p.id + " · " + (p.oggetto || ""), "Pratica del Tavolo"]));
+    if (dir) (D.prg_attesa || []).forEach(p => sugg.push([p.che + " «" + p.titolo + "» [" + p.id + "]", "Progetti"]));      // 2.19 schede da approvare e risultati di cui prendere atto
     /* 2.15 appunti inoltrati: entrano da soli, chi convoca può togliere la spunta e rimandarli alla volta dopo */
     const attesa = dir ? D.appunti_dir || [] : (t.appunti || []).filter(p => p.attesa);
     attesa.forEach(p => { if (!(base.odg || []).some(x => x.includes(p.id))) sugg.push([p.punto, "Appunto inoltrato"]); });
@@ -7092,7 +7154,10 @@ function creaTavoli(G) {
   }
   /* nomi dei Tavoli per il campo «Assegnata a» della scheda */
   function nomi() { return (S.tavoli || []).filter(t => t.stato === "Attivo").map(t => t.assegna); }
-  return { render, renderRiunioni, carica, nomi, rispondi, conta };
+  /* 2.19 apre un progetto dalla campanella o da un collegamento: trova da sé il suo Tavolo */
+  async function apriProgetto(id) { await carica(true); const t = D && (D.tavoli || []).find(x => (x.schede || []).some(y => y.id === id)); if (!t) return false; selT = t.id; tabT = "schede"; prgId = id; return true; }
+  const inizio = () => { prgId = null; tabT = "info"; };      // dal menu si torna alla pagina dei Tavoli, non all'ultimo progetto aperto
+  return { inizio, apriProgetto, render, renderRiunioni, carica, nomi, rispondi, conta };
 }
 </script><script>/* Gestionale 2.9.8 – voce unica «Consiglio Direttivo» (schede: comunicazioni ufficiali, comunicazioni dei Coordinatori al
    Direttivo, riunioni, componenti e zone). Le comunicazioni ufficiali e le riunioni restano nelle loro funzioni; qui ci sono
@@ -7609,6 +7674,463 @@ const APPUNTI = (function () {
   window.addEventListener("pagehide", () => { if (P && P.a.id && Object.keys(P.camp).length) bz.set(P.a.id, { ver: P.a.ver, campi: P.camp }); });
   return { init: (o) => { H = o; }, render, perTavolo, allegatiSeduta, chiudi: chiudiPagina, aperta: () => !!(P && box && box.isConnected), mostra: () => !!(box && box.isConnected), scorda: () => { D = null; } };
 })();
+</script><script>/* 2.20 – Relazione di progetto: dal progetto del Tavolo a Word e PDF, sul modello «Relazione» del Comitato.
+   Modello, caratteri e loghi arrivano dall'archivio (marchio): qui non c'è nessun dato del Comitato.
+   Usa pdf-lib (PDFLib) e LETTERA (caratteri incorporati nel modello della lettera). Stesso file per Gestionale e App Direttivo.
+   Non si inventa nulla: entrano solo le voci compilate. Restano fuori recapiti, elenco dei volontari e conflitti di interessi;
+   chi non è del Direttivo è indicato con il ruolo («Volontario»), non con il nome. */
+"use strict";
+const RELPROG = (function () {
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const iso = (s) => { s = String(s || ""); let m = s.match(/^(\d{4})-(\d\d)-(\d\d)/); if (m) return m[0]; m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
+  const dl = (s) => { const m = iso(s).match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${+m[3]} ${MESI[+m[2] - 1]} ${m[1]}` : String(s || ""); };
+  const txt = (v) => (v && typeof v === "object" ? [].concat(v.sel || [], v.other ? [v.other] : []).join(", ") : String(v == null ? "" : v)).replace(/^'(?=[=+@-])/, "").replace(/\r/g, "").trim();
+  const uno = (v) => v && typeof v === "object" ? String((v.sel || [])[0] || "") : String(v || "");
+  const b64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const oggi = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  const chi = (c) => c && c.tipo === "Direttivo" ? c.nome : (c && c.tipo) || "";
+
+  /* ---------------- contenuto: capitoli con paragrafi, elenchi, tabelle e foto */
+  function dati(p, o) {
+    o = o || {}; const v = p.valori || {}, C = [], cap = (t, ...b) => { b = b.flat().filter(Boolean); if (b.length) C.push({ t, b }); };
+    const T = (t, k) => { const x = txt(v[k]); return x ? [{ h: t }, ...x.split(/\n+/).map(s => s.trim()).filter(Boolean).map(s => /^[-•–*]\s+/.test(s) ? { li: s.replace(/^[-•–*]\s+/, "") } : { p: s })] : []; };
+    const R = (l, x) => (x = typeof x === "string" ? x : txt(x)) ? [l, x] : null, tab = (...r) => { r = r.filter(Boolean); return r.length ? { tab: r, w: [32, 68] } : null; };
+    const tav = (p.tavoli || []).map(t => t.nome).join(", "), Q = p.decisioni && p.decisioni.length ? p.decisioni : uno(v.esito) ? [{ esito: uno(v.esito), data: v.appr_data, verbale: v.appr_verbale, motivo: txt(v.appr_modifiche) }] : [];
+    cap("Premessa e obiettivi", T("Il problema", "problema"), T("L'obiettivo", "obiettivo"), T("Chi ne ha vantaggio", "beneficiari"));
+    const luogo = [txt(v.luogo), p.zona ? "Zona: " + p.zona : ""].filter(Boolean);
+    cap("L'intervento", luogo.length ? [{ h: "Dove" }, ...luogo.map(x => ({ p: x }))] : null, T("Che cosa si fa", "interventi"), T("Risultati attesi", "risultato_atteso"));
+    cap("Persone e tempi", tab(R("Tavolo tematico", tav), R("Responsabile", p.resp), R("Vice responsabile", p.vice), R("Soggetti coinvolti", [txt(v.soggetti), txt(v.soggetti_det)].filter(Boolean).join(" – ")), R("Inizio previsto", v.data_inizio ? dl(v.data_inizio) : ""), R("Durata", v.durata)));
+    const st = uno(v.strumento).replace(/\s*\(art\.[^)]*\)/g, "").replace(/\s*\(([^)]*)\)$/, ": $1");
+    cap("Strumento e risorse", tab(R("Come si realizza", st), R("Ente", /^Tramite ente/.test(st) ? v.strumento_ente : ""), R("Richieste al Comune", v.beni), R("Spese da far autorizzare al Comune", v.spese_descr), R("Importo indicativo", txt(v.spese_importo) ? (/€|euro/i.test(txt(v.spese_importo)) ? "" : "€ ") + txt(v.spese_importo) : ""), R("Lettere ufficiali", v.lettere)));
+    const L = uno(v.sic_lavori), as = uno(v.sic_ass);
+    cap("Sicurezza", tab(R("Lavori pratici sul posto", L), L === "Sì" ? R("Assicurazione", as ? (as === "Sì" ? "Sì" + (txt(v.sic_ass_estremi) ? ": " + txt(v.sic_ass_estremi) : "") : "Non ancora: i lavori pratici non possono partire") : "") : null, L === "Sì" ? R("Elenco dei partecipanti al Comune", v.sic_elenco ? "Inviato il " + dl(v.sic_elenco) : "") : null, L === "Sì" ? R("Rischi", v.sic_rischi) : null, L === "Sì" ? R("Protezioni", v.dpi) : null, R("Partecipano minorenni", uno(v.minori))));
+    const K = p.lista || []; cap("Attività", K.length ? { cap: ["Che cosa", "Chi", "Entro", "Stato"], tab: K.map(c => [c.testo, chi(c.chi), c.entro ? iso(c.entro).split("-").reverse().join("/") : "", c.fatto ? "Fatto il " + iso(c.fatto).split("-").reverse().join("/") : "Da fare"]), w: [40, 21, 17, 22] } : null);
+    cap("Comunicazione e mantenimento", tab(R("Come si avvisano i cittadini", v.com), R("Prossimo aggiornamento al Direttivo", v.prossimo_aggiornamento ? dl(v.prossimo_aggiornamento) : "")), T("Chi se ne prende cura dopo", "mantenimento"));
+    cap("Decisioni del Consiglio Direttivo", Q.length ? { cap: ["Seduta", "Verbale", "Decisione", "Indicazioni"], tab: Q.map(d => [dl(d.data), d.verbale ? "n. " + d.verbale : "", d.esito, d.motivo || ""]), w: [22, 14, 24, 40] } : null);
+    cap("Risultati", T("Che cosa è stato fatto", "risultati"), tab(R("Volontari", v.n_volontari), R("Ore in tutto", v.ore), R("Consegnati il", v.chiusura_data ? dl(v.chiusura_data) : ""), R("Presa d'atto del Direttivo", v.presa_data ? dl(v.presa_data) + (v.presa_verbale ? ", verbale n. " + txt(v.presa_verbale) : "") : "")), T("Risposte del Comune o degli enti", "risposte"), T("Difficoltà e suggerimenti", "criticita"));
+    if (o.diario) cap("Diario del progetto", (p.diario || []).filter(n => n.testo).slice().reverse().map(n => ({ rif: dl(n.quando) + ", " + (/^(Aderente|Volontario|Esterno)$/.test(n.come) ? n.come.toLowerCase() : n.autore), p: txt(n.testo) })));
+    if ((o.foto || []).length) cap("Documentazione fotografica", o.foto.map((f, i) => ({ img: f, dida: `Foto ${i + 1}` + (f.data ? " – " + dl(f.data) : "") + (f.testo ? ". " + f.testo : "") })));
+    C.forEach((c, i) => { let n = 0; c.n = i + 1; c.b.forEach(x => { if (x.h) x.n = `${i + 1}.${++n}`; }); });
+    const d = oggi(), M = o.marchio || {}; return { titolo: txt(p.titolo), sotto: tav ? "Tavolo tematico " + tav : "", genere: "Relazione di progetto", nota: `(Scheda progetto ${p.id} – fase: ${p.fase})`, anno: d.slice(0, 4), rev: rev(p), data: dl(d), luogo: M.citta || "", cap: C, firma: p.resp || "", ruolo: p.resp ? "Responsabile del progetto" : "", id: p.id };
+  }
+  const rev = (p) => (p.relazioni || []).reduce((a, r) => Math.max(a, Number(r.rev || 0) + 1), 0);
+  const nome = (d, est) => ("Relazione di progetto " + d.id + " " + d.titolo).normalize("NFC").replace(/[^\p{L}\p{N} ._-]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 90).trim() + " rev" + d.rev + "." + est;
+
+  /* ---------------- zip senza compressione */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function zip(P) {
+    const enc = new TextEncoder(), K = Object.keys(P).sort((a, b) => a === "[Content_Types].xml" ? -1 : b === "[Content_Types].xml" ? 1 : 0), pz = [], cd = []; let off = 0;
+    for (const k of K) { const n = enc.encode(k), d = P[k]; let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); c = (c ^ 0xFFFFFFFF) >>> 0;
+      const h = (sig, l, extra) => { const b = new Uint8Array(l + n.length), v = new DataView(b.buffer); v.setUint32(0, sig, true); extra(v); b.set(n, l); return b; };
+      const com = (v, o) => { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x0800, true); v.setUint16(o + 4, 0, true); v.setUint16(o + 6, 0, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, d.length, true); v.setUint32(o + 18, d.length, true); v.setUint16(o + 22, n.length, true); };
+      pz.push(h(0x04034b50, 30, v => com(v, 4)), d); const o0 = off; cd.push(h(0x02014b50, 46, v => { v.setUint16(4, 20, true); com(v, 6); v.setUint32(42, o0, true); })); off += 30 + n.length + d.length; }
+    const lc = cd.reduce((a, b) => a + b.length, 0), f = new Uint8Array(22), v = new DataView(f.buffer); v.setUint32(0, 0x06054b50, true); v.setUint16(8, K.length, true); v.setUint16(10, K.length, true); v.setUint32(12, lc, true); v.setUint32(16, off, true);
+    const out = new Uint8Array(off + lc + 22); let q = 0; for (const x of [...pz, ...cd, f]) { out.set(x, q); q += x.length; } return out;
+  }
+
+  /* ---------------- Word: copertina, intestazioni e piè di pagina del modello; dentro, gli stessi formati del modello */
+  const x = (s) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function docx(d, modello) {
+    if (!modello || !modello["word/document.xml"]) throw new Error("Nell'archivio manca il modello Word della relazione (file Marchio_docRelazione.html).");
+    const dec = new TextDecoder(), enc = new TextEncoder(), P = {}; for (const [k, v] of Object.entries(modello)) P[k] = b64(v);
+    let dx = dec.decode(P["word/document.xml"]), rel = dec.decode(P["word/_rels/document.xml.rels"]), ct = dec.decode(P["[Content_Types].xml"]), ni = 0;
+    const AM = "Amasis MT Pro Light", F = (f) => `<w:rFonts w:ascii="${f}" w:eastAsia="${f === "Batang" ? f : "Georgia"}" w:hAnsi="${f}" w:cs="${f === "Batang" ? "Times New Roman" : "Georgia"}"/>`;
+    const par = (t, o) => { o = o || {}; const rp = F(o.f || AM) + (o.b ? "<w:b/>" : "") + (o.i ? "<w:i/>" : "") + (o.c ? `<w:color w:val="${o.c}"/>` : "") + `<w:sz w:val="${o.sz || 21}"/>`;
+      return `<w:p><w:pPr>${o.kn ? "<w:keepNext/>" : ""}${o.pb ? "<w:pageBreakBefore/>" : ""}${o.sp || '<w:spacing w:after="140" w:line="264" w:lineRule="auto"/>'}${o.ind || ""}${o.jc ? `<w:jc w:val="${o.jc}"/>` : ""}${o.lv != null ? `<w:outlineLvl w:val="${o.lv}"/>` : ""}<w:rPr>${rp}</w:rPr></w:pPr>${o.raw || String(t == null ? "" : t).split("\n").map((s, i) => `<w:r><w:rPr>${rp}</w:rPr>${i ? "<w:br/>" : ""}<w:t xml:space="preserve">${x(s)}</w:t></w:r>`).join("")}</w:p>`; };
+    const immagine = (bytes, est, wPt, hPt, desc) => { const n = ++ni, id = "rIdRP" + n, f = `rp_${n}.${est}`; P["word/media/" + f] = bytes; const cx = Math.round(wPt * 12700), cy = Math.round(hPt * 12700);
+      rel = rel.replace("</Relationships>", `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${f}"/></Relationships>`);
+      if (!new RegExp(`Extension="${est}"`, "i").test(ct)) ct = ct.replace(/(<Types\b[^>]*>)/, `$1<Default Extension="${est}" ContentType="image/${est === "png" ? "png" : "jpeg"}"/>`);
+      return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${900 + n}" name="Immagine ${n}" descr="${x(desc)}"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${900 + n}" name="${f}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`; };
+    const H1 = (t, pb) => par(t, { f: "Batang", b: 1, sz: 36, kn: 1, pb, lv: 0, sp: '<w:spacing w:before="360" w:after="120"/>' }), H2 = (t) => par(t, { f: "Batang", b: 1, sz: 28, kn: 1, lv: 1, sp: '<w:spacing w:before="240" w:after="100"/>' });
+    const TW = 8788, tabella = (b) => { const w = b.w.map(q => Math.round(TW * q / 100)), S = '<w:spacing w:before="50" w:after="50"/>', cella = (t, i, bg, o) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${bg}"/></w:tcPr>${par(t, Object.assign({ sp: S }, o))}</w:tc>`;
+      const lato = (n) => `<w:${n} w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>`;
+      return `<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(lato).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(q => `<w:gridCol w:w="${q}"/>`).join("")}</w:tblGrid>` +
+        (b.cap ? `<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>${b.cap.map((t, i) => cella(t, i, "1A2A4A", { b: 1, c: "FFFFFF" })).join("")}</w:tr>` : "") +
+        b.tab.map((r, k) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((t, i) => cella(t, i, k % 2 ? "FFFFFF" : "EAF3FB", !b.cap && !i ? { b: 1 } : {})).join("")}</w:tr>`).join("") + "</w:tbl>" + par("", { sp: '<w:spacing w:after="80"/>', sz: 12 }); };
+    let c = "";
+    d.cap.forEach((k) => { c += par(`${k.n}.  ${k.t}`, { b: 1, sp: '<w:spacing w:before="120" w:after="60"/>' }); k.b.filter(b => b.h).forEach(b => { c += par(`${b.n}  ${b.h}`, { sz: 19, sp: '<w:spacing w:after="0"/>', ind: '<w:ind w:firstLine="284"/>' }); }); });
+    d.cap.forEach((k, i) => { c += H1(`${k.n}. ${k.t}`, i === 0);
+      k.b.forEach(b => { if (b.h) c += H2(`${b.n}  ${b.h}`); else if (b.li) c += par("–  " + b.li, { ind: '<w:ind w:left="426" w:hanging="284"/>', sp: '<w:spacing w:after="60" w:line="264" w:lineRule="auto"/>' }); else if (b.tab) c += tabella(b); else if (b.img) { const s = misura(b.img, 439, 300); c += par("", { kn: 1, jc: "center", sp: '<w:spacing w:before="120" w:after="60"/>', raw: immagine(b.img.bytes, b.img.est, s.w, s.h, b.dida) }) + par(b.dida, { i: 1, jc: "center", sz: 19 }); } else { if (b.rif) c += par(b.rif, { b: 1, sz: 19, kn: 1, sp: '<w:spacing w:before="80" w:after="0"/>' }); c += par(b.p); } }); });
+    c += par(`${d.luogo ? d.luogo + ", addì " : ""}${d.data}`, { kn: !!d.firma, sp: '<w:spacing w:before="480" w:after="300"/>' });
+    if (d.firma) c += par(d.firma, { f: "Amasis MT Pro", b: 1, sz: 22, jc: "center", kn: 1, ind: '<w:ind w:left="4600"/>', sp: '<w:spacing w:after="0"/>' }) + par(d.ruolo, { f: "Amasis MT Pro", i: 1, sz: 22, jc: "center", ind: '<w:ind w:left="4600"/>' });
+    /* la copertina e il titolo «Indice» con il suo filetto restano quelli del modello */
+    const ini = dx.indexOf("<w:body>") + 8, sect = dx.lastIndexOf("<w:sectPr"), PR = dx.slice(ini, sect).match(/<w:p\b[^>]*\/>|<w:p\b(?:(?!<w:p\b)[\s\S])*?<\/w:p>|<w:tbl>[\s\S]*?<\/w:tbl>/g) || [], ti = (q) => (q.match(/<w:t\b[^>]*>[^<]*/g) || []).map(t => t.replace(/<[^>]+>/, "")).join("").trim();
+    const k0 = PR.findIndex(q => ti(q) === "Indice"); if (k0 < 0) throw new Error("Il modello Word della relazione non è quello previsto: manca la pagina «Indice».");
+    let cov = PR.slice(0, k0); const kn = cov.findIndex(q => q.includes("{{NOTA}}"));
+    if (d.logo && kn >= 0) { const s = misura(d.logo, 104, 104); let z = 0; cov = cov.filter((q, i) => !(i > kn && !ti(q) && !/<w:drawing|<w:pict/.test(q) && z++ < 3)); cov.splice(kn + 1, 0, par("", { jc: "center", sp: '<w:spacing w:before="280" w:after="60"/>', raw: immagine(d.logo.bytes, d.logo.est, s.w, s.h, "Logo del Tavolo tematico") })); }
+    const righe = Math.ceil(d.titolo.length / 42);                      // titolo su più righe: il filetto del modello scende sotto l'ultima
+    if (righe > 1) cov = cov.map(q => q.includes("{{TITOLO}}") ? q.replace(/(<wp:positionV relativeFrom="paragraph"><wp:posOffset>)(\d+)/, (m, a, n) => a + (Number(n) + (righe - 1) * 335000)) : q);
+    const V = { TITOLO: d.titolo, SOTTOTITOLO: d.sotto, GENERE: d.genere, NOTA: d.nota, ANNO: d.anno, REV: d.rev };
+    P["word/document.xml"] = enc.encode(dx.slice(0, ini) + cov.join("").replace(/\{\{([A-Z]+)\}\}/g, (m, q) => x(V[q])) + PR.slice(k0, k0 + 2).join("") + c + dx.slice(sect));
+    P["word/_rels/document.xml.rels"] = enc.encode(rel); P["[Content_Types].xml"] = enc.encode(ct);
+    if (P["docProps/core.xml"]) P["docProps/core.xml"] = enc.encode(dec.decode(P["docProps/core.xml"]).replace(/<dc:title>[^<]*<\/dc:title>|<dc:title\/>/, `<dc:title>${x(d.genere + " – " + d.titolo)}</dc:title>`));
+    return zip(P);
+  }
+  const misura = (im, W, H) => { const k = Math.min(W / im.w, H / im.h); return { w: im.w * k, h: im.h * k }; };
+
+  /* ---------------- PDF: stessa impaginazione del modello, con i caratteri incorporati nel modello della lettera */
+  async function pdf(d, A) {
+    const { PDFDocument, StandardFonts, rgb } = PDFLib, doc = await PDFDocument.create(), M = A.marchio || {}, ente = M.nomeEsteso || M.nome || "";
+    doc.setTitle(d.genere + " – " + d.titolo); if (ente) doc.setAuthor(ente); doc.setLanguage("it-IT");
+    const S = async (n) => LETTERA.std(await doc.embedFont(StandardFonts[n])), prova = (fn) => { try { return fn(); } catch (e) { return null; } }, FM = A.font ? LETTERA.fonti(A.font) : {}, am = FM["Amasis MT Pro Light"] || {}, be = FM["Bell MT"] || {};
+    const R = am.regular && prova(() => LETTERA.caratteri(doc, am.regular, "AmasisMTPro-Light")) || await S("TimesRoman"), I = am.italic && prova(() => LETTERA.caratteri(doc, am.italic, "AmasisMTPro-LightItalic")) || await S("TimesRomanItalic");
+    const B = am.regular && prova(() => LETTERA.caratteri(doc, am.regular, "AmasisMTPro-Light", { bold: true })) || await S("TimesRomanBold"), H = be.regular && prova(() => LETTERA.caratteri(doc, be.regular, "BellMT")) || await S("TimesRoman"), HB = be.bold && prova(() => LETTERA.caratteri(doc, be.bold, "BellMT-Bold")) || await S("TimesRomanBold"), HI = be.italic && prova(() => LETTERA.caratteri(doc, be.italic, "BellMT-Italic")) || await S("TimesRomanItalic");
+    const img = async (u) => { if (!u) return null; const [t, q] = String(u).split(","); try { return /png/.test(t) ? await doc.embedPng(b64(q)) : await doc.embedJpg(b64(q)); } catch (e) { return null; } }, IM = A.img || {}, logo = await img(IM.logo), piede = await img(IM.piede2 || IM.piede1);
+    const PW = 595.28, PH = 841.89, ML = 78, W = PW - 2 * ML, NERO = rgb(0, 0, 0), GR = rgb(.35, .35, .35), LN = rgb(.45, .45, .45), GRI = rgb(.75, .75, .75), BLU = rgb(26 / 255, 42 / 255, 74 / 255), AZ = rgb(234 / 255, 243 / 255, 251 / 255), BIA = rgb(1, 1, 1);
+    const ca = new Map(), safe = (s, f) => { let o = ""; for (const ch of String(s == null ? "" : s).replace(/[\t\u00a0]/g, " ").replace(/≥/g, ">=").replace(/≤/g, "<=")) { const k = f.name + ch; if (!ca.has(k)) { try { f.widthOfTextAtSize(ch, 10); ca.set(k, ch); } catch (e) { ca.set(k, ""); } } o += ca.get(k); } return o; };       // simboli che il carattere non ha (emoji): si tolgono
+    const wrap = (t, f, z, w) => String(t == null ? "" : t).split("\n").flatMap(r => { const out = []; let l = ""; for (let q of safe(r, f).split(/ +/)) { while (f.widthOfTextAtSize(q, z) > w) { let c = q.length; while (c > 1 && f.widthOfTextAtSize(q.slice(0, c), z) > w) c--; if (l) { out.push(l); l = ""; } out.push(q.slice(0, c)); q = q.slice(c); } const n = l ? l + " " + q : q; if (f.widthOfTextAtSize(n, z) <= w) l = n; else { out.push(l); l = q; } } out.push(l); return out; });
+    let pg, t; const PP = [], LIM = 748, nuova = () => { pg = doc.addPage([PW, PH]); PP.push(pg); t = 88; }, serve = (h) => { if (t + h > LIM) nuova(); };
+    const w_ = (s, X, tt, f, z, c) => f.draw(pg, s, X, PH - tt, z, c || NERO), centro = (s, cx, tt, f, z, c) => { s = safe(s, f); w_(s, cx - f.widthOfTextAtSize(s, z) / 2, tt, f, z, c); }, linea = (a, b, tt, sp, c) => pg.drawLine({ start: { x: a, y: PH - tt }, end: { x: b, y: PH - tt }, thickness: sp || .6, color: c || LN });
+    /* copertina */
+    nuova(); if (logo) pg.drawImage(logo, { x: 77.7, y: PH - 41.6 - 90.35, width: 114.25, height: 90.35 });
+    const CX = 368.5; { const s = safe(String(M.etichetta || "Comitato").toUpperCase(), H), tw = [...s].reduce((a, c) => a + H.widthOfTextAtSize(c, 18) + 1.5, -1.5); let X = CX - tw / 2; for (const c of s) { w_(c, X, 69.9, H, 18); X += H.widthOfTextAtSize(c, 18) + 1.5; } }
+    (M.intestazione || [M.territorio || ""]).slice(0, 2).forEach((r, i) => centro(r, CX, 94.6 + i * 13.4, H, 12)); linea(234, 503, 114.25, .75);
+    t = 262; wrap(d.titolo, HB, 20, W + 20).forEach(l => { centro(l, PW / 2, t, HB, 20); t += 25; }); t -= 9; linea(ML - 26.6, ML + 462.4, t, .5, rgb(.65, .65, .65)); t += 32;
+    for (const s of [d.sotto, d.genere]) if (s) { wrap(s, HB, 22, W + 20).forEach(l => { centro(l, PW / 2, t, HB, 22); t += 27; }); t += 8; } centro(d.nota, PW / 2, t, HI, 12); t += 34;
+    if (d.logo) { const s = misura(d.logo, 118, 118), g = d.logo.est === "png" ? await doc.embedPng(d.logo.bytes) : await doc.embedJpg(d.logo.bytes); pg.drawImage(g, { x: (PW - s.w) / 2, y: PH - t - s.h, width: s.w, height: s.h }); }
+    centro("ANNO:", PW / 2, 612, H, 12); centro(d.anno, PW / 2, 640, HB, 18); centro("Revisione " + d.rev, PW / 2, 668, HI, 14);
+    /* indice, con il numero di pagina scritto alla fine */
+    nuova(); w_("Indice", ML + 28, t, HB, 14); t += 8; linea(ML, ML + W, t, .6, NERO); t += 28; const IN = [];
+    d.cap.forEach(k => { serve(20); IN.push([pg, t, `${k.n}.  ${k.t}`, k, B, 10.5, 0]); t += 17; k.b.filter(b => b.h).forEach(b => { serve(14); IN.push([pg, t, `${b.n}  ${b.h}`, b, R, 9.5, 14]); t += 12.5; }); t += 6; });
+    /* capitoli */
+    const par = (s, o) => { o = o || {}; const f = o.f || R, z = o.z || 10.5, lh = o.lh || 14.2, X = ML + (o.in || 0), ls = wrap(s, f, z, W - (o.in || 0)); if (ls.length > 1 && t + 2 * lh > LIM) nuova(); ls.forEach((l, i) => { serve(lh); if (o.punto && !i) w_("–", X - 13, t, R, z); w_(l, X, t, f, z, o.c); t += lh; }); t += o.dopo == null ? 6 : o.dopo; };
+    const tabella = (b) => { const cw = b.w.map(q => W * q / 100), z = 10, lh = 12.8, PD = 5; const riga = (r, bg, f0, col) => { const cs = r.map((s, i) => wrap(s, f0 && (f0 === "t" || !i) ? B : R, z, cw[i] - 2 * PD)); let da = 0; const n = Math.max(...cs.map(q => q.length));
+        while (da < n) { let k = Math.min(n - da, Math.floor((LIM - t - 2 * PD) / lh)); if (k < n - da && (k < 3 || n - da <= 14) && t > 130) { nuova(); if (b.cap && f0 !== "t") riga(b.cap, BLU, "t", BIA); continue; } k = Math.max(k, 1); const h = k * lh + 2 * PD - 2; let X = ML; cs.forEach((q, i) => { pg.drawRectangle({ x: X, y: PH - t - h, width: cw[i], height: h, color: bg, borderColor: GRI, borderWidth: .5 }); q.slice(da, da + k).forEach((l, j) => w_(l, X + PD, t + PD + 8 + j * lh, f0 && (f0 === "t" || !i) ? B : R, z, col)); X += cw[i]; }); t += h; da += k; } };
+      if (b.cap) { serve(60); riga(b.cap, BLU, "t", BIA); } b.tab.forEach((r, i) => riga(r, i % 2 ? BIA : AZ, b.cap ? "" : "p")); t += 14; };
+    let primo = true;
+    for (const k of d.cap) { if (primo) nuova(); else { t += 14; serve(k.b[0] && k.b[0].img ? 50 + misura(k.b[0].img, W, 300).h + 40 : 90); } primo = false; t += 8; k.pag = PP.length; wrap(`${k.n}. ${k.t}`, HB, 18, W).forEach(l => { w_(l, ML, t, HB, 18); t += 22; }); t += 4;
+      for (const b of k.b) {
+        if (b.h) { serve(54); t += 6; b.pag = PP.length; w_(safe(`${b.n}  ${b.h}`, HB), ML, t, HB, 14); t += 19; }
+        else if (b.li) par(b.li, { in: 20, punto: 1, dopo: 2 }); else if (b.tab) tabella(b);
+        else if (b.img) { const s = misura(b.img, W, 300); let g; try { g = b.img.est === "png" ? await doc.embedPng(b.img.bytes) : await doc.embedJpg(b.img.bytes); } catch (e) { continue; } const ld = wrap(b.dida, I, 9.5, W); serve(s.h + 14 + ld.length * 12); pg.drawImage(g, { x: ML + (W - s.w) / 2, y: PH - t - s.h + 8, width: s.w, height: s.h }); t += s.h + 6; ld.forEach(l => { centro(l, PW / 2, t, I, 9.5, GR); t += 12; }); t += 16; }
+        else { if (b.rif) { serve(40); w_(safe(b.rif, B), ML, t, B, 9.5); t += 13; } par(b.p); } } }
+    if (primo) nuova();
+    t += 26; serve(90); w_(safe(`${d.luogo ? d.luogo + ", addì " : ""}${d.data}`, R), ML, t, R, 10.5); if (d.firma) { t += 34; centro(d.firma, ML + W * .74, t, B, 11); centro(d.ruolo, ML + W * .74, t + 15, I, 11); }
+    IN.forEach(([q, tt, s, k, f, z, dx]) => { pg = q; const l = wrap(s, f, z, W - 40 - dx)[0], n = String(k.pag || ""), a = ML + dx; w_(l, a, tt, f, z); w_(n, ML + W - f.widthOfTextAtSize(n, z), tt, f, z); });
+    const sede = (M.sede || []).concat(M.email ? ["Email: " + M.email] : []);
+    PP.forEach((q, i) => { if (!i) return; pg = q; let z = 10; const hs = safe(ente, H); while (H.widthOfTextAtSize(hs, z) > 500 && z > 7.5) z -= .25; centro(hs, PW / 2, 50, H, z); linea(31.6, 565.1, 55.7); linea(28.75, 562.5, 765.5); if (piede) q.drawImage(piede, { x: 52.8, y: PH - 782 - 36.8, width: 66.55, height: 36.8 }); sede.forEach((s, k) => w_(safe(s, H), 134.7, 787.6 + k * 10.2, H, 8)); const n = String(i + 1); w_(n, PW - ML - H.widthOfTextAtSize(n, 10), 809, H, 10); });
+    return await doc.save();
+  }
+  return { dati, docx, pdf, nome, rev };
+})();
+
+/* 2.19 – Progetti dei Tavoli: stesso file per Gestionale, App Direttivo e App Cittadino (stile in progetti.css, grafica Figma «Progetti dei Tavoli»).
+   Il progetto è la scheda progetto (SCH): cinque fasi ricavate dall'archivio, un solo «Prossimo passo», cose da fare e diario.
+   Il programma ospite passa: lista(tavolo), leggi(id, tavolo), fai(azione, dati, tavolo), file(id, file, tavolo), toast(testo), vai(tavolo, id|null), fissa(tavolo, id),
+   zone() elenco delle zone, modulo(id) facoltativo (apre il modulo completo), relazione(tavolo) facoltativo → { modello, font, img, marchio, logo } (2.20, relazione di progetto). Permessi: li decide l'archivio (campo «puo»). */
+const PROGETTI = (function () {
+  let H = {}, box = null, T = null, L = null, P = null, vista = "", miei = false, mese = null, aperte = new Set(), prima1 = true, giro = 0;
+  const CH = {};                                                             // elenco già letto, per Tavolo
+  const FASI = ["Idea", "Scheda", "Decisione", "In corso", "Concluso"], TONO = { Idea: "id", Scheda: "sc", Decisione: "de", "In corso": "co", Concluso: "fi", "Non approvato": "no" };
+  const AIUTO = { Idea: "Titolo e perché", Scheda: "La compila il Tavolo", Decisione: "Tocca al Direttivo", "In corso": "Le cose da fare", Concluso: "Risultati consegnati" };
+  const ICONE = ["🌳", "🌼", "🧹", "♻️", "💡", "🚸", "🚶", "🚲", "🚌", "🛣️", "🚧", "🪑", "🛝", "⚽", "🏫", "📚", "🎭", "🎉", "🤝", "👵", "🐕", "💧", "⚠️", "📌", "📷", "📋"];
+  const ASS_NO = "No: il lavoro pratico non si può svolgere (art. 15, comma 2)";
+  /* domande semplici: le chiavi e i valori sono quelli della scheda progetto (schema.js) */
+  const PARTI = [null,
+    { t: "Dati generali", c: [["titolo", "testo", "Come si chiama il progetto?"], ["zona", "zone", "In quale zona?"], ["luogo", "area", "Dove, di preciso?", "Via, piazza, giardino, edificio"]] },
+    { t: "Descrizione", c: [["problema", "area", "Quale problema o bisogno c'è?"], ["obiettivo", "area", "Che cosa cambia quando il progetto è finito?"], ["interventi", "area", "Che cosa si fa?"], ["beneficiari", "area", "Chi ne ha vantaggio?", "Facoltativo"], ["risultato_atteso", "area", "Come si capisce se è riuscito?", "Facoltativo. Per esempio: 4 panchine sistemate"]] },
+    { t: "Persone coinvolte", c: [["resp_nome", "dir", "Chi è il responsabile?", "Un componente del Direttivo"], ["vice_nome", "dir", "Chi lo sostituisce?", "Un altro componente del Direttivo"], ["soggetti", "lista", "Chi altro è coinvolto?", "Facoltativo", ["Comune", "Scuole", "Parrocchie", "Associazioni", "Altri Comitati"]], ["soggetti_det", "testo", "Quale ufficio, scuola o associazione?", "Facoltativo"]] },
+    { t: "Tempi", c: [["data_inizio", "data", "Quando si comincia?"], ["durata", "testo", "Quanto dura?", "Per esempio: 3 mesi"]] },
+    { t: "Strumento e risorse", c: [["strumento", "uno", "Come si realizza?", "", [["Solo attività del Comitato (proposte, incontri, comunicazione: nessuna spesa né lavoro pratico)", "Solo attività del Comitato: proposte, incontri, comunicazione"], ["Patto di collaborazione ordinario con il Comune (art. 15)", "Patto di collaborazione ordinario con il Comune"], ["Patto di collaborazione complesso con il Comune (art. 15)", "Patto di collaborazione complesso con il Comune"], ["Iniziativa organizzata dal Comune", "Iniziativa organizzata dal Comune"], ["Tramite ente (associazione, parrocchia)", "Tramite un'associazione, una parrocchia o un altro ente"]]], ["strumento_ente", "testo", "Quale ente?", "", null, ["strumento", "Tramite ente (associazione, parrocchia)"]],
+      ["beni", "lista", "Che cosa si chiede al Comune?", "Facoltativo", ["Materiali di consumo", "Attrezzi in comodato", "Dispositivi di protezione", "Uso di spazi comunali", "Affiancamento di personale comunale"]], ["spese_descr", "area", "Ci sono spese da far autorizzare al Comune?", "Facoltativo. Il Comitato non gestisce denaro"], ["spese_importo", "testo", "Quanto, circa? (€)", "Facoltativo"], ["lettere", "area", "Servono lettere ufficiali?", "Facoltativo. Le decide il Direttivo"]] },
+    { t: "Sicurezza", c: [["sic_lavori", "scelta", "Ci sono lavori pratici da fare sul posto?", "", [["Sì", "Sì"], ["No", "No"]]], ["sic_ass", "scelta", "C'è un patto o un'iniziativa del Comune con l'assicurazione?", "", [["Sì", "Sì"], [ASS_NO, "Non ancora"]], ["sic_lavori", "Sì"]], ["sic_ass_estremi", "testo", "Quale patto o iniziativa?", "Numero o data", null, ["sic_ass", "Sì"]], ["sic_elenco", "data", "Quando è stato mandato al Comune l'elenco dei partecipanti?", "", null, ["sic_ass", "Sì"]],
+      ["sic_rischi", "area", "Quali rischi vedi?", "Attrezzi, traffico, caldo, scivolate, bambini vicini", null, ["sic_lavori", "Sì"]], ["dpi", "lista", "Quali protezioni servono?", "Facoltativo", ["Guanti", "Scarpe antinfortunistiche", "Gilet alta visibilità", "Occhiali"], ["sic_lavori", "Sì"]], ["sic_info", "testo", "Chi spiega i rischi ai partecipanti, e quando?", "Facoltativo", null, ["sic_lavori", "Sì"]], ["minori", "scelta", "Partecipano minorenni?", "", [["Sì", "Sì"], ["No", "No"]]]] },
+    { t: "Comunicazione e mantenimento", c: [["com", "lista", "Come si avvisano i cittadini?", "Facoltativo", ["Sito", "Social", "Chat", "Bacheche e locandine", "Punto di ascolto", "Incontro pubblico"]], ["prossimo_aggiornamento", "data", "Quando il Tavolo riferisce al Direttivo?", "Almeno ogni due mesi"], ["mantenimento", "area", "Chi se ne prende cura dopo?", "Chi, ogni quanto, con quali mezzi"]] }];
+  const DOPO = ["sic_ass", "sic_ass_estremi", "sic_elenco", "sic_info", "prossimo_aggiornamento"];
+  const h = (tag, a, ...k) => { const e = document.createElement(tag); for (const [n, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (n.startsWith("on")) e[n] = v; else if (n === "class") e.className = v; else e.setAttribute(n, v === true ? "" : v); }
+    k.flat(Infinity).forEach(x => { if (x != null && x !== false && x !== "") e.append(x.nodeType ? x : document.createTextNode(String(x))); }); return e; };
+  const IC = { fase: '<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', luogo: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', data: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', ok: '<path d="m5 12 4.5 4.5L19 7"/>', dir: '<path d="M4 20h16M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>', pag: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    board: '<rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="11" rx="1"/><rect x="16" y="4" width="4" height="7" rx="1"/>', lista: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>', back: '<path d="m15 6-6 6 6 6"/>', next: '<path d="m9 6 6 6-6 6"/>', piu: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', foto: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 17 5-4 4 3 3-2 4 3"/>', penna: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', idea: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z"/>', file: '<path d="M20 11.500 12 19.500a5 5 0 0 1-7-7l8-8a3.500 3.500 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/>' };
+  const ic = (n, s) => { const e = document.createElement("span"); e.className = "prj-i"; e.setAttribute("aria-hidden", "true"); e.innerHTML = `<svg viewBox="0 0 24 24" width="${s || 17}" height="${s || 17}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ""}</svg>`; return e; };
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const oggi = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  const isoDi = (s) => { let m = String(s || "").match(/^(\d{4})-(\d\d)-(\d\d)/); if (m) return m[0]; m = String(s || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0") : ""; };
+  const dIt = (s, breve) => { const m = isoDi(s).match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? +m[3] + " " + (breve ? MESI[+m[2] - 1].slice(0, 3) : MESI[+m[2] - 1]) + (breve && m[1] === oggi().slice(0, 4) ? "" : " " + m[1]) : ""; };
+  const dire = (e) => /azione sconosciuta|non prevista|unknown/i.test(e && e.message) ? "I progetti funzionano dopo l'aggiornamento dell'archivio alla versione 2.19 (file Code.gs)." : (e && e.message) || String(e);
+  const err = (e) => H.toast(dire(e), "warn");
+  const fase = (f) => h("span", { class: "prj-f " + (TONO[f] || "id") }, f);
+  const COL = ["#24457f", "#1f7a4d", "#8b1e1e", "#4b2a7b", "#8a5200", "#0f6674"], av = (n, g) => { const p = String(n || "?").trim().split(/\s+/), s = [...String(n || "")].reduce((a, c) => a + c.charCodeAt(0), 0); return h("span", { class: "prj-av" + (g ? " g" : ""), "aria-hidden": "true", style: "background:" + COL[s % COL.length] }, (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase()); };
+  const chi = (n) => h("span", { class: "prj-chi" }, av(n), h("span", {}, n));
+  const barra = (a, b, testo) => h("span", { class: "prj-br" }, h("span", { class: "prj-bt", role: "img", "aria-label": testo }, h("i", { style: "width:" + (b ? Math.round(a / b * 100) : 0) + "%" })), h("span", {}, testo));
+  const btn = (t, cls, fn, o) => h("button", Object.assign({ type: "button", class: "prj-b " + (cls || ""), onclick: fn }, o || {}), t);
+  const attesa = (t) => h("p", { class: "prj-att" }, h("span", { class: "prj-sp" }), t);
+  const val = (v) => v && typeof v === "object" ? [].concat(v.sel || [], v.other ? [v.other] : []).join(", ") : String(v || "").replace(/^'(?=[=+@-])/, "");
+  const uno = (v) => v && typeof v === "object" ? (v.sel || [])[0] || "" : v || "";
+  /* bozze di ciò che si sta scrivendo: restano sul dispositivo se cade la rete o si chiude l'app */
+  const bz = { k: (id, n) => "prj_" + id + "_" + n, get(id, n) { try { return JSON.parse(localStorage.getItem(this.k(id, n)) || "null"); } catch (e) { return null; } }, set(id, n, v) { try { v ? localStorage.setItem(this.k(id, n), JSON.stringify(v)) : localStorage.removeItem(this.k(id, n)); } catch (e) { } } };
+
+  function finestra(titolo, ...k) {
+    const prima = document.activeElement, via = () => { o.remove(); document.removeEventListener("keydown", tasto, true); if (prima && prima.isConnected) prima.focus(); }, tasto = (e) => { if (e.key === "Escape") { e.stopPropagation(); via(); } };
+    const o = h("div", { class: "prj prj-ov", role: "dialog", "aria-modal": "true", "aria-label": titolo, onclick: e => { if (e.target === o) via(); } }, h("div", { class: "prj-dl" }, h("div", { class: "prj-dh" }, h("h2", {}, titolo), h("button", { type: "button", class: "prj-x", "aria-label": "Chiudi", onclick: via }, ic("x", 20))), ...k));
+    document.body.append(o); document.addEventListener("keydown", tasto, true); const f = o.querySelector("textarea,input,select,.prj-b"); if (f) f.focus(); o.via = via; return o;
+  }
+  const chiedi = (titolo, testo, si) => new Promise(ok => { const o = finestra(titolo, h("p", {}, testo), h("div", { class: "prj-az" }, btn(si, "pri", () => { ok(true); o.via(); }), btn("Annulla", "", () => { ok(false); o.via(); }))); });
+  async function occupa(b, fn) { if (b) { if (b.disabled) return; b.disabled = true; b.classList.add("occ"); } try { return await fn(); } catch (e) { err(e); } finally { if (b) { b.disabled = false; b.classList.remove("occ"); } } }
+
+  /* ================= elenco dei progetti ================= */
+  const stretto = () => !box || box.clientWidth < 720;
+  async function render(b, tav, id) {
+    box = b; T = tav; P = null; const g = ++giro; b.innerHTML = ""; b.classList.add("prj"); chiudiFinestre();
+    if (id === "nuovo") { nuovo(); return; }
+    if (id) { b.append(attesa("Apro il progetto…")); aperte = new Set(); prima1 = true; try { const p = await H.leggi(id, tav.id); if (g !== giro || !b.isConnected) return; P = p; pagina(); } catch (e) { if (g !== giro) return; b.innerHTML = ""; b.append(torna(), h("p", { class: "prj-att" }, dire(e))); } return; }
+    L = CH[tav.id] || null; if (L) elenco(); else b.append(attesa("Apro i progetti…"));
+    try { const n = await H.lista(tav.id); if (g !== giro || !b.isConnected) return; const uguale = JSON.stringify(n) === JSON.stringify(L); CH[tav.id] = L = n; if (!uguale || !b.querySelector(".prj-vs")) elenco(); }
+    catch (e) { if (g === giro && !L) { b.innerHTML = ""; b.append(h("p", { class: "prj-att" }, dire(e))); } }
+  }
+  const chiudiFinestre = () => document.querySelectorAll(".prj-ov").forEach(x => x.via ? x.via() : x.remove());
+  const vaiA = (id) => { if (H.vai) H.vai(T.id, id); else render(box, T, id); };
+  const puoNuovo = () => T.nuovo !== false;
+  const seguo = (x) => x.mie.length || x.puo.gestisci && x.fase !== "Concluso";
+  function elenco() {
+    const b = box, st = stretto(), V = st ? ["Elenco", "Calendario"] : ["Per fase", "Elenco", "Calendario"]; if (!V.includes(vista)) vista = V[0]; b.innerHTML = "";
+    const mie = L.flatMap(x => x.mie.map(c => ({ x, c }))).sort((a, c) => String(a.c.entro || "9").localeCompare(String(c.c.entro || "9")));
+    mie.slice(0, 3).forEach(({ x, c }) => b.append(h("div", { class: "prj-call co" }, h("span", { class: "prj-e", "aria-hidden": "true" }, "👉"), h("div", {}, h("small", {}, "Tocca a te"), h("b", {}, c.testo), h("span", {}, x.titolo + (c.entro ? ", entro il " + dIt(c.entro) : ""))), btn("Apri", "ver", () => vaiA(x.id)))));
+    b.append(h("div", { class: "prj-vs" }, h("div", { class: "prj-vt", role: "tablist", "aria-label": "Come vedere i progetti" }, V.map(v => h("button", { type: "button", role: "tab", "aria-selected": v === vista ? "true" : "false", onclick: () => { vista = v; elenco(); } }, ic({ "Per fase": "board", Elenco: "lista", Calendario: "data" }[v], 16), v))),
+      L.some(seguo) && L.some(x => !seguo(x)) ? h("label", { class: "prj-mi" }, h("input", { type: "checkbox", checked: miei, onchange: e => { miei = e.target.checked; elenco(); } }), "Solo i miei") : null,
+      puoNuovo() ? btn([ic("piu", 16), "Nuovo progetto"], "pri", () => vaiA("nuovo"), { id: "prj-nuovo" }) : null));
+    const S = L.filter(x => !miei || seguo(x)), corpo = h("div", { class: "prj-corpo" }); b.append(corpo);
+    if (!L.length) { corpo.append(h("div", { class: "prj-nulla" }, h("span", { class: "prj-e", "aria-hidden": "true" }, "🌱"), h("b", {}, "Nessun progetto, per ora"), h("p", {}, puoNuovo() ? "Si comincia da un'idea: che cosa vorresti migliorare, dove e perché." : "Quando il Tavolo ne propone uno, lo trovi qui."), puoNuovo() ? btn("Scrivi la prima idea", "pri", () => vaiA("nuovo")) : null)); }
+    else if (vista === "Per fase") bacheca(corpo, S); else if (vista === "Calendario") calendario(corpo, S); else tabella(corpo, S);
+    b.append(h("button", { type: "button", class: "prj-lk", onclick: comeFunziona }, "Come funziona"));
+  }
+  const manca = (x) => x.fase === "Idea" ? h("em", { class: "prj-ro" }, "Manca il responsabile") : null;
+  const riga2 = (x) => x.fase === "Scheda" ? barra(x.parti, 7, x.parti + (x.parti === 1 ? " parte su 7" : " parti su 7")) : x.fase === "In corso" ? (x.relazione ? h("span", {}, "Risultati consegnati") : x.cose ? barra(x.fatte, x.cose, x.fatte + " su " + x.cose) : h("span", {}, "Cose da fare da scrivere")) : null;
+  const quando = (x) => x.prossimo && x.prossimo.entro ? h("span", { class: "prj-q" + (x.prossimo.entro < oggi() ? " scad" : "") }, ic("data", 14), dIt(x.prossimo.entro)) : x.concluso ? h("span", { class: "prj-q" }, ic("data", 14), dIt(x.concluso)) : null;
+  function bacheca(c, S) {
+    const F = S.some(x => x.fase === "Non approvato") ? FASI.concat("Non approvato") : FASI;
+    c.append(h("div", { class: "prj-bo" + (F.length > 5 ? " sei" : "") }, F.map(f => { const Q = S.filter(x => x.fase === f); return h("section", { class: "prj-co " + TONO[f], "aria-label": f }, h("header", {}, fase(f), h("span", {}, Q.length)), h("p", {}, AIUTO[f] || "Restano in archivio"),
+      Q.map(x => h("button", { type: "button", class: "prj-ca", "data-id": x.id, onclick: () => vaiA(x.id) }, h("span", { class: "prj-e", "aria-hidden": "true" }, x.icona), h("b", {}, x.titolo), x.resp ? chi(x.resp) : x.autore ? chi(x.autore) : null, manca(x), x.rinviato && f === "Scheda" ? h("em", { class: "prj-ro" }, "Rinviato dal Direttivo") : null, riga2(x), quando(x))),
+      f === "Idea" && puoNuovo() ? h("button", { type: "button", class: "prj-ag", onclick: () => vaiA("nuovo") }, ic("piu", 15), "Nuova idea") : null); })));
+  }
+  function tabella(c, S) {
+    const O = { Decisione: 1, "In corso": 0, Scheda: 2, Idea: 3, Concluso: 4, "Non approvato": 5 }, Q = S.slice().sort((a, b) => O[a.fase] - O[b.fase]);
+    c.append(h("div", { class: "prj-tb", role: "list" }, h("div", { class: "prj-tr th", "aria-hidden": "true" }, [["Progetto", "pag"], ["Fase", "fase"], ["Responsabile", "user"], ["Prossimo passo", "ok"], ["Entro", "data"]].map(([t, i]) => h("span", {}, ic(i, 15), t))),
+      Q.map(x => h("button", { type: "button", role: "listitem", class: "prj-tr", "data-id": x.id, onclick: () => vaiA(x.id) }, h("span", { class: "c1" }, h("i", { class: "prj-e", "aria-hidden": "true" }, x.icona), h("b", {}, x.titolo)), h("span", { class: "c2" }, fase(x.fase), h("small", {}, x.fase === "Scheda" ? x.parti + " su 7" : x.fase === "In corso" && x.cose ? x.fatte + " su " + x.cose : x.fase === "Idea" ? "Manca il responsabile" : "")),
+        h("span", { class: "c3" }, x.resp ? chi(x.resp) : h("em", { class: "prj-ro" }, "Da scegliere")), h("span", { class: "c4" }, x.prossimo ? x.prossimo.testo : "Nessuno"), h("span", { class: "c5" }, x.prossimo && x.prossimo.entro ? dIt(x.prossimo.entro) : x.concluso ? "Finito" : "Da fissare"), h("span", { class: "c6" }, ic("next", 17))))));
+    if (!Q.length) c.append(h("p", { class: "prj-no" }, "Nessun progetto tra quelli che segui."));
+  }
+  function calendario(c, S) {
+    const E = S.flatMap(x => x.scadenze.map(s => ({ d: isoDi(s.data), t: s.testo, x }))).filter(e => e.d).sort((a, b) => a.d.localeCompare(b.d));
+    if (!mese) mese = oggi().slice(0, 7); const [y, m] = mese.split("-").map(Number), sposta = (n) => { const d = new Date(y, m - 1 + n, 1); mese = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); c.innerHTML = ""; calendario(c, S); };
+    c.append(h("div", { class: "prj-cm" }, h("b", { "aria-live": "polite" }, MESI[m - 1][0].toUpperCase() + MESI[m - 1].slice(1) + " " + y), h("span", {}, h("button", { type: "button", class: "prj-b q", "aria-label": "Mese precedente", onclick: () => sposta(-1) }, ic("back")), btn("Oggi", "q", () => { mese = null; c.innerHTML = ""; calendario(c, S); }), h("button", { type: "button", class: "prj-b q", "aria-label": "Mese successivo", onclick: () => sposta(1) }, ic("next")))));
+    const ev = (e) => h("button", { type: "button", class: "prj-ev " + TONO[e.x.fase], title: e.x.titolo, onclick: () => vaiA(e.x.id) }, h("span", { "aria-hidden": "true" }, e.x.icona + " "), e.t);
+    if (stretto()) { const Q = E.filter(e => e.d.slice(0, 7) === mese); c.append(Q.length ? h("div", { class: "prj-cl" }, Q.map(e => h("div", {}, h("b", {}, dIt(e.d, true)), ev(e)))) : h("p", { class: "prj-no" }, "Nessuna scadenza in questo mese.")); return; }
+    const primo = new Date(y, m - 1, 1), via = (primo.getDay() + 6) % 7, n = new Date(y, m, 0).getDate(), g = h("div", { class: "prj-cg" }, ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"].map(d => h("span", { class: "gg" }, d)));
+    for (let i = 0; i < Math.ceil((via + n) / 7) * 7; i++) { const d = new Date(y, m - 1, 1 - via + i), k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); g.append(h("div", { class: (d.getMonth() !== m - 1 ? "fuori" : "") + (k === oggi() ? " oggi" : "") + (i % 7 > 4 ? " we" : "") }, h("span", {}, d.getDate()), E.filter(e => e.d === k).map(ev))); }
+    c.append(g);
+  }
+  function comeFunziona() {
+    const o = finestra("Come funziona", h("ol", { class: "prj-cf" }, [["Idea", "Si parte da un'idea", "Scrivi che cosa vorresti migliorare, dove e perché."], ["Scheda", "Il Tavolo prepara la scheda", "Ognuno può compilare un pezzo. L'app dice che cosa manca."], ["Decisione", "Il Direttivo decide", "Finché non approva, il progetto non parte."], ["In corso", "Si fanno le cose da fare", "Ognuna ha una persona e una data. Quando hai finito tocchi «È fatto»."], ["Concluso", "Si chiude con i risultati", "Che cosa è stato fatto e chi se ne prende cura."]].map(([f, t, s], i) => h("li", { class: TONO[f] }, h("span", { "aria-hidden": "true" }, i + 1), h("div", {}, h("b", {}, t), h("p", {}, s))))), h("div", { class: "prj-az" }, btn("Ho capito", "pri", () => o.via())));
+  }
+  const torna = (t) => h("button", { type: "button", class: "prj-b tr", id: "prj-torna", onclick: () => vaiA(null) }, ic("back"), t || "Progetti");
+
+  /* ================= nuovo progetto: tre domande ================= */
+  function nuovo() {
+    const b = box, B = bz.get("nuovo", T.id) || {}, tok = B.tok || "prg" + Date.now().toString(36) + Math.random().toString(36).slice(2, 14); let icona = B.icona || "📋";
+    const salva = () => bz.set("nuovo", T.id, { titolo: t.value, luogo: lu.value, problema: pr.value, zona: z.leggi(), icona, tok });
+    const t = h("input", { type: "text", id: "prj-n-t", maxlength: 160, oninput: () => salva() }), lu = h("input", { type: "text", id: "prj-n-l", maxlength: 300, oninput: () => salva() }), pr = h("textarea", { id: "prj-n-p", rows: 4, maxlength: 4000, oninput: () => salva() }), z = scegliLista(H.zone(), B.zona, () => salva());
+    t.value = B.titolo || ""; lu.value = B.luogo || ""; pr.value = B.problema || "";
+    const ii = h("div", { class: "prj-ii", role: "group", "aria-label": "Icona" }, ICONE.map(x => h("button", { type: "button", "aria-pressed": x === icona ? "true" : "false", "aria-label": "Icona " + x, onclick: e => { icona = x; ii.querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === e.currentTarget)); salva(); } }, x)));
+    const camp = (id, l, c, a) => h("div", { class: "prj-cp" }, h("label", { for: id }, l), a ? h("small", {}, a) : null, c);
+    b.append(torna(), h("div", { class: "prj-pg prj-nv" }, h("h1", {}, "Nuovo progetto"), h("p", { class: "prj-so" }, "Tavolo " + T.nome + ". Bastano tre risposte."),
+      camp("prj-n-t", "Che cosa vorresti migliorare?", t, "Diventa il titolo del progetto"), camp("prj-n-l", "Dove?", lu, "Via, piazza, giardino"), h("div", { class: "prj-cp" }, h("b", { class: "lb" }, "In quale zona?"), h("small", {}, "Facoltativo"), z), camp("prj-n-p", "Perché serve?", pr), h("div", { class: "prj-cp" }, h("b", { class: "lb" }, "Scegli un'icona"), ii),
+      h("p", { class: "prj-nt" }, "Il resto della scheda si compila dopo, insieme al Tavolo."),
+      h("div", { class: "prj-az" }, btn("Crea il progetto", "pri", e => occupa(e.currentTarget, async () => {
+        const v = { titolo: t.value.trim(), luogo: lu.value.trim(), problema: pr.value.trim(), zona: z.leggi() }; const m = !v.titolo ? t : !v.luogo ? lu : !v.problema ? pr : null; if (m) { m.focus(); throw new Error("Rispondi alle tre domande: che cosa, dove e perché."); }
+        const r = await H.fai("nuovo", { tavolo: T.id, valori: v, icona, token: tok }, T.id); bz.set("nuovo", T.id, null); delete CH[T.id]; H.toast("Progetto creato.", "ok"); vaiA(r.progetto.id); }), { id: "prj-crea" }))));
+    if (!B.titolo) t.focus();
+  }
+
+  /* ================= pagina del progetto ================= */
+  async function fai(azione, dati, ok) {
+    const id = P.id, r = await H.fai(azione, Object.assign({ id }, dati), T.id); delete CH[T.id];
+    if (r.progetto && P && P.id === id) { P = r.progetto; pagina(true); } if (ok) H.toast(ok, "ok"); return r;
+  }
+  const sezione = (id, t, ...k) => h("section", { class: "prj-se", id }, h("h2", {}, t), ...k);
+  function pagina(resta) {
+    const b = box, p = P, y = window.scrollY, pu = p.puo; b.innerHTML = "";
+    const chiuso = ["Concluso", "Non approvato"].includes(p.fase), idx = FASI.indexOf(p.fase);
+    const prop = (i, l, ...v) => h("div", { class: "prj-pr" }, h("span", {}, ic(i, 16), l), h("div", {}, ...v));
+    const appr = (p.decisioni || []).filter(d => /^Approvat/.test(d.esito)).slice(-1)[0] || (/^Approvat/.test(uno(p.valori.esito)) ? { esito: uno(p.valori.esito), data: p.valori.appr_data, verbale: p.valori.appr_verbale } : null);
+    const ico = pu.gestisci && !chiuso ? h("button", { type: "button", class: "prj-ico", "aria-label": "Cambia l'icona del progetto", title: "Cambia icona", onclick: cambiaIcona }, p.icona) : h("span", { class: "prj-ico", "aria-hidden": "true" }, p.icona);
+    b.append(h("div", { class: "prj-tt" }, torna(), H.modulo ? h("button", { type: "button", class: "prj-b tr", id: "prj-modulo", onclick: () => H.modulo(p.id) }, ic("pag"), "Modulo completo e stampa") : null),
+      h("article", { class: "prj-pg" }, h("div", { class: "prj-fa " + (TONO[p.fase] || "") }), ico, h("h1", {}, p.titolo),
+        h("div", { class: "prj-ps" },
+          prop("fase", "Fase", idx < 0 ? fase(p.fase) : h("ol", { class: "prj-pf", "aria-label": "Percorso del progetto" }, FASI.map((f, i) => h("li", { class: i < idx ? "ok" : i === idx ? "qui" : "", "aria-current": i === idx ? "step" : null }, i === idx ? fase(f) : [i < idx ? ic("ok", 14) : null, f]))), idx < 0 ? null : h("small", { class: "prj-di" }, (idx + 1) + " di 5")),
+          prop("user", "Responsabile", p.resp ? chi(p.resp) : h("em", { class: "prj-ro" }, "Da scegliere"), p.vice ? [h("span", { class: "prj-m" }, "con"), chi(p.vice)] : null),
+          p.autore ? prop("idea", "Proposto da", p.autore) : null, prop("luogo", "Dove", [val(p.valori.luogo), p.zona].filter(Boolean).join(" · ") || "—"),
+          appr ? prop("dir", "Approvato", dIt(appr.data) + (appr.verbale ? ", verbale n. " + appr.verbale : "") + (appr.esito === "Approvato con modifiche" ? ", con modifiche" : "")) : null,
+          idx < 2 && idx >= 0 ? prop("ok", "Scheda", barra(p.parti, 7, p.parti + (p.parti === 1 ? " parte pronta su 7" : " parti pronte su 7"))) : p.cose ? prop("ok", "Avanzamento", barra(p.fatte, p.cose, p.fatte + (p.fatte === 1 ? " cosa fatta su " : " cose fatte su ") + p.cose)) : null,
+          prop("pag", "Numero", p.id)),
+        avvisi(), passo(), cose(), schedaP(), relazione(), diario()));
+    if (resta) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  }
+  function avvisi() {
+    const u = (P.decisioni || []).slice(-1)[0], out = [];
+    if (u && u.motivo && (u.esito === "Rinviato" && P.fase === "Scheda" || u.esito === "Approvato con modifiche" && P.fase === "In corso" || u.esito === "Non approvato")) out.push(h("div", { class: "prj-call de" }, h("span", { class: "prj-e", "aria-hidden": "true" }, u.esito === "Non approvato" ? "🚫" : u.esito === "Rinviato" ? "⏳" : "✏️"), h("div", {}, h("small", {}, u.esito + " dal Direttivo il " + dIt(u.data) + ", verbale n. " + u.verbale), h("span", { class: "gr" }, u.motivo))));
+    return out;
+  }
+  const chiamata = (tono, emo, sopra, titolo, sotto, ...az) => h("div", { class: "prj-call " + tono, "data-passo": "1" }, h("span", { class: "prj-e", "aria-hidden": "true" }, emo), h("div", {}, h("small", {}, sopra), h("b", {}, titolo), sotto ? h("span", {}, sotto) : null), az.flat().filter(Boolean).length ? h("div", { class: "prj-ca2" }, az) : null);
+  function azioniCosa(c) {
+    const pu = P.puo; if (c.fatto || !(c.mia || pu.gestisci)) return [];
+    const bl = c.genere === "pratico" && (P.fase !== "In corso" || !P.sicuro);
+    return c.genere === "parere" ? [c.mia ? btn("Rispondi", "vio", () => testoCosa(c, "parere")) : null] : [c.mia && c.risposta !== "Non posso" ? btn(c.risposta === "Ci sono" ? "Non posso più" : "Non posso", "", () => testoCosa(c, "Non posso")) : null, c.mia && c.genere === "pratico" && !c.risposta ? btn("Ci sono", "ver", e => occupa(e.currentTarget, () => fai("cosa", { fa: "Ci sono", cosa: { id: c.id } }, "Grazie: il Tavolo lo sa."))) : null,
+      c.mia ? btn("Serve aiuto", "", () => testoCosa(c, "aiuto")) : null, bl ? null : btn("È fatto", "ver", e => occupa(e.currentTarget, () => fai("cosa", { fa: "fatto", cosa: { id: c.id } }, "Segnato come fatto.")))];
+  }
+  const blocco = (c) => c.genere === "pratico" && !c.fatto ? (P.fase !== "In corso" ? "Si potrà fare solo dopo l'approvazione del Direttivo." : !P.sicuro ? "Manca l'assicurazione: il lavoro non può partire (scheda, parte 6)." : "") : "";
+  function passo() {
+    const n = P.prossimo, pu = P.puo, out = []; if (!n) return out;
+    const apri = (k) => () => { aperte.add(k); pagina(true); const e = box.querySelector("#prj-p" + k); if (e) { e.scrollIntoView({ block: "start" }); const f = e.querySelector("input,textarea,select"); if (f) f.focus({ preventScroll: true }); } };
+    const cs = n.tipo === "cosa" && P.lista.find(c => c.id === n.cosa), mie = P.lista.filter(c => c.mia && !c.fatto && c !== cs), K = "Prossimo passo";
+    if (n.tipo === "responsabile") out.push(chiamata("id", "👉", K, n.testo, pu.gestisci ? "Sono due componenti del Direttivo: seguono il progetto fino alla fine." : "Lo sceglie il Referente del Tavolo.", pu.gestisci ? btn("Scegli", "pri", apri(3)) : null));
+    else if (n.tipo === "parte") out.push(chiamata("sc", "👉", K, n.testo, pu.scheda ? "Può farlo chiunque nel Tavolo." : "La compila il Tavolo.", pu.scheda ? btn("Compila", "pri", apri(n.parte)) : null));
+    else if (n.tipo === "manda") out.push(chiamata("sc", "👉", K, n.testo, "La scheda è completa.", pu.gestisci ? btn("Manda al Direttivo", "pri", async e => { const b = e.currentTarget; if (await chiedi("Mandare la scheda al Direttivo?", "La scheda si blocca finché il Direttivo non decide. Coordinatori e Segretario ricevono un avviso.", "Manda")) occupa(b, () => fai("manda", {}, "Scheda mandata al Direttivo.")); }, { id: "prj-manda" }) : null));
+    else if (n.tipo === "decisione") out.push(chiamata("de", "🗳️", K, n.testo, "Mandata il " + dIt(P.mandata) + (P.mandata_da ? " da " + P.mandata_da : "") + ". Per ora la scheda è bloccata.", pu.gestisci ? btn("Riprendi la scheda", "", async e => { const b = e.currentTarget; if (await chiedi("Riprendere la scheda?", "Torna al Tavolo per modificarla. Poi va mandata di nuovo.", "Riprendi")) occupa(b, () => fai("ritira", {}, "La scheda è di nuovo del Tavolo.")); }) : null, pu.decidi ? btn("Registra la decisione", "pri", decidi, { id: "prj-decidi" }) : null));
+    else if (n.tipo === "aggiungi") out.push(chiamata("co", "👉", K, n.testo, pu.gestisci ? "Per ognuna indica chi se ne occupa ed entro quando." : "Le scrive il responsabile.", pu.gestisci ? btn("Aggiungi", "ver", () => formCosa()) : null));
+    else if (n.tipo === "chiudi") out.push(chiamata("co", "🎉", "Tutte le cose da fare sono fatte", n.testo, "Tre domande, poi la relazione va al Direttivo.", pu.gestisci ? btn("Scrivi i risultati", "ver", chiudi, { id: "prj-chiudi" }) : null));
+    else if (n.tipo === "presa") out.push(chiamata("de", "🗳️", K, n.testo, "I risultati sono stati consegnati il " + dIt(P.valori.chiusura_data) + ".", pu.decidi ? btn("Registra la presa d'atto", "pri", presa, { id: "prj-presa" }) : null));
+    else if (cs) out.push(chiamata(cs.genere === "parere" ? "pa" : "co", cs.genere === "parere" ? "💬" : "👉", cs.mia ? (cs.genere === "parere" ? "Ti chiedono un parere" : "Tocca a te") : K, cs.testo, [cs.mia ? "" : cs.chi.nome, cs.entro ? "entro il " + dIt(cs.entro) : "", blocco(cs)].filter(Boolean).join(". ").replace(/\. entro/, ", entro"), azioniCosa(cs), blocco(cs) && P.fase === "In corso" && pu.gestisci ? btn("Completa l'assicurazione", "", apri(6)) : null));
+    mie.forEach(c => out.push(chiamata(c.genere === "parere" ? "pa" : "co", c.genere === "parere" ? "💬" : "👉", c.genere === "parere" ? "Ti chiedono un parere" : "Tocca a te", c.testo, [c.entro ? "Entro il " + dIt(c.entro) : "", blocco(c)].filter(Boolean).join(". "), azioniCosa(c))));
+    return out;
+  }
+  /* ---------------- cose da fare */
+  function cose() {
+    const p = P, pu = p.puo, ap = !["Concluso", "Non approvato"].includes(p.fase) && !p.relazione; if (!p.lista.length && !(pu.gestisci && ap)) return null;
+    const O = p.lista.slice().sort((a, b) => (a.fatto ? 0 : 1) - (b.fatto ? 0 : 1) || String(a.fatto || a.entro || "9").localeCompare(String(b.fatto || b.entro || "9")));
+    return sezione("prj-cose", "Cose da fare", h("ul", { class: "prj-cd" }, O.map(c => { const puo = ap && (c.mia || pu.gestisci), bl = blocco(c), sc = !c.fatto && c.entro && c.entro < oggi();
+      const ck = h("button", { type: "button", class: "prj-ck", role: "checkbox", "aria-checked": c.fatto ? "true" : "false", "aria-label": c.testo, disabled: !puo || (!c.fatto && !!bl) || (c.genere === "parere" && !c.fatto && !c.mia), title: bl || null, onclick: e => c.genere === "parere" && !c.fatto ? testoCosa(c, "parere") : occupa(e.currentTarget, () => fai("cosa", { fa: c.fatto ? "riapri" : "fatto", cosa: { id: c.id } })) }, c.fatto ? ic("ok", 15) : null);
+      return h("li", { class: c.fatto ? "ok" : "", "data-c": c.id }, ck, h("div", { class: "t" }, pu.gestisci && ap ? h("button", { type: "button", class: "prj-tx", title: "Modifica", onclick: () => formCosa(c) }, c.testo) : h("span", {}, c.testo),
+        h("small", {}, [c.chi.nome, c.genere === "pratico" ? "lavoro pratico" : c.genere === "parere" ? "parere" : "", c.risposta && !c.fatto ? (c.risposta === "Ci sono" ? "ha confermato" : "non può") : ""].filter(Boolean).join(" · "))), av(c.chi.nome), h("time", { class: sc ? "scad" : "" }, c.fatto ? dIt(c.fatto, true) : c.entro ? dIt(c.entro, true) : "")); })),
+      pu.gestisci && ap ? h("button", { type: "button", class: "prj-ag", id: "prj-cosa", onclick: () => formCosa() }, ic("piu", 16), "Aggiungi una cosa da fare") : null);
+  }
+  function formCosa(c) {
+    c = c || { testo: "", entro: "", genere: "fare", chi: {} };
+    const te = h("input", { type: "text", id: "prj-ct", maxlength: 200, value: c.testo }), en = h("input", { type: "date", id: "prj-ce", value: c.entro }); let ge = c.genere;
+    const kp = (x) => x.tipo + "|" + (x.rif || x.nome), sc = kp(c.chi), pe = h("div", { class: "prj-pe", role: "radiogroup", "aria-label": "Chi se ne occupa" }, P.persone.map((x, i) => h("label", {}, av(x.nome, true), h("span", {}, h("b", {}, x.nome), h("small", {}, x.nota)), h("input", { type: "radio", name: "prj-chi", value: i, checked: kp(x) === sc || (c.id && x.nome === c.chi.nome && x.tipo === c.chi.tipo) }))));
+    const gg = gruppo([["fare", "Una cosa da fare"], ["pratico", "Un lavoro pratico sul posto"], ["parere", "Un parere da dare"]], ge, v => { ge = v; av2.hidden = v !== "pratico"; }), av2 = h("p", { class: "prj-nt", hidden: ge !== "pratico" }, "I lavori pratici partono solo dopo l'approvazione del Direttivo e con l'assicurazione.");
+    const o = finestra(c.id ? "Modifica" : "Che cosa c'è da fare?", h("div", { class: "prj-cp" }, h("label", { for: "prj-ct" }, "Scrivilo in poche parole"), te), h("div", { class: "prj-cp" }, h("b", { class: "lb" }, "Che cos'è?"), gg, av2), h("div", { class: "prj-cp" }, h("b", { class: "lb" }, "Chi se ne occupa?"), pe), h("div", { class: "prj-cp" }, h("label", { for: "prj-ce" }, "Entro quando?"), h("small", {}, "Facoltativo"), en),
+      h("div", { class: "prj-az" }, btn(c.id ? "Salva" : "Aggiungi e avvisa", "pri", e => occupa(e.currentTarget, async () => { const i = pe.querySelector("input:checked"); if (!te.value.trim()) { te.focus(); throw new Error("Scrivi che cosa c'è da fare."); } if (!i) throw new Error("Scegli chi se ne occupa."); const x = P.persone[+i.value];
+        const r = await fai("cosa", { fa: "salva", cosa: { id: c.id, testo: te.value.trim(), entro: en.value, genere: ge, chi: { nome: x.nome, tipo: x.tipo, rif: x.rif } } }); o.via(); H.toast(r.email === false ? "Salvato. Avvisa tu " + x.nome + ": non abbiamo un indirizzo e-mail." : r.email ? "Salvato: " + x.nome + " riceve un'e-mail." : "Salvato.", "ok"); }), { id: "prj-cok" }),
+        c.id ? btn("Elimina", "ros", async e => { const b = e.currentTarget; o.via(); if (await chiedi("Eliminare questa cosa da fare?", "«" + c.testo + "»", "Elimina")) occupa(b, () => fai("cosa", { fa: "togli", cosa: { id: c.id } }, "Eliminata.")); }) : null));
+  }
+  function testoCosa(c, fa) {
+    const X = { parere: ["Il tuo parere", c.testo, "Invia il parere"], aiuto: ["Che aiuto ti serve?", "Lo leggono il responsabile e il Referente del Tavolo. Resta nel diario.", "Chiedi aiuto"], "Non posso": ["Non puoi occupartene?", "Avvisiamo il responsabile, che la affida a un'altra persona.", "Avvisa"] }[fa], t = h("textarea", { rows: 4, maxlength: 2000, "aria-label": X[0], placeholder: fa === "Non posso" ? "Motivo (facoltativo)" : "" });
+    const o = finestra(X[0], h("p", {}, X[1]), t, h("div", { class: "prj-az" }, btn(X[2], "pri", e => occupa(e.currentTarget, async () => { if (fa === "parere" && !t.value.trim()) throw new Error("Scrivi il tuo parere."); await fai("cosa", { fa, cosa: { id: c.id }, testo: t.value.trim() }, "Inviato."); o.via(); })), btn("Annulla", "", () => o.via())));
+  }
+  /* ---------------- scheda: le parti si aprono una alla volta */
+  function gruppo(opz, sel, fn, vert) { const g = h("div", { class: "prj-gr" + (vert ? " v" : ""), role: "radiogroup" }, opz.map(([v, l]) => h("button", { type: "button", role: "radio", "aria-checked": v === sel ? "true" : "false", onclick: e => { g.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === e.currentTarget)); fn(v); } }, l))); return g; }
+  function scegliLista(opz, v0, fn) {
+    const o0 = v0 && typeof v0 === "object" ? v0 : { sel: v0 ? [v0] : [], other: "" }, S = new Set(o0.sel || []), O = [...new Set([...opz, ...S])], al = h("input", { type: "text", class: "alt", "aria-label": "Altro", placeholder: "Altro", maxlength: 200, value: o0.other || "", oninput: () => fn() });
+    const g = h("div", { class: "prj-gr m" }, O.map(x => h("button", { type: "button", "aria-pressed": S.has(x) ? "true" : "false", onclick: e => { S.has(x) ? S.delete(x) : S.add(x); e.currentTarget.setAttribute("aria-pressed", S.has(x)); fn(); } }, x)), al); g.leggi = () => ({ sel: O.filter(x => S.has(x)), other: al.value.trim() }); return g;
+  }
+  function schedaP() {
+    const p = P, pu = p.puo, ap = p.aperto, corso = p.fase === "In corso" && !p.relazione && pu.gestisci;
+    if (p.prossimo && p.prossimo.tipo === "parte" && pu.scheda && prima1 && p.fase === "Scheda") aperte.add(p.prossimo.parte); prima1 = false;
+    const riga = (n, t, stato, tono, corpo) => { const k = String(n), on = aperte.has(n), id = "prj-c" + n; return h("div", { class: "prj-pt" + (on ? " on" : ""), id: "prj-p" + n }, h("button", { type: "button", class: "prj-ph", "aria-expanded": on ? "true" : "false", "aria-controls": id, onclick: () => { on ? aperte.delete(n) : aperte.add(n); pagina(true); } }, ic("next", 16), h("b", {}, k + ". " + t), h("small", { class: tono || "" }, tono === "ok" ? ic("ok", 14) : null, stato)), on ? h("div", { class: "prj-pc", id }, corpo()) : null); };
+    const S = h("div", { class: "prj-sc" }, p.elenco.map(x => riga(x.n, x.titolo, bz.get(p.id, x.n) && (ap ? pu.scheda : corso) ? "Da salvare" : x.ok ? "Fatta" : "Da compilare", x.ok ? "ok" : ap ? "da" : "", () => parte(x, ap && pu.scheda, corso))));
+    const D = p.decisioni.length ? p.decisioni : uno(p.valori.esito) ? [{ esito: uno(p.valori.esito), data: p.valori.appr_data, verbale: p.valori.appr_verbale, motivo: p.valori.appr_modifiche }] : [];
+    S.append(riga(8, "Approvazione del Direttivo", D.length ? D[D.length - 1].esito : "Nella fase 3", /^Approvat/.test(D.length ? D[D.length - 1].esito : "") ? "ok" : "", () => D.length ? h("dl", { class: "prj-dl2" }, D.map(d => [h("dt", {}, dIt(d.data) + (d.verbale ? ", verbale n. " + d.verbale : "")), h("dd", {}, d.esito + (d.motivo ? ": " + d.motivo : ""))])) : h("p", { class: "prj-no" }, "La registrano i Coordinatori e il Segretario quando il Direttivo ha deciso.")));
+    const R = [["risultati", "Che cosa è stato fatto"], ["n_volontari", "Volontari"], ["ore", "Ore in tutto"], ["risposte", "Risposte del Comune o degli enti"], ["criticita", "Difficoltà e suggerimenti"], ["mantenimento", "Chi se ne prende cura"]].filter(([k]) => val(p.valori[k]));
+    S.append(riga(9, "Chiusura e risultati", p.relazione ? "Consegnati" : "A fine progetto", p.relazione ? "ok" : "", () => p.relazione ? h("dl", { class: "prj-dl2" }, R.map(([k, l]) => [h("dt", {}, l), h("dd", {}, val(p.valori[k]))]), p.concluso ? [h("dt", {}, "Presa d'atto del Direttivo"), h("dd", {}, dIt(p.concluso) + (p.valori.presa_verbale ? ", verbale n. " + p.valori.presa_verbale : ""))] : null) : h("p", { class: "prj-no" }, "Si compila quando le cose da fare sono finite.")));
+    return sezione("prj-scheda", "Scheda del progetto", h("p", { class: "prj-so" }, ap ? (pu.scheda ? "Si compila un pezzo alla volta, anche in più persone." : "La scrive il Tavolo: tu puoi leggerla e dare pareri nel diario.") : p.fase === "Decisione" ? "Bloccata: il Direttivo decide su questo testo." : "In sola lettura" + (corso ? ", tranne assicurazione e aggiornamenti." : ".")), S);
+  }
+  function parte(x, scrivi, corso) {
+    const n = x.n, C = PARTI[n].c, W = C.filter(c => scrivi || (corso && DOPO.includes(c[0]))), v0 = P.valori, dz = W.length ? bz.get(P.id, n) : null, out = h("div", {}), V = {}, prima = dz ? dz.prima : {};
+    W.forEach(([k]) => { V[k] = dz && k in dz.v ? dz.v[k] : v0[k]; if (!dz) prima[k] = v0[k] == null ? "" : v0[k]; });
+    const tocca = () => { bz.set(P.id, n, { v: V, prima }); vedi(); }, F = [];
+    const leggi = (c) => { const k = c[0], w = val(v0[k]); if (!w) return null; const o = Array.isArray(c[4]) && Array.isArray(c[4][0]) ? c[4].find(z => z[0] === uno(v0[k])) : null; return h("div", { class: "prj-lt" }, h("small", {}, c[2]), h("p", {}, c[1] === "data" ? dIt(w) : o ? o[1] : w)); };
+    C.forEach(c => { const [k, tipo, dom, aiuto, opz, se] = c, id = "prj-f-" + k;
+      if (!W.includes(c) || (tipo === "dir" && !P.puo.gestisci)) { const l = leggi(c); if (l) out.append(l); else if (tipo === "dir") out.append(h("div", { class: "prj-lt" }, h("small", {}, dom), h("p", { class: "prj-ro" }, "Da scegliere: lo decide il Referente del Tavolo"))); return; }
+      let i, gr = false; const cur = V[k];
+      if (tipo === "area") { i = h("textarea", { id, rows: 3, maxlength: 4000, oninput: e => { V[k] = e.target.value; tocca(); } }); i.value = val(cur); }
+      else if (tipo === "testo" || tipo === "data") i = h("input", { id, type: tipo === "data" ? "date" : "text", maxlength: tipo === "data" ? null : 300, value: tipo === "data" ? isoDi(cur) : val(cur), oninput: e => { V[k] = e.target.value; tocca(); } });
+      else if (tipo === "dir") i = h("select", { id, onchange: e => { V[k] = e.target.value; tocca(); } }, h("option", { value: "" }, "Scegli…"), [...new Set([...P.direttivo, ...(val(cur) ? [val(cur)] : [])])].map(d => h("option", { value: d, selected: d === val(cur) }, d)));
+      else if (tipo === "scelta" || tipo === "uno") { gr = true; i = gruppo(opz, uno(cur), v => { V[k] = v; tocca(); }, tipo === "uno"); }
+      else { gr = true; i = scegliLista(tipo === "zone" ? H.zone() : opz, cur, () => { V[k] = i.leggi(); tocca(); }); }
+      if (gr) i.setAttribute("aria-label", dom);
+      const w = h("div", { class: "prj-cp" }, gr ? h("b", { class: "lb" }, dom) : h("label", { for: id }, dom), aiuto ? h("small", {}, aiuto) : null, i); F.push([w, se]); out.append(w); });
+    const ck = (k) => uno(k in V ? V[k] : v0[k]), al = n === 6 ? h("p", { class: "prj-al" }, h("span", { "aria-hidden": "true" }, "⚠️ "), "Senza assicurazione i lavori non possono partire. Puoi comunque finire la scheda.") : null;
+    const vedi = () => { F.forEach(([w, se]) => { w.hidden = !!se && (ck(se[0]) !== se[1] || (se[0] === "sic_ass" && ck("sic_lavori") !== "Sì")); }); if (al) al.hidden = !(ck("sic_lavori") === "Sì" && ck("sic_ass") === ASS_NO); };
+    if (al && W.length) out.append(al); vedi();
+    if (!out.childNodes.length) out.append(h("p", { class: "prj-no" }, "Ancora niente."));
+    if (W.length) { const succ = P.elenco.find(y => y.n > n && !y.ok) || P.elenco.find(y => y.n !== n && !y.ok);
+      out.append(h("div", { class: "prj-az" }, btn("Salva questa parte", "pri", e => occupa(e.currentTarget, async () => { const m = {}, pr = {}; W.forEach(([k, tp]) => { if (tp === "dir" && !P.puo.gestisci) return; m[k] = V[k] == null ? "" : V[k]; pr[k] = prima[k]; }); const t = P.id; await H.fai("scheda", { id: t, parte: n, valori: m, prima: pr }, T.id).then(r => { bz.set(t, n, null); delete CH[T.id]; if (!P || P.id !== t) return; P = r.progetto; const ok = P.elenco.find(y => y.n === n).ok; if (ok) { aperte.delete(n); if (scrivi && succ) aperte.add(succ.n); } pagina(true); H.toast(ok || !scrivi ? "Salvato." : "Salvato. In questa parte manca ancora qualcosa.", "ok"); const y = box.querySelector("#prj-p" + (ok && scrivi && succ ? succ.n : n)); if (y && y.getBoundingClientRect().top < 60) y.scrollIntoView({ block: "start" }); }); }), { "data-salva": n }),
+        dz ? btn("Scarta le modifiche", "tr", () => { bz.set(P.id, n, null); pagina(true); }) : null, x.da ? h("small", { class: "prj-m" }, "Ultima modifica: " + x.da + ", " + dIt(x.t, true)) : null)); }
+    else if (x.da) out.append(h("small", { class: "prj-m" }, "Scritta da " + x.da + ", " + dIt(x.t, true)));
+    return out;
+  }
+  /* ---------------- 2.20 relazione di progetto: Word e PDF, da scaricare o allegare alla scheda (contenuto e impaginazione in relprog.js) */
+  const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  const scarica = (nome, bytes, mime) => { const u = URL.createObjectURL(new Blob([bytes], { type: mime })), a = h("a", { href: u, download: nome }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+  const inB64 = (u) => { let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
+  const daB64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const FOTO_MAX = 12, fotoDiario = () => P.diario.filter(n => n.file && /^image\//.test(n.file.mime)).slice(0, FOTO_MAX).reverse();
+  /* immagine pronta per il documento: JPEG ridotto (i loghi restano PNG) */
+  async function perDoc(src, lato, png) { const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Immagine non leggibile.")); i.src = src; }), k = Math.min(1, lato / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); const g = c.getContext("2d"); if (!png) { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); } g.drawImage(im, 0, 0, c.width, c.height); return { bytes: daB64(c.toDataURL(png ? "image/png" : "image/jpeg", .8).split(",")[1]), est: png ? "png" : "jpg", w: c.width, h: c.height }; }
+  function relazione() {
+    const p = P, L = p.relazioni || [], crea = !!H.relazione; if (!L.length && !crea) return null;
+    return sezione("prj-rel", "Relazione di progetto", h("p", { class: "prj-so" }, L.length ? "Allegata alla scheda." : "Raccoglie in un documento Word e PDF quello che è scritto nel progetto."),
+      L.length ? h("ul", { class: "prj-cd" }, L.map(r => { const w = r.mime !== "application/pdf"; return h("li", {}, ic("pag", 19), h("div", { class: "t" }, h("button", { type: "button", class: "prj-tx", title: r.nome, onclick: e => occupa(e.currentTarget, async () => { const f = await H.file(p.id, r.id, T.id); scarica(r.nome, daB64(f.b64), r.mime); }) }, "Revisione " + r.rev + (w ? ", Word" : ", PDF")), h("small", {}, [r.fase ? "Fase " + r.fase : "", r.da, dIt(r.quando, true)].filter(Boolean).join(" · "))),
+        p.puo.gestisci ? h("button", { type: "button", class: "prj-x s", "aria-label": "Togli dalla scheda la revisione " + r.rev + (w ? " in Word" : " in PDF"), onclick: async e => { const b = e.currentTarget; if (await chiedi("Togliere questo file dalla scheda?", "«" + r.nome + "». Resta 30 giorni nel cestino di Drive.", "Togli")) occupa(b, () => fai("relazione_togli", { file: r.id }, "File tolto dalla scheda.")); } }, ic("x", 15)) : null); })) : null,
+      crea ? h("button", { type: "button", class: "prj-ag", id: "prj-relb", onclick: formRel }, ic("piu", 16), L.length ? "Prepara una nuova revisione" : "Prepara la relazione") : null);
+  }
+  function formRel() {
+    const p = P, F = fotoDiario(), nN = p.diario.filter(n => n.testo).length, tot = p.diario.filter(n => n.file && /^image\//.test(n.file.mime)).length, man = p.elenco.filter(x => !x.ok).map(x => x.titolo); let pronta = null;
+    const cf = h("input", { type: "checkbox", id: "prj-rf", checked: F.length > 0, onchange: () => { pronta = null; } }), cn = h("input", { type: "checkbox", id: "prj-rn", onchange: () => { pronta = null; } }), st = h("p", { class: "prj-m", role: "status" });
+    const prepara2 = async () => { if (pronta) return pronta; st.textContent = "Preparo la relazione…"; try { const A = await H.relazione(T.id), foto = []; if (cf.checked) for (const n of F) { const u = await blobDi(n); foto.push(Object.assign(await perDoc(u, 1100), { data: n.quando, testo: val(n.testo).replace(/\s+/g, " ").slice(0, 160) })); }
+        const d = RELPROG.dati(p, { foto, diario: cn.checked, marchio: A.marchio }); if (A.logo) try { d.logo = await perDoc(A.logo, 500, true); } catch (e) { }
+        return pronta = { d, A }; } finally { st.textContent = ""; } };
+    const word = async () => { const x = await prepara2(); return x.w = x.w || RELPROG.docx(x.d, x.A.modello); }, pdf = async () => { const x = await prepara2(); return x.p = x.p || await RELPROG.pdf(x.d, x.A); };
+    const allega = async (files) => { const r = await fai("relazione", { files }); o.via(); H.toast("Relazione allegata alla scheda.", "ok"); return r; };
+    const fi = h("input", { type: "file", id: "prj-rfile", hidden: true, accept: ".docx,.pdf,application/pdf," + DOCX, onchange: () => { const f = fi.files[0]; fi.value = ""; if (!f) return; occupa(bm, async () => { const w = /\.docx$/i.test(f.name); if (!w && !/\.pdf$/i.test(f.name)) throw new Error("Scegli un file Word (.docx) o PDF."); if (f.size > 8 * 1048576) throw new Error("File troppo grande: massimo 8 MB."); await allega([{ name: f.name, mime: w ? DOCX : "application/pdf", b64: inB64(new Uint8Array(await f.arrayBuffer())) }]); }); } });
+    const bm = btn("Allega un file modificato", "tr", () => fi.click(), { id: "prj-rm" }), op = (c, t, s) => h("label", { class: "prj-op" }, c, h("span", {}, h("b", {}, t), s ? h("small", {}, s) : null));
+    const o = finestra("Relazione di progetto", h("p", {}, "Contiene le parti compilate della scheda, le cose da fare, le decisioni del Direttivo e i risultati."),
+      man.length && p.aperto ? h("p", { class: "prj-al" }, "Mancano ancora: " + man.join(", ") + ". Le voci vuote non compaiono.") : null,
+      F.length ? op(cf, "Metti le foto del diario", tot > FOTO_MAX ? "Le ultime " + FOTO_MAX + " su " + tot : F.length === 1 ? "1 foto" : F.length + " foto") : null, nN ? op(cn, "Metti le note del diario", "Rileggile prima: possono contenere nomi o appunti interni") : null,
+      h("p", { class: "prj-so" }, "Aderenti, volontari ed esterni sono indicati con il ruolo, senza nome."), h("div", { class: "prj-az" }, btn("Scarica Word", "", e => occupa(e.currentTarget, async () => { const b = await word(); scarica(RELPROG.nome(pronta.d, "docx"), b, DOCX); }), { id: "prj-rw" }), btn("Scarica PDF", "", e => occupa(e.currentTarget, async () => { const b = await pdf(); scarica(RELPROG.nome(pronta.d, "pdf"), b, "application/pdf"); }), { id: "prj-rp" }),
+        p.puo.gestisci ? btn("Allega alla scheda", "pri", e => occupa(e.currentTarget, async () => { const w = await word(), f = await pdf(); await allega([{ name: RELPROG.nome(pronta.d, "docx"), mime: DOCX, b64: inB64(w) }, { name: RELPROG.nome(pronta.d, "pdf"), mime: "application/pdf", b64: inB64(f) }]); }), { id: "prj-ra" }) : null), st,
+      p.puo.gestisci ? h("div", { class: "prj-rm" }, h("small", {}, "Hai corretto il Word scaricato? Allega la tua versione."), bm, fi) : null);
+  }
+  /* foto ridotte sul dispositivo (via anche posizione e altri dati nascosti nella foto); i PDF restano come sono */
+  async function prepara(f) {
+    if (f.type === "application/pdf") { if (f.size > 5.5 * 1048576) throw new Error("Il PDF è troppo grande: massimo 5 MB."); return { name: f.name, mime: f.type, b64: await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => ko(new Error("File non leggibile.")); r.readAsDataURL(f); }) }; }
+    const u = URL.createObjectURL(f);
+    try { const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Questo file non si può aggiungere: scegli una foto o un PDF.")); i.src = u; }), k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return { name: f.name.replace(/\.[^.]*$/, "") + ".jpg", mime: "image/jpeg", b64: c.toDataURL("image/jpeg", .8).split(",")[1] }; } finally { URL.revokeObjectURL(u); }
+  }
+  /* ---------------- diario */
+  const FC = new Map(), blobDi = async (n) => { if (!FC.has(n.file.id)) FC.set(n.file.id, H.file(P.id, n.file.id, T.id).then(f => { const b = atob(f.b64), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type: n.file.mime })); }).catch(e => { FC.delete(n.file.id); throw e; })); return FC.get(n.file.id); };
+  function diario() {
+    const p = P, vivo = !["Concluso", "Non approvato"].includes(p.fase), out = h("div", { class: "prj-dr" }); let f = null;
+    if (p.puo.note && vivo) { const t = h("textarea", { id: "prj-nota", rows: 2, maxlength: 3000, placeholder: "Scrivi una nota al Tavolo", "aria-label": "Scrivi una nota al Tavolo", oninput: () => bz.set(p.id, "nota", t.value || null) }), nf = h("span", { class: "prj-m" }), inp = h("input", { type: "file", accept: "image/*,application/pdf", hidden: true, onchange: async () => { const x = inp.files[0]; if (!x) return; try { nf.textContent = "Preparo il file…"; f = await prepara(x); nf.textContent = f.name; } catch (e) { f = null; nf.textContent = ""; err(e); } inp.value = ""; } });
+      t.value = bz.get(p.id, "nota") || "";
+      out.append(h("div", { class: "prj-sn" }, t, h("div", {}, btn([ic("foto", 17), "Foto o PDF"], "", () => inp.click()), inp, nf, btn("Pubblica", "pri", e => occupa(e.currentTarget, async () => { if (!t.value.trim() && !f) { t.focus(); throw new Error("Scrivi una nota o aggiungi una foto."); } const tx = t.value.trim(), ff = f; await H.fai("nota", { id: p.id, testo: tx, file: ff }, T.id).then(r => { bz.set(p.id, "nota", null); if (P && P.id === p.id) { P = r.progetto; pagina(true); } H.toast("Pubblicato nel diario.", "ok"); }); }), { id: "prj-pub" }))),
+        h("p", { class: "prj-so" }, "Lo leggono le persone del Tavolo e il Direttivo. Non scrivere dati di altri cittadini né dati sulla salute; nelle foto evita volti e targhe.")); }
+    if (!p.diario.length) out.append(h("p", { class: "prj-no" }, "Nessuna nota."));
+    p.diario.forEach(n => { const im = n.file && /^image\//.test(n.file.mime), fo = n.file ? (im ? h("button", { type: "button", class: "prj-ft", "aria-label": "Apri la foto " + n.file.nome }, h("span", { class: "prj-sp" })) : h("button", { type: "button", class: "prj-b" }, ic("file", 16), n.file.nome)) : null;
+      if (fo) { fo.onclick = async () => { try { const u = await blobDi(n), a = h("a", { href: u, target: "_blank", rel: "noopener" }); document.body.append(a); a.click(); a.remove(); } catch (e) { err(e); } }; if (im) blobDi(n).then(u => { fo.replaceChildren(h("img", { src: u, alt: "Foto di " + n.autore })); }).catch(() => { fo.textContent = "Foto non disponibile"; }); }
+      out.append(h("article", { class: "prj-no2" + (n.tipo === "aiuto" ? " ai" : n.tipo === "parere" ? " pa" : "") }, av(n.autore, true), h("div", {}, h("header", {}, h("b", {}, n.autore), h("small", {}, [/^(Aderente|Volontario|Esterno)$/.test(n.come) ? n.come : "", dIt(n.quando, true)].filter(Boolean).join(" · ")), (n.mia || p.puo.gestisci) && vivo ? h("button", { type: "button", class: "prj-x s", "aria-label": "Togli questa nota", onclick: async e => { const b = e.currentTarget; if (await chiedi("Togliere questa nota?", "Si toglie anche l'eventuale foto.", "Togli")) occupa(b, () => fai("nota_togli", { nota: n.id }, "Nota tolta.")); } }, ic("x", 15)) : null), n.testo ? h("p", {}, n.testo.replace(/^'(?=[=+@-])/, "")) : null, fo))); });
+    return sezione("prj-diario", "Diario", out);
+  }
+  /* ---------------- decisione, chiusura, icona */
+  const campoV = (id, l, i, a) => h("div", { class: "prj-cp" }, h("label", { for: id }, l), a ? h("small", {}, a) : null, i);
+  function decidi() {
+    let es = ""; const d = h("input", { type: "date", id: "prj-dd", max: oggi(), value: oggi() }), v = h("input", { type: "text", id: "prj-dv", maxlength: 60, placeholder: "Per esempio 7/2026" }), m = h("textarea", { id: "prj-dm", rows: 3, maxlength: 2000 }), lm = h("label", { for: "prj-dm" }, "Motivo"), w = h("div", { class: "prj-cp", hidden: true }, lm, m);
+    const g = h("div", { class: "prj-es", role: "radiogroup", "aria-label": "Decisione" }, [["✅", "Approvato", "Il progetto passa a «In corso»"], ["✏️", "Approvato con modifiche", "Scrivi quali: il Tavolo le vede"], ["⏳", "Rinviato", "Torna al Tavolo con il motivo"], ["🚫", "Non approvato", "Resta in archivio con il motivo"]].map(([e, t, s]) => h("button", { type: "button", role: "radio", "aria-checked": "false", "data-es": t, onclick: x => { es = t; g.querySelectorAll("button").forEach(y => y.setAttribute("aria-checked", y === x.currentTarget)); w.hidden = t === "Approvato"; lm.textContent = t === "Approvato con modifiche" ? "Quali modifiche?" : "Motivo"; } }, h("span", { "aria-hidden": "true" }, e), h("span", {}, h("b", {}, t), h("small", {}, s)))));
+    const o = finestra("Che cosa ha deciso il Direttivo?", h("p", {}, P.titolo), g, w, h("div", { class: "prj-du" }, campoV("prj-dd", "Seduta del", d), campoV("prj-dv", "Verbale n.", v)), h("div", { class: "prj-az" }, btn("Registra la decisione", "pri", e => occupa(e.currentTarget, async () => { if (!es) throw new Error("Scegli che cosa ha deciso il Direttivo."); await fai("decidi", { esito: es, data: d.value, verbale: v.value.trim(), motivo: es === "Approvato" ? "" : m.value.trim() }, "Decisione registrata."); o.via(); }), { id: "prj-dok" }), btn("Annulla", "", () => o.via())));
+  }
+  function presa() {
+    const d = h("input", { type: "date", id: "prj-dd", max: oggi(), value: oggi() }), v = h("input", { type: "text", id: "prj-dv", maxlength: 60, placeholder: "Per esempio 8/2026" });
+    const o = finestra("Presa d'atto del Direttivo", h("p", {}, "Il Direttivo ha visto i risultati: il progetto si chiude e resta in archivio."), h("div", { class: "prj-du" }, campoV("prj-dd", "Seduta del", d), campoV("prj-dv", "Verbale n.", v)), h("div", { class: "prj-az" }, btn("Concludi il progetto", "pri", e => occupa(e.currentTarget, async () => { await fai("presa", { data: d.value, verbale: v.value.trim() }, "Progetto concluso."); o.via(); }), { id: "prj-dok" }), btn("Annulla", "", () => o.via())));
+  }
+  function chiudi() {
+    const V = P.valori, A = (id, k, r) => { const e = h("textarea", { id, rows: r || 3, maxlength: 4000 }); e.value = val(V[k]); return e; }, ri = A("prj-r1", "risultati"), ma = A("prj-r2", "mantenimento", 2), cr = A("prj-r3", "criticita", 2), rs = A("prj-r4", "risposte", 2), nv = h("input", { type: "text", inputmode: "numeric", id: "prj-r5", maxlength: 20, value: val(V.n_volontari) }), or = h("input", { type: "text", id: "prj-r6", maxlength: 20, value: val(V.ore) });
+    const o = finestra("Concludi il progetto", h("p", {}, "È l'ultima parte della scheda. Il progetto si chiude quando il Direttivo ne prende atto."), campoV("prj-r1", "Che cosa è stato fatto?", ri), campoV("prj-r2", "Chi se ne prende cura da adesso?", ma), h("div", { class: "prj-du" }, campoV("prj-r5", "Quanti volontari?", nv, "Facoltativo"), campoV("prj-r6", "Quante ore in tutto?", or, "Facoltativo")), campoV("prj-r4", "Che cosa hanno risposto Comune o enti?", rs, "Facoltativo"), campoV("prj-r3", "Difficoltà e suggerimenti", cr, "Facoltativo"),
+      h("p", { class: "prj-nt" }, "Le foto del dopo si aggiungono nel diario."), h("div", { class: "prj-az" }, btn("Invia al Direttivo", "pri", e => occupa(e.currentTarget, async () => { const d = { valori: { risultati: ri.value, mantenimento: ma.value, n_volontari: nv.value, ore: or.value, risposte: rs.value, criticita: cr.value } }; await fai("chiudi", d, "Risultati mandati al Direttivo."); o.via(); }), { id: "prj-dok" }), btn("Annulla", "", () => o.via())));
+  }
+  function cambiaIcona() { const o = finestra("Scegli un'icona", h("div", { class: "prj-ii" }, ICONE.map(x => h("button", { type: "button", "aria-label": "Icona " + x, "aria-pressed": x === P.icona ? "true" : "false", onclick: e => occupa(e.currentTarget, async () => { await fai("icona", { icona: x }); o.via(); }) }, x)))); }
+  return { init: (o) => { H = o; }, render, chiudi: () => { giro++; P = null; box = null; chiudiFinestre(); }, scorda: () => { for (const k in CH) delete CH[k]; }, comeFunziona };
+})();
 </script><script>/* 2.13 – Documenti su carta intestata: WordCraft (github.com/storytold/wordcraft, licenza MIT/Apache-2.0) dentro il Gestionale, solo su PC.
    WordCraft sta nella cartella «wordcraft» accanto all'app e parla con questa pagina con postMessage (?host=parent).
    CARTAINT: la carta intestata viene dal modello Word della lettera, che arriva dall'archivio (marchio), mai dal codice. */
@@ -7688,7 +8210,7 @@ const CARTAINT = (function () {
     P["word/document.xml"] = enc.encode(x); P["word/_rels/document.xml.rels"] = enc.encode(rel); P["[Content_Types].xml"] = enc.encode(ct);
     return { bytes: zip(P), aggiunta: true };
   }
-  return { nuovo, applica, carica: (l, r) => { DOC.lettera = l; DOC.relazione = r; }, pronto: (tipo) => { try { modello(tipo); return true; } catch (e) { return false; } } };
+  return { nuovo, applica, relazione: () => DOC.relazione, carica: (l, r) => { DOC.lettera = l; DOC.relazione = r; }, pronto: (tipo) => { try { modello(tipo); return true; } catch (e) { return false; } } };
 })();
 
 function creaDocumenti(G) {
@@ -7831,7 +8353,7 @@ function creaDocumenti(G) {
   return { render, aperto: () => !!ED, puoPdf, pdf };
 }
 </script>
-<script>window.APP_VER = "2.18.0";</script>
+<script>window.APP_VER = "2.20.0";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -8136,7 +8658,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   /* ============================================================ notifiche (campanella)
      L'archivio scrive le novità (nuove pratiche, risposte e-mail, firme da apporre, ricevute PEC…) e il Gestionale
      le riceve con la sincronizzazione. Con il permesso del sistema compaiono anche come avviso del telefono o del PC. */
-  const NIC = { nuova: "📥", risposta: "✉️", firma: "✍️", pec: "📨", inviata: "📤", errore: "⚠️", privacy: "🛡️" };
+  const NIC = { nuova: "📥", risposta: "✉️", firma: "✍️", pec: "📨", inviata: "📤", errore: "⚠️", privacy: "🛡️", progetto: "📋" };
   const nonLette = () => (S.notifiche || []).filter(n => n.t > (S.notifSeen || ""));
   function onNotifiche(list) {
     S.notifiche = list || []; DB.set("notifiche", S.notifiche);
@@ -8160,12 +8682,14 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   }
   const quandoBreve = (iso) => { const d = new Date(iso); if (isNaN(d)) return ""; const oggi = new Date(); const s = d.toDateString() === oggi.toDateString();
     return s ? "oggi " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+  /* 2.19 una notifica di un progetto apre la sua pagina nel Tavolo */
+  async function apriPrg(id) { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; if (await TAV.apriProgetto(id)) { cur = null; S.view = "tavoli"; S.lastTab = "tavoli"; renderHome(); window.scrollTo(0, 0); } else openRecord(id); }
   function openNotifiche() {
     const close = () => sh.remove(), prima = S.notifSeen || "";
     const list = el("div", { class: "nt-list" });
     const its = S.notifiche || [];
     if (!its.length) list.append(el("p", { class: "muted" }, connected() ? "Nessuna novità per ora." : "Collegati all'archivio per ricevere le novità."));
-    its.forEach(n => list.append(el("button", { type: "button", class: "nt-row" + (n.t > prima ? " new" : ""), onclick: () => { close(); if (n.id && (S.items.some(i => i.id === n.id))) openRecord(n.id); } },
+    its.forEach(n => list.append(el("button", { type: "button", class: "nt-row" + (n.t > prima ? " new" : ""), onclick: () => { close(); if (n.tipo === "progetto") apriPrg(n.id); else if (n.id && (S.items.some(i => i.id === n.id))) openRecord(n.id); } },
       el("span", { class: "nt-ic" }, NIC[n.tipo] || "🔔"), el("span", { class: "nt-b" }, el("span", { class: "nt-t" }, n.testo), el("span", { class: "muted small" }, quandoBreve(n.t) + (n.id ? " · " + n.id : ""))))));
     const sh = el("div", { class: "sheet-bg", onclick: e => { if (e.target === sh) close(); } }, el("div", { class: "sheet msheet wide-sheet", role: "dialog", "aria-label": "Notifiche" },
       el("div", { class: "msheet-h" }, el("b", {}, "🔔 Notifiche"), el("button", { type: "button", class: "mic-btn", "aria-label": "Chiudi", onclick: close }, ic("close"))),
@@ -9238,7 +9762,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     const ord = GRP.flatMap(g => g[1]).concat(VOCI.map(v => v[0]).filter(k => !GRP.some(g => g[1].includes(k))));
     const gTit = {}; GRP.forEach(([t, ks]) => { gTit[ks[0]] = t; });
     ord.map(k => VOCI.find(v => v[0] === k)).filter(Boolean).filter(([k]) => !isEnte() || k === "eventi").forEach(([k, l, icn]) => (!isEnte() && gTit[k] ? nav.append(el("div", { class: "snav-g", role: "presentation" }, gTit[k])) : null, nav.append(el("button", { class: "tab" + (att === k ? " on" : ""), type: "button", role: "tab", "aria-selected": att === k ? "true" : "false",
-      onclick: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; if (APPUNTI.aperta()) APPUNTI.chiudi(); S.appId = null; S.view = k; S.lastTab = k; S.filters.type = ""; renderHome(); } }, svgI(icn, 20), el("span", { class: "tl" }, l),
+      onclick: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; if (APPUNTI.aperta()) APPUNTI.chiudi(); S.appId = null; if (k === "tavoli") TAV.inizio(); S.view = k; S.lastTab = k; S.filters.type = ""; renderHome(); } }, svgI(icn, 20), el("span", { class: "tl" }, l),
       cnt[k] ? el("span", { class: "badge new", title: k === "cittadini" ? "Nuove da vedere" : k === "eventi" ? "Criticità non lette" : "Da firmare" }, String(cnt[k])) : null))));
     const set = $("#btn-settings"); if (set) set.classList.toggle("on", S.view === "settings" || S.view === "privacy");
     // Figma D-PC 01: riquadro «Modalità evento attiva» in fondo alla barra laterale (non sul cruscotto stesso)
@@ -9251,7 +9775,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   /* colonna destra (oltre 1380 px): avvisi della campanella */
   function colonnaDestra() {
     const ns = (S.notifiche || []).slice(0, 4);
-    const icn = (t) => ({ nuova: ["inbox", ""], risposta: ["mail", "ok"], firma: ["firma", "acc"], pec: ["send", "info"], inviata: ["send", "info"], errore: ["allerta", "acc"] }[t] || ["bell", ""]);
+    const icn = (t) => ({ nuova: ["inbox", ""], risposta: ["mail", "ok"], firma: ["firma", "acc"], pec: ["send", "info"], inviata: ["send", "info"], errore: ["allerta", "acc"], progetto: ["nota", "info"] }[t] || ["bell", ""]);
     const ev = EVT && EVT.dati && EVT.dati.attivo, crs = ev ? (EVT.dati.criticita || []) : [];
     const riga = (t, n, tono) => el("div", { class: "rv-r" }, el("span", {}, t), el("b", { class: "rv-n " + (tono || "") }, String(n)));
     const evBox = ev ? el("section", { class: "rbox rv" }, el("div", { class: "rv-chips" }, ev.tipo === "Esercitazione" ? el("span", { class: "ev-chip gold" }, "Esercitazione") : el("span", { class: "ev-chip gold" }, "Allerta " + String(ev.livello || "").toLowerCase()), ev.zona ? el("span", { class: "ev-chip" }, "Zona " + ev.zona) : null),
@@ -9261,7 +9785,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       el("button", { type: "button", class: "btn primary", onclick: () => { S.view = "eventi"; S.lastTab = "eventi"; renderHome(); } }, "Apri il cruscotto evento", svgI("freccia", 16))) : null;
     return el("aside", { class: "rcol", "aria-label": "Avvisi" }, evBox, ev ? null : bannerSportello(),
       el("section", { class: "rbox" }, el("h3", {}, "Avvisi"),
-        ns.length ? ns.map(n => { const [a, c] = icn(n.tipo); return el("button", { type: "button", class: "avv", onclick: () => n.id ? openRecord(n.id) : openNotifiche() }, el("span", { class: "avv-i " + c }, svgI(a, 16)), el("span", { class: "avv-b" }, el("span", {}, n.testo || ""), el("small", {}, [n.id, n.quando].filter(Boolean).join(" · ")))); })
+        ns.length ? ns.map(n => { const [a, c] = icn(n.tipo); return el("button", { type: "button", class: "avv", onclick: () => n.tipo === "progetto" ? apriPrg(n.id) : n.id ? openRecord(n.id) : openNotifiche() }, el("span", { class: "avv-i " + c }, svgI(a, 16)), el("span", { class: "avv-b" }, el("span", {}, n.testo || ""), el("small", {}, [n.id, n.quando].filter(Boolean).join(" · ")))); })
           : el("p", { class: "hint" }, "Nessun avviso recente."),
         ns.length ? el("button", { type: "button", class: "btn small", onclick: () => openNotifiche() }, "Tutti gli avvisi") : null),
       privBox());
@@ -10275,7 +10799,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         voce("nuova", "piu", "Nuova pratica", "Anche da modulo cartaceo", () => mNuova()), pieno ? voce("carta", "pen", "Moduli vuoti", "Da stampare e compilare a penna", () => fogliVuoti()) : null]),
       pieno ? gruppo("Consiglio Direttivo", [voce("uff", "send", "Comunicazioni ufficiali", "Lettere, firme e PEC", vai("direttivo", "uff"), nUsc), voce("mdir", "megafono", "Al Direttivo", "Messaggi dei Coordinatori", vai("direttivo", "mdir")),
         voce("riunioni", "firma", "Riunioni", "Convocazioni e presenze", vai("direttivo", "riunioni")), voce("componenti", MARCHIO.logoDirettivo || "persone", "Componenti e zone", "Referenti di zona e incarichi", vai("direttivo", "componenti")),
-        voce("tavoli", MARCHIO.logoTavoli || "persone", "Tavoli tematici", "Componenti, pratiche, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
+        voce("tavoli", MARCHIO.logoTavoli || "persone", "Tavoli tematici", "Progetti, riunioni, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
       gruppo("Cittadini e territorio", [pieno ? voce("avvisi", "megafono", "Avvisi ai cittadini", "Pagina «Avvisi» dell'App Cittadino", vai("avvisi")) : null, voce("volontari", "cuore", "Attività dei volontari", "Riepilogo, referenti e risposte", vai("volontari")), voce("eventi", "allerta", "Eventi e criticità", "Allerta, presidio, esercitazioni", vai("eventi"), nEv),
         pieno ? voce("tessere", "tessera", "Aderenti, Albo e Direttivo", "Elenchi e tessere", vai("tessere")) : null]),
       gruppo("Il mio profilo", [pieno ? voce("mia", "tessera", "La mia tessera", "QR per farti riconoscere", () => TES && TES.mia()) : null, voce("set", "impostazioni", "Impostazioni", "Archivio, chiave, conservazione", () => renderSettings()),
@@ -10549,7 +11073,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   });
   EVT = creaEventi({ el, toast, api, isM, svgI, S, connected, GEO: UI.GEO, renderHome: () => renderHome(), dopo: () => { sideNav(); mChrome(); }, vai: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; S.view = "eventi"; S.lastTab = "eventi"; renderHome(); } });
   CONS = creaConsiglio({ el, toast, api, apiC, tes: () => TES, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), ic, renderHome: () => renderHome(), riunioni: (c) => TAV.renderRiunioni(c), ufficiali: (c) => renderDirettivo(c) });
-  TAV = creaTavoli({ el, toast, api, apiC, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), attSeduta, ic });
+  TAV = creaTavoli({ relazioneModelli: async () => { await modelliDocumenti(); return { modello: CARTAINT.relazione(), font: LETTERA_DOCX, img: LETTERA_IMG, marchio: MARCHIO }; }, el, toast, api, apiC, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), attSeduta, ic });
   TES = creaTessere({ el, toast, api, apiC, vaiComponenti: () => { S.dirTab = "componenti"; S.view = "direttivo"; S.lastTab = "direttivo"; renderHome(); }, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), stampaVuoto: (t) => stampaVuoto(t), ic, CREST: LOGO_CREST });
   DOCW = creaDocumenti({ el, toast, api, apiC, isM, svgI, S, connected, modelli: modelliDocumenti });
   APPUNTI.init({ call: api, toast, puoInoltrare: () => ["coordinatore", "segretario"].includes(livello()) || isCoord(), inoltrato: () => svuotaMC(), fissa: (id) => { S.appId = id; },

@@ -20,6 +20,18 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.20 (serve l'archivio Code.gs 2.20)
+- Relazione di progetto: nel progetto, «Prepara la relazione» crea un documento Word e PDF sul modello Relazione del Comitato, con le foto del diario se si vuole.
+- «Allega alla scheda» mette Word e PDF tra gli allegati della scheda; il PDF si unisce anche alla stampa della scheda. Si può allegare anche il Word corretto a mano.
+- La relazione su cui il Direttivo ha deciso resta in archivio: dopo la decisione se ne aggiunge una nuova, senza sostituirla.
+
+NOVITÀ 2.19 (serve l'archivio Code.gs 2.19)
+- Progetti dei Tavoli tematici: ogni Tavolo ha i suoi progetti, per fase, in elenco o sul calendario. Il progetto è la scheda progetto (SCH), dall'idea ai risultati.
+- In ogni progetto: «Prossimo passo», cose da fare con persona e data, scheda da compilare a pezzi, diario con note, foto e PDF.
+- Ci lavorano i componenti del Direttivo e, dall'App Cittadino con la tessera, aderenti e volontari del Tavolo; gli esterni leggono e danno pareri.
+- Il Direttivo approva, rinvia o respinge con data e numero del verbale; senza approvazione e assicurazione i lavori pratici restano bloccati.
+- L'ordine del giorno del Direttivo propone da solo le schede da approvare e i risultati di cui prendere atto.
+
 NOVITÀ 2.18
 - Verifica completa: Esc chiude le finestre, un solo pulsante Excel nei documenti interni, comandi della mappa non più sovrapposti sul telefono, testi più leggibili.
 - Archivio: allerta meteo senza attese quando il sito regionale non risponde.

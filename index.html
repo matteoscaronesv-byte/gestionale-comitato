@@ -14,19 +14,27 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <script>
-/* icone con il logo del Comitato: solo se nel sito c'è la cartella facoltativa «comitato»; altrimenti restano quelle neutre */
+/* icone dell'app: neutre nel sito; quelle con il logo arrivano dall'archivio del Comitato e restano solo su questo dispositivo */
 (function () {
-  var K = "icone_gest", D = "comitato/", nota = false; try { nota = localStorage.getItem(K) === "1"; } catch (e) { }
-  function metti() { var h = document.head, c = function (s) { return h.querySelectorAll(s); };
-    c('link[rel="manifest"]').forEach(function (l) { l.href = D + "manifest.webmanifest"; });
-    c('link[rel="apple-touch-icon"]').forEach(function (l) { l.href = D + "apple-touch-icon.png"; });
-    c('link[rel="icon"]').forEach(function (l) { l.href = D + (l.getAttribute("sizes") === "48x48" ? "favicon-48.png" : "icona-192.png"); });
-    window.LOGO_COMITATO = D + "logo.png"; }
-  if (nota) metti();
-  if (location.protocol === "file:") return;
-  window.LOGO_COMITATO_PRONTO = fetch(D + "manifest.webmanifest", { cache: "no-cache" }).then(function (r) {
-    if (r.ok) { if (!nota) metti(); try { localStorage.setItem(K, "1"); } catch (e) { } return D + "logo.png"; }
-    if (r.status === 404 && nota) { try { localStorage.removeItem(K); } catch (e) { } } return ""; }).catch(function () { return nota ? D + "logo.png" : ""; });
+  var APP = "gestionale", K = "icone_app_" + APP, MAN = {"name": "Gestionale del Comitato", "short_name": "Gestionale", "description": "Gestionale riservato al Consiglio Direttivo di un Comitato di quartiere: i dati del Comitato arrivano dal suo archivio dopo l'accesso", "lang": "it", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#f6f5f3", "theme_color": "#1f3a68"}, ua = navigator.userAgent, android = /Android/.test(ua), safari = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua), url = null;
+  function leggi() { try { return JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { return null; } }
+  function metti(o) { var i = o && o.icone; if (!i || !i.i192 || !i.i512) return; var h = document.head, c = function (s) { return h.querySelectorAll(s); };
+    c('link[rel="icon"]').forEach(function (l) { l.href = l.getAttribute("sizes") === "48x48" ? i.f48 || i.i192 : i.i192; });
+    c('link[rel="apple-touch-icon"]').forEach(function (l) { l.href = i.a180 || i.i192; });
+    if (android) return;                                                   // Android prepara l'app sui server di Google: servono icone con un indirizzo pubblico
+    if (safari) { c('link[rel="manifest"]').forEach(function (l) { l.href = "manifest-safari.webmanifest"; }); return; }      // Safari: vale apple-touch-icon
+    var base = new URL("./", location.href).href, m = JSON.parse(JSON.stringify(MAN)); m.start_url = base; m.scope = base;
+    (m.shortcuts || []).forEach(function (x) { x.url = new URL(x.url, base).href; });
+    m.icons = [{ src: i.i192, sizes: "192x192", type: "image/png" }, { src: i.i512, sizes: "512x512", type: "image/png" }]; if (i.m512) m.icons.push({ src: i.m512, sizes: "512x512", type: "image/png", purpose: "maskable" });
+    var u = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
+    c('link[rel="manifest"]').forEach(function (l) { l.href = u; }); if (url) URL.revokeObjectURL(url); url = u; }
+  metti(leggi());
+  /* chiede le icone all'archivio; se la versione è la stessa la risposta è di poche lettere */
+  var corso = "", ultimo = "", fatto = 0;
+  window.ICONE_APP = function (api) { api = String(api || "").trim();
+    if (!/^https:\/\/\S+\/exec$|^http:\/\/localhost[:\/]\S*\/exec$/.test(api) || corso === api || (ultimo === api && Date.now() - fatto < 6e5)) return; corso = api; var o = leggi();
+    fetch(api + "?icone=" + APP + "&ver=" + encodeURIComponent(o && o.api === api ? o.ver : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { corso = ""; if (!j || !j.ok) return; fatto = Date.now(); ultimo = api;
+      if (j.icone) { var n = { api: api, ver: j.ver, icone: j.icone }; try { localStorage.setItem(K, JSON.stringify(n)); } catch (e) { } metti(n); } }).catch(function () { corso = ""; }); };
 })();
 </script>
 <script>window.APP_PWA = true;</script>
@@ -9051,7 +9059,7 @@ function creaDocumenti(G) {
   return { render, aperto: () => !!ED, puoPdf, pdf };
 }
 </script>
-<script>window.APP_VER = "2.24.2";</script>
+<script>window.APP_VER = "2.24.4";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -9098,6 +9106,7 @@ creaAccesso.logoProtetto = (src, w, h) => {
 /* chiede all'archivio solo il logo dell'app (nessuna chiave) e lo conserva sul dispositivo per gli accessi successivi */
 creaAccesso.caricaLogo = async (api, app, chiave) => {
   if (!/^https:\/\/\S+\/exec$|^http:\/\/localhost[:\/]\S*\/exec$/.test(String(api || "").trim())) return null;
+  if (app === "gestionale" && window.ICONE_APP) window.ICONE_APP(api);
   try { const r = await fetch(api.trim() + "?logo=" + app, { cache: "no-store" }); const j = await r.json(); if (j && j.logo) { try { localStorage.setItem(chiave, j.logo); if (j.bianco) localStorage.setItem(chiave + "_b", j.bianco); else localStorage.removeItem(chiave + "_b"); } catch (e) { } return { logo: j.logo, bianco: j.bianco || "" }; } } catch (e) { }
   return null;
 };
@@ -9263,6 +9272,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       if (r.coordinatori && JSON.stringify(r.coordinatori) !== JSON.stringify(S.settings.coordinatori)) { S.settings.coordinatori = r.coordinatori; await DB.set("settings", S.settings); }
       if (r.assegnabili && JSON.stringify(r.assegnabili) !== JSON.stringify(S.settings.assegnabili)) { S.settings.assegnabili = r.assegnabili; await DB.set("settings", S.settings); }
       if (r.marchioVer !== undefined && r.marchioVer !== MARCHIO.ver) { if (await marchioAggiorna(r.marchioVer)) { LETTERA_DOCX = PATTO_DOCX = LETTERA_IMG = null; } }
+      if (window.ICONE_APP) window.ICONE_APP(S.settings.api);
       S.lastSync = new Date().toISOString(); DB.set("lastSync", S.lastSync); S.online = true; preparaPagine();
       const pv = JSON.stringify(r.privacy || null), cambiata = pv !== JSON.stringify(S.privacy || null); S.privacy = r.privacy || null;
       if (cambiata && r.unchanged && S.view === "cittadini" && !opts.keepView) renderCurrent();
@@ -9464,7 +9474,6 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     apiIn.addEventListener("change", prendiLogo); apiIn.addEventListener("blur", prendiLogo);
     { const h = location.hash.match(/^#collega\??(.*)$/); if (h) { const q = new URLSearchParams(h[1]); if (q.get("a")) apiIn.value = q.get("a"); history.replaceState(null, "", location.pathname + location.search); } }
     if (apiIn.value) prendiLogo();
-    if (!lg0 && window.LOGO_COMITATO_PRONTO) window.LOGO_COMITATO_PRONTO.then(u => { if (!u || cornice.classList.contains("on")) return; const w = u.replace("logo.png", "logo-bianco.png"), im = new Image(), usa = (x, b) => { if (cornice.classList.contains("on")) return; tela.disegna(x); cornice.classList.add("on"); cornice.classList.toggle("bi", b); }; im.onload = () => usa(w, true); im.onerror = () => usa(u, false); im.src = w; });
     box = creaAccesso({ el, logo: null, logoEl: cornice, etichetta: null, titolo: "Gestionale del Comitato",
       intro: "Accesso riservato al Direttivo e ai referenti autorizzati" + (marchioPresente() ? " del " + MARCHIO.nomeEsteso : " del Comitato") + ". Serve la chiave personale che ti hanno dato i Coordinatori.",
       punti: ["Pratiche dei cittadini: segnalazioni, proposte, rifiuti, adesioni e Albo volontari", "Avvisi ai cittadini, documenti interni e comunicazioni del Direttivo", "Modalità criticità: eventi, esercitazioni e rapporti con l'ente"],

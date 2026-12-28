@@ -20,6 +20,10 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.25 (serve l'archivio Code.gs 2.25)
+- Regolamenti in «Documenti interni»: quelli del Comune si leggono; il Regolamento interno si carica e si modifica solo dal Gestionale,
+  anche su carta intestata. Ogni modifica passa dal voto del Direttivo e poi da quello dell'Assemblea.
+
 NOVITÀ 2.24.4
 - Pagina di accesso: logo bianco direttamente sul bordeaux.
 - Icone rifatte. Quelle con il logo del Comitato arrivano dall'archivio e restano solo sul dispositivo: nel sito non c'è nessun logo.

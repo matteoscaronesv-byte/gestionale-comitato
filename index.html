@@ -2525,6 +2525,17 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
 .arc-az{display:flex;gap:9px;justify-content:flex-end;padding:9px 0 3px}
 @media (max-width:760px){.arc-ov .arc-dl{height:100dvh;max-height:100dvh;border-radius:0;padding:10px 12px calc(6px + env(safe-area-inset-bottom))}.arc-st{flex:1 1 100%}.arc-br{flex:1 1 100%}.arc-gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.arc-az .prj-b{flex:1}.prj-arr .prj-b{padding:0 11px}}
 @media (prefers-reduced-motion:reduce){.arc-sk,.arc-mi img{animation:none}}
+/* 2.25 regolamenti */
+.rgl{display:flex;flex-direction:column;gap:12px;margin:0 0 22px;min-width:0}.rgl-t{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rgl .rgl-h{font-size:19px;line-height:1.3;margin:0;font-weight:700}.rgl h4{font-size:14px;margin:8px 0 0;color:var(--prj-m);font-weight:600}
+.rgl-n,.rgl-m,.rgl-v{margin:0;font-size:14px;color:var(--prj-m);overflow-wrap:anywhere}.rgl-v{color:var(--prj-t)}.rgl-c{border:1px solid var(--prj-l);border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:9px;min-width:0}.rgl-c.ap{border-color:#d9c48a;background:#fffdf6}.rgl-ct{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.rgl-ct>b{font-size:16px;min-width:0;overflow-wrap:anywhere}
+.rgl-ch{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:#efeeeb;color:#4c4a45;white-space:nowrap}.rgl-ch.ok{background:#e1f1e7;color:#175c38}.rgl-ch.bz{background:#efeeeb;color:#4c4a45}.rgl-ch.vo{background:#fbedc9;color:#6b4a00}
+.rgl-az{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px}.rgl-el{border:0;background:none;color:#a3241c;font:inherit;font-size:14px;text-decoration:underline;padding:8px 4px;cursor:pointer}.rgl-av{margin:0;font-size:14px;background:#fdf1d8;color:#5f4200;border-radius:8px;padding:8px 11px}
+.rgl-p{list-style:none;display:flex;gap:6px;margin:4px 0;padding:0}.rgl-p li{flex:1;font-size:13px;color:var(--prj-m);border-top:3px solid #dedbd4;padding-top:7px;display:flex;gap:6px;align-items:center;margin:0;min-width:0}.rgl-p i{font-style:normal;font-size:11px;font-weight:700;width:18px;height:18px;border-radius:50%;background:#e9e7e2;color:#55524c;display:grid;place-items:center;flex:none}.rgl-p .si{border-color:#1f7a4d}.rgl-p .si i{background:#1f7a4d;color:#fff}.rgl-p .ora{border-color:#a87400;color:var(--prj-t);font-weight:700}.rgl-p .ora i{background:#8a5f00;color:#fff}
+.rgl-ri{background:#fff;border:1px solid var(--prj-l);border-radius:9px;padding:10px 12px;font-size:14px}.rgl-ri p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.rgl-ve summary{cursor:pointer;font-size:14px;color:var(--prj-m);padding:5px 0}.rgl-s{list-style:none;margin:4px 0;padding:0}.rgl-s li{font-size:14px;padding:6px 0;border-top:1px solid var(--prj-l);margin:0;overflow-wrap:anywhere}.rgl-s small,.rgl-r small{display:block;color:var(--prj-m);font-size:12.5px}.rgl-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--prj-l);font-size:14px}.rgl-r>span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.rgl-g{display:flex;flex-direction:column;gap:12px}.rgl-f{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0 0 12px;font-weight:400}.rgl-g .rgl-f{margin:0}.rgl-f[hidden]{display:none}.rgl-f>b{font-size:14px;font-weight:600}.rgl-f small{color:var(--prj-m);font-size:13px;font-weight:400}.rgl-f input,.rgl-f textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #cfccc5;border-radius:8px;padding:9px 11px;background:#fff;color:inherit;min-height:42px}.rgl-f input:focus,.rgl-f textarea:focus{outline:2px solid var(--prj-a);outline-offset:1px}.rgl-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.rgl-2.tre{grid-template-columns:repeat(3,1fr)}
+.rgl-sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.rgl-g .rgl-sc{margin:0}.rgl-sc label{display:flex;gap:9px;align-items:flex-start;border:1px solid #cfccc5;border-radius:10px;padding:11px;cursor:pointer;font-weight:400;margin:0}.rgl-sc label:has(input:checked){border-color:var(--prj-a);box-shadow:inset 0 0 0 1px var(--prj-a)}.rgl-sc input{margin:3px 0 0;flex:none;width:17px;height:17px;min-height:0;accent-color:var(--prj-a)}.rgl-sc b{display:block;font-size:14.5px}.rgl-sc small{display:block;color:var(--prj-m);font-size:13px;line-height:1.35}
+@media(max-width:560px){.rgl-sc,.rgl-2{grid-template-columns:1fr}.rgl-2.tre{gap:0 8px}.rgl-p li{flex-direction:column;align-items:flex-start;font-size:12px;gap:3px}.rgl-az .prj-b{flex:1 1 auto}}
+
 </style><style>/* Documenti su carta intestata (2.13) */
 .dcw-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.dcw-top .tes-q{margin-left:auto;max-width:280px}.dcw-top .btn{display:inline-flex;gap:8px;align-items:center}
 .dcw-n{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;cursor:pointer;padding:4px 0;font:inherit;color:inherit}.dcw-n b{display:block;font-size:15px}.dcw-n small{color:var(--muted,#6b665f)}.dcw-n:hover b{text-decoration:underline}
@@ -8792,7 +8803,104 @@ const PROGETTI = (function () {
       h("p", { class: "prj-nt" }, "Le foto del dopo si aggiungono nel diario."), h("div", { class: "prj-az" }, btn("Invia al Direttivo", "pri", e => occupa(e.currentTarget, async () => { const d = { valori: { risultati: ri.value, mantenimento: ma.value, n_volontari: nv.value, ore: or.value, risposte: rs.value, criticita: cr.value } }; await fai("chiudi", d, "Risultati mandati al Direttivo."); o.via(); }), { id: "prj-dok" }), btn("Annulla", "", () => o.via())));
   }
   function cambiaIcona() { const o = finestra("Scegli un'icona", h("div", { class: "prj-ii" }, ICONE.map(x => h("button", { type: "button", "aria-label": "Icona " + x, "aria-pressed": x === P.icona ? "true" : "false", onclick: e => occupa(e.currentTarget, async () => { await fai("icona", { icona: x }); o.via(); }) }, x)))); }
-  return { init: (o) => { H = o; }, render, chiudi: () => { RELPAG.chiudi(); PRGARCH.chiudi(); giro++; P = null; box = null; chiudiFinestre(); }, scorda: () => { PRGARCH.scorda(); for (const k in CH) delete CH[k]; }, comeFunziona };
+  /* 2.25 finestre e lettore usati anche dai Regolamenti: PDF a pagine, Word con solo testo e foto */
+  async function vedi(titolo, bytes, mime) {
+    if (mime === "application/pdf") { const doc = await apriPdf(bytes); let scala = () => { }; const el = h("div", { class: "prj-pv", tabindex: "0", "aria-label": titolo + ", " + doc.numPages + " pagine" }), o = finestra(titolo, h("div", { class: "prj-pz" }, h("small", {}, doc.numPages + (doc.numPages === 1 ? " pagina" : " pagine")), tastiZoom(d => scala(d))), el); o.classList.add("prj-pvo"); scala = await paginePdf(el, doc); return; }
+    const r = await RELIMP.leggi(bytes.slice().buffer, true), c = RELPAG.pulisci(r.html), I = Object.fromEntries(r.foto.map(f => [f.k, f]));
+    c.querySelectorAll("figure").forEach(f => { const y = I[f.getAttribute("data-f")]; if (!y) { f.remove(); return; } const im = h("img", { alt: "" }); im.src = URL.createObjectURL(new Blob([y.bytes], { type: y.mime })); im.onload = () => URL.revokeObjectURL(im.src); f.replaceChildren(im); });
+    const o = finestra(titolo, h("div", { class: "prj-lg arc-tt", tabindex: "0" }, h("p", { class: "prj-so" }, "Solo il testo e le foto: l'impaginazione si vede scaricando il file."), [...c.childNodes])); o.classList.add("prj-pvo");
+  }
+  return { strumenti: { h, btn, ic, finestra, chiedi, occupa, vedi }, init: (o) => { H = o; }, render, chiudi: () => { RELPAG.chiudi(); PRGARCH.chiudi(); giro++; P = null; box = null; chiudiFinestre(); }, scorda: () => { PRGARCH.scorda(); for (const k in CH) delete CH[k]; }, comeFunziona };
+})();
+/* 2.25 – Regolamenti nei Documenti interni. Stesso file in Gestionale e App Direttivo.
+   Regolamenti del Comune: si leggono. Regolamento interno: bozza → Direttivo → Assemblea → in vigore. Si scrive e si carica solo dal Gestionale (H.gest).
+   H = { gest, scrive() → true se c'è l'editor (Gestionale su PC), api(azione, dati, ms), toast, editor(reg, b64, salva, dopo), verbali(organo) → [[id, testo]] } */
+const REGOL = (function () {
+  const { h, btn, ic, finestra, chiedi, occupa, vedi } = PROGETTI.strumenti;
+  let H = {}, D = null, giro = 0;
+  const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document", TONO = { "In vigore": "ok", Approvato: "ok", Bozza: "bz", "Al Direttivo": "vo", "All'Assemblea": "vo", Superato: "su" };
+  const it = (d) => String(d || "").slice(0, 10).split("-").reverse().join("/"), oggi = () => new Date().toLocaleDateString("sv-SE"), domani = (d) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.toLocaleDateString("sv-SE"); };
+  const byte = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const b64 = (f) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => ko(new Error("Il file non si legge.")); r.readAsDataURL(f); });
+  const chip = (t) => h("span", { class: "rgl-ch " + (TONO[t] || "") }, t === "Approvato" ? "Approvato, non ancora in vigore" : t);
+  const interno = (x) => x.tipo === "interno", aperta = () => D.regolamenti.find(x => interno(x) && ["Bozza", "Al Direttivo", "All'Assemblea"].includes(x.stato)), vigente = () => D.regolamenti.find(x => interno(x) && x.stato === "In vigore");
+  const prendi = (x, n) => H.api("reg_file", n == null ? { id: x.id } : { id: x.id, n }, 180000);
+  const leggi = (x, b, n) => occupa(b, async () => { const f = await prendi(x, n); await vedi(x.titolo, byte(f.b64), f.mime); });
+  const scarica = (x, b, n) => occupa(b, async () => { const f = await prendi(x, n), a = h("a", { href: URL.createObjectURL(new Blob([byte(f.b64)], { type: f.mime })), download: f.nome }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); });
+  const leg = (t, fn, id) => btn(t, "", (e) => fn(e.currentTarget), id ? { id } : {});
+  const campo = (l, x, n) => h("label", { class: "rgl-f" }, h("b", {}, l), x, n ? h("small", {}, n) : null);
+  const voto = (v) => v ? h("p", { class: "rgl-v" }, h("b", {}, v.esito === "approvato" ? "Approvato" : "Non approvato"), " il " + it(v.data) + (v.prima ? "" : ": " + v.favorevoli + " favorevoli, " + v.contrari + " contrari, " + v.astenuti + " astenuti; " + v.presenti + " presenti su " + v.totale) + ". Verbale: " + v.verbale + ".") : null;
+
+  async function render(box) {
+    const g = ++giro; box.classList.add("prj", "rgl"); box.replaceChildren(h("h3", { class: "rgl-h" }, "Regolamenti"), h("p", { class: "rgl-n" }, "Caricamento…"));
+    try { D = await H.api("reg_elenco"); } catch (e) { if (g === giro) box.replaceChildren(h("h3", { class: "rgl-h" }, "Regolamenti"), h("p", { class: "rgl-n" }, e.message)); return; }
+    if (g === giro) disegna(box);
+  }
+  function disegna(box) {
+    const R = D.regolamenti, com = R.filter(x => !interno(x) && x.stato !== "Superato"), ap = aperta(), vg = vigente(), fut = R.filter(x => interno(x) && x.stato === "Approvato"), ve = R.filter(x => x.stato === "Superato"), rif = () => render(box), guida = D.puo.guida && H.gest;
+    box.replaceChildren(h("div", { class: "rgl-t" }, h("h3", { class: "rgl-h" }, "Regolamenti"), guida ? btn("Carica un regolamento", "pri", () => carica(rif), { id: "rgl-carica" }) : null),
+      h("h4", {}, "Regolamento interno"),
+      vg ? scheda(vg, rif, h("div", { class: "rgl-az" }, leg("Leggi", b => leggi(vg, b)), leg("Scarica", b => scarica(vg, b)), H.gest && D.puo.testo && !ap && !fut.length ? leg("Proponi una modifica", b => proponi(vg, b, rif), "rgl-proponi") : null, copiaB(vg, guida, rif), eliB(vg, rif))) : null, ...fut.map(x => scheda(x, rif, h("div", { class: "rgl-az" }, leg("Leggi", b => leggi(x, b)), leg("Scarica", b => scarica(x, b)), copiaB(x, guida, rif)))),
+      ap ? lavoro(ap, rif) : !vg && !fut.length ? h("p", { class: "rgl-n" }, guida ? "Non c'è ancora. Carica la bozza: poi la votano il Direttivo e l'Assemblea." : "Non c'è ancora un Regolamento interno approvato.") : null,
+      h("h4", {}, "Regolamenti del Comune"), h("p", { class: "rgl-n" }, "Sono atti del Comune: il Comitato li legge, non li modifica."),
+      ...(com.length ? com.map(x => scheda(x, rif, h("div", { class: "rgl-az" }, leg("Leggi", b => leggi(x, b)), leg("Scarica", b => scarica(x, b)), guida ? leg("Carica il testo aggiornato", () => carica(rif, x)) : null, eliB(x, rif)))) : [h("p", { class: "rgl-n" }, guida ? "Nessuno. Carica il Regolamento dei Comitati Territoriali." : "Nessuno.")]),
+      ve.length ? h("details", { class: "rgl-ve" }, h("summary", {}, "Testi non più in vigore (" + ve.length + ")"), ...ve.map(x => h("div", { class: "rgl-r" }, h("span", {}, x.titolo, h("small", {}, "in vigore dal " + it(x.dal) + (x.estremi ? " · " + x.estremi : ""))), leg("Leggi", b => leggi(x, b)), leg("Scarica", b => scarica(x, b))))) : null);
+    [...box.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
+  }
+  const scheda = (x, rif, az) => h("article", { class: "rgl-c", "data-reg": x.id }, h("div", { class: "rgl-ct" }, h("b", {}, x.titolo), chip(x.stato)), h("p", { class: "rgl-m" }, [x.estremi, (x.stato === "Approvato" ? "In vigore dal " : "Dal ") + it(x.dal), interno(x) && x.rev > 1 ? "revisione " + x.rev : ""].filter(Boolean).join(" · ")), interno(x) && x.assemblea ? voto(x.assemblea) : null, x.copia ? h("p", { class: "rgl-v" }, "Copia inviata all'Assessorato il " + it(x.copia.data) + (x.copia.nota ? " (" + x.copia.nota + ")" : "") + ".") : null, interno(x) && !x.copia && H.gest && D.puo.guida ? h("p", { class: "rgl-av" }, "Manca la copia all'Assessorato competente (art. 15 del Regolamento comunale).") : null, az, interno(x) ? storia(x) : null);
+  const copiaB = (x, guida, rif) => guida && !x.copia ? leg("Registra la copia inviata", () => copia(x, rif), "rgl-copia") : null;
+  const eliB = (x, rif) => H.gest && D.puo.elimina && (!interno(x) || (x.stato === "Bozza" ? !x.passati.length : x.assemblea && x.assemblea.prima)) ? h("button", { type: "button", class: "rgl-el", onclick: async e => { const b = e.currentTarget; if (await chiedi("Eliminare «" + x.titolo + "»?", "Il file resta 30 giorni nel cestino di Google Drive.", "Elimina")) occupa(b, async () => { await H.api("reg_elimina", { id: x.id }); H.toast("Eliminato."); rif(); }); } }, "Elimina") : null;
+  const storia = (x) => x.storico.length ? h("details", { class: "rgl-ve" }, h("summary", {}, "Passaggi"), h("ul", { class: "rgl-s" }, x.storico.slice().reverse().map(s => h("li", {}, s.cosa, h("small", {}, s.t + " · " + s.da)))), ...x.passati.map(p => h("div", { class: "rgl-r" }, h("span", {}, "Testo versione " + p.ver, h("small", {}, p.perche)), leg("Leggi", b => leggi(x, b, p.n)), leg("Scarica", b => scarica(x, b, p.n))))) : null;
+
+  /* modifica aperta: a che punto è e che cosa si può fare adesso */
+  function lavoro(x, rif) {
+    const P = ["Bozza", "Al Direttivo", "All'Assemblea"], k = P.indexOf(x.stato), guida = H.gest && D.puo.guida, word = x.mime === DOCX;
+    const passi = h("ol", { class: "rgl-p" }, ["Bozza", "Direttivo", "Assemblea", "In vigore"].map((t, i) => h("li", { class: i < k ? "si" : i === k ? "ora" : "", "aria-current": i === k ? "step" : null }, h("i", { "aria-hidden": "true" }, i < k ? "✓" : String(i + 1)), t)));
+    const az = h("div", { class: "rgl-az" }), agg = (...b) => az.append(...b.filter(Boolean));
+    if (!k && H.gest && D.puo.testo) {
+      if (word && H.scrive()) agg(btn("Modifica su carta intestata", "pri", e => occupa(e.currentTarget, async () => { const f = await prendi(x); await H.editor(x, f.b64, async (d) => { const r = await H.api("reg_salva", { id: x.id, ver: d.ver, b64: d.b64, carta: d.tipo }, 240000); return r.regolamento; }, rif); }), { id: "rgl-scrivi" }));
+      agg(leg(word ? "Sostituisci con un file Word" : "Carica la versione Word", b => sostituisci(x, b, rif), "rgl-sost"), guida ? btn("Porta al Direttivo", word && H.scrive() ? "" : "pri", () => presenta(x, rif), { id: "rgl-presenta" }) : null);
+    }
+    if (k > 0 && guida) agg(btn(k === 1 ? "Registra il voto del Direttivo" : "Registra il voto dell'Assemblea", "pri", () => esito(x, k === 2, rif), { id: "rgl-esito" }), leg("Riporta in bozza", () => indietro(x, rif), "rgl-bozza"));
+    agg(leg("Leggi", b => leggi(x, b)), leg("Scarica", b => scarica(x, b)), eliB(x, rif));
+    const nota = !k ? (H.gest ? D.puo.testo && word && !H.scrive() ? "Il testo si scrive dal Gestionale aperto sul computer." : D.puo.testo && !word ? "È un PDF: per modificarlo serve la versione Word." : "" : "Il testo si modifica dal Gestionale.") : k === 1 ? "Il testo è fermo in attesa del voto del Direttivo. Se approva, passa all'Assemblea." : "Il Direttivo ha approvato. Ora vota l'Assemblea, con almeno il 30% degli aderenti presenti (art. 8 del Regolamento comunale).";
+    return h("article", { class: "rgl-c ap", "data-reg": x.id }, h("div", { class: "rgl-ct" }, h("b", {}, vigente() ? "Modifica in corso" : "Nuovo Regolamento interno"), chip(x.stato)), h("p", { class: "rgl-m" }, "Revisione " + x.rev + " · testo versione " + x.ver + " · aggiornato il " + x.aggiornato + " da " + x.agg_da), passi, x.riepilogo ? h("div", { class: "rgl-ri" }, h("b", {}, "Che cosa cambia"), h("p", {}, x.riepilogo)) : null, k > 0 ? voto(x.direttivo) : null, nota ? h("p", { class: "rgl-n" }, nota) : null, az, storia(x));
+  }
+
+  /* ---------------- finestre (solo Gestionale) */
+  const data = (id, v, max) => h("input", { type: "date", id, value: v || "", max: max || null }), num = (id, v) => h("input", { type: "number", id, min: "0", step: "1", inputmode: "numeric", value: v == null ? "" : v }), txt = (id, v, ph) => h("input", { type: "text", id, maxlength: "200", value: v || "", placeholder: ph || "" });
+  const verbale = (id, organo) => { const L = (H.verbali && H.verbali(organo)) || [], i = txt(id, "", "es. verbale n. 4 del 12/01/2027"); if (!L.length) return i; i.setAttribute("list", id + "-l"); return h("span", { class: "rgl-dl" }, i, h("datalist", { id: id + "-l" }, L.map(([k, t]) => h("option", { value: k + " – " + t })))); };
+  const V = (id) => { const e = document.getElementById(id); return e ? e.value : ""; };
+  const invia = (o, b, azione, dati, fatto, rif, ms) => occupa(b, async () => { const d = await dati(); if (!d) return; await H.api(azione, d, ms || 90000); o.via(); H.toast(fatto); rif(); });
+  function carica(rif, vecchio) {
+    let tipo = vecchio ? "comunale" : "interno", gia = false; const ap = aperta(), corpo = h("div", { class: "rgl-g" }), fi = h("input", { type: "file", id: "rgl-file", accept: ".docx,.pdf,application/pdf," + DOCX });
+    const scelta = (n, L, v, fn) => h("div", { class: "rgl-sc", role: "radiogroup", "aria-label": n }, L.map(([k, t, s]) => h("label", {}, h("input", { type: "radio", name: "rgl-" + n, value: k, checked: k === v, onchange: () => fn(k) }), h("span", {}, h("b", {}, t), h("small", {}, s)))));
+    const dis = () => { const c = tipo === "comunale"; corpo.replaceChildren(...[
+      c ? campo("Titolo", txt("rgl-tit", vecchio ? vecchio.titolo : D.regolamenti.some(x => !interno(x)) ? "" : "Regolamento per l'articolazione dei Comitati Territoriali"), "Con lo stesso titolo, il testo con la data più recente prende il posto di quello prima.") : scelta("stato", [["no", "È da approvare", "Una bozza o una proposta: la votano il Direttivo e poi l'Assemblea"], ["si", "È già approvato", "L'Assemblea l'ha già votato: diventa il testo in vigore"]], gia ? "si" : "no", k => { gia = k === "si"; dis(); }),
+      c ? campo("Delibera", txt("rgl-est", "", "es. Delibera C.C. n. 7 del 6 marzo 2025")) : null, !c && gia ? campo("Approvato dall'Assemblea il", data("rgl-ass", "", oggi())) : null, !c && gia ? campo("Verbale dell'Assemblea", verbale("rgl-vb", "assemblea")) : null, c || gia ? campo("In vigore dal", data("rgl-dal")) : null,
+      !c && !gia && ap ? h("p", { class: "rgl-av" }, "C'è già una modifica aperta (" + ap.id + "): per cambiare il testo usa «Sostituisci con un file Word» nella sua scheda.") : null, !c && !gia ? campo("Che cosa cambia", h("textarea", { id: "rgl-rie", rows: "3", maxlength: "3000", placeholder: "Facoltativo adesso, serve per portarlo al Direttivo" })) : null].filter(Boolean)); };
+    const o = finestra(vecchio ? "Carica il testo aggiornato" : "Carica un regolamento", vecchio ? "" : scelta("tipo", [["interno", "Regolamento interno", "Lo scrive il Direttivo e lo approva l'Assemblea"], ["comunale", "Regolamento del Comune", "Per esempio quello dei Comitati Territoriali. Solo da leggere"]], tipo, k => { tipo = k; dis(); }), corpo, campo("File", fi, "Word (.docx) o PDF, massimo 20 MB. Per modificare il testo qui serve il Word."),
+      h("div", { class: "prj-az" }, btn("Carica", "pri", e => invia(o, e.currentTarget, "reg_carica", async () => { const f = fi.files[0]; if (!f) throw new Error("Scegli il file."); if (f.size > 20 * 1048576) throw new Error("File troppo grande: massimo 20 MB."); return { tipo, approvato: tipo === "interno" && gia, titolo: V("rgl-tit"), estremi: V("rgl-est"), dal: V("rgl-dal"), data: V("rgl-ass"), verbale: V("rgl-vb"), riepilogo: V("rgl-rie"), file: { name: f.name, b64: await b64(f) } }; }, "Regolamento caricato.", rif, 240000), { id: "rgl-ok" }), btn("Annulla", "", () => o.via())));
+    dis();
+  }
+  const proponi = async (x, b, rif) => { if (await chiedi("Proporre una modifica?", "Si apre una copia da modificare. Il testo in vigore resta valido finché la modifica non è approvata dal Direttivo e poi dall'Assemblea.", "Apri la modifica")) occupa(b, async () => { await H.api("reg_proponi", { id: x.id }, 120000); H.toast("Modifica aperta."); rif(); }); };
+  function sostituisci(x, b, rif) { const i = h("input", { type: "file", accept: ".docx," + DOCX, onchange: () => { const f = i.files[0]; if (!f) return; occupa(b, async () => { if (!/\.docx$/i.test(f.name)) throw new Error("Serve un file Word (.docx)."); if (f.size > 20 * 1048576) throw new Error("File troppo grande: massimo 20 MB."); await H.api("reg_salva", { id: x.id, ver: x.ver, nome: f.name, b64: await b64(f) }, 240000); H.toast("Testo sostituito."); rif(); }); } }); i.click(); }
+  function presenta(x, rif) {
+    const t = h("textarea", { id: "rgl-rie", rows: "5", maxlength: "3000", placeholder: "Per esempio: art. 14, il responsabile del progetto lo sceglie il Referente del Tavolo" }, x.riepilogo), o = finestra("Porta al Direttivo", campo("Che cosa cambia", t, "Lo leggono il Direttivo e l'Assemblea prima di votare."), h("p", { class: "rgl-n" }, "Da qui il testo non si modifica più, salvo riportarlo in bozza. I componenti del Direttivo ricevono un avviso. Ricorda di mettere il punto all'ordine del giorno."),
+      h("div", { class: "prj-az" }, btn("Porta al Direttivo", "pri", e => invia(o, e.currentTarget, "reg_presenta", () => ({ id: x.id, ver: x.ver, riepilogo: t.value }), "Portato al Direttivo.", rif), { id: "rgl-ok" }), btn("Annulla", "", () => o.via())));
+  }
+  function esito(x, ass, rif) {
+    const N = D.numeri || {}, no = h("div", { role: "status", class: "rgl-n" }), dal = data("rgl-dal"), gd = data("rgl-dt", "", oggi()); let si = true;
+    const regola = () => { const tot = +V("rgl-tot") || 0, pr = +V("rgl-pr") || 0; no.textContent = !tot ? "" : ass ? "Numero legale: " + Math.ceil(tot * 30 / 100) + " aderenti, il 30%." + (pr ? " Per approvare: almeno " + (Math.floor(pr / 2) + 1) + " favorevoli, la maggioranza dei presenti." : "") : "Seduta valida con almeno " + (Math.floor(tot / 2) + 1) + " componenti e un Coordinatore. Per approvare: più favorevoli che contrari."; };
+    gd.onchange = () => { if (ass && gd.value && !dal.value) dal.value = domani(gd.value); };
+    const rDal = campo("In vigore dal", dal, "Proposto il giorno dopo l'Assemblea: cambialo se il testo prevede altro."), sc = h("div", { class: "rgl-sc", role: "radiogroup", "aria-label": "Esito" }, [[true, "Approvato"], [false, "Non approvato"]].map(([k, t]) => h("label", {}, h("input", { type: "radio", name: "rgl-es", value: k ? "si" : "no", checked: k, onchange: () => { si = k; if (ass) rDal.hidden = !k; } }), h("span", {}, h("b", {}, t), h("small", {}, k ? (ass ? "Diventa il testo in vigore" : "Passa all'Assemblea") : "Il testo torna in bozza")))));
+    const o = finestra(ass ? "Voto dell'Assemblea" : "Voto del Direttivo", sc, h("div", { class: "rgl-2" }, campo("Data della seduta", gd), campo("Verbale", verbale("rgl-vb", ass ? "assemblea" : "direttivo"))), h("div", { class: "rgl-2" }, campo(ass ? "Aderenti al Comitato" : "Componenti del Direttivo", num("rgl-tot", (ass ? N.aderenti : N.direttivo) || ""), ass ? "Contati dalle adesioni in archivio: controlla il numero." : "Con diritto di voto"), campo("Presenti con diritto di voto", num("rgl-pr"))), h("div", { class: "rgl-2 tre" }, campo("Favorevoli", num("rgl-fa")), campo("Contrari", num("rgl-co", 0)), campo("Astenuti", num("rgl-as", 0))), no, ass ? rDal : "",
+      h("div", { class: "prj-az" }, btn("Registra il voto", "pri", e => invia(o, e.currentTarget, "reg_esito", () => ({ id: x.id, organo: ass ? "assemblea" : "direttivo", esito: si ? "approvato" : "respinto", data: gd.value, verbale: V("rgl-vb"), totale: V("rgl-tot"), presenti: V("rgl-pr"), favorevoli: V("rgl-fa"), contrari: V("rgl-co"), astenuti: V("rgl-as"), dal: dal.value }), "Voto registrato.", rif), { id: "rgl-ok" }), btn("Annulla", "", () => o.via())));
+    o.addEventListener("input", regola); regola();
+  }
+  function indietro(x, rif) { const t = txt("rgl-mo", "", "es. il Direttivo chiede di riscrivere l'art. 9"), o = finestra("Riportare in bozza?", h("p", {}, "Il testo torna modificabile. Dopo le correzioni serve di nuovo il voto del Direttivo e poi quello dell'Assemblea. La versione attuale resta tra i passaggi."), campo("Perché", t), h("div", { class: "prj-az" }, btn("Riporta in bozza", "pri", e => invia(o, e.currentTarget, "reg_bozza", () => ({ id: x.id, motivo: t.value }), "Il testo è di nuovo in bozza.", rif), { id: "rgl-ok" }), btn("Annulla", "", () => o.via()))); }
+  function copia(x, rif) { const d = data("rgl-dt", oggi(), oggi()), t = txt("rgl-no", "", "es. PEC del 20/01/2027, protocollo 1234"), o = finestra("Copia all'Assessorato", h("p", {}, "Una copia del Regolamento interno approvato va all'Assessorato competente (art. 15 del Regolamento comunale). Qui registri l'invio già fatto: il Gestionale non spedisce niente."), campo("Inviata il", d), campo("Riferimento", t, "Facoltativo"), h("div", { class: "prj-az" }, btn("Registra", "pri", e => invia(o, e.currentTarget, "reg_copia", () => ({ id: x.id, data: d.value, nota: t.value }), "Invio registrato.", rif), { id: "rgl-ok" }), btn("Annulla", "", () => o.via()))); }
+  return { init: (o) => { H = o; }, render };
 })();
 </script><script>/* 2.21 – Messaggi dai cittadini nel Gestionale: le stesse conversazioni dell'App Direttivo (azioni msg_citt_*).
    Ognuno vede solo i messaggi indirizzati a sé: lo decide l'archivio. */
@@ -8951,7 +9059,7 @@ function creaDocumenti(G) {
         el("td", {}, el("div", { class: "tes-az" }, web() ? el("button", { type: "button", class: "btn small primary", onclick: () => apriDoc(d) }, D.puoi ? "Apri e modifica" : "Apri") : null, el("button", { type: "button", class: "btn small", onclick: () => giu(d) }, "Scarica"),
           D.puoi ? el("button", { type: "button", class: "btn small", onclick: () => rinomina(d) }, "Rinomina") : null, D.elimina ? el("button", { type: "button", class: "link small", onclick: () => elimina(d) }, "Elimina") : null)))))))); };
     righe();
-    box.append(el("p", { class: "hint" }, "Ogni documento ha sempre la carta intestata del Comitato: se manca, il Gestionale la aggiunge all'apertura e al salvataggio. Per le lettere con numero di protocollo e firma dei Coordinatori usa «Comunicazioni ufficiali». Editor: WordCraft (licenza MIT/Apache-2.0)."));
+    box.append(el("p", { class: "hint" }, "Il Regolamento interno si modifica da «Documenti interni». Ogni documento ha sempre la carta intestata del Comitato: se manca, il Gestionale la aggiunge all'apertura e al salvataggio. Per le lettere con numero di protocollo e firma dei Coordinatori usa «Comunicazioni ufficiali». Editor: WordCraft (licenza MIT/Apache-2.0)."));
   }
   async function giu(d) { try { toast("Scarico «" + d.nome + "»…"); const r = await api("doc_apri", { id: d.id }, 180000); scarica(d.nome + ".docx", b64B(r.b64)); } catch (e) { toast(e.message, "warn"); } }
   async function rinomina(d) { const n = prompt("Nome del documento:", d.nome); if (!n || n.trim() === d.nome) return; try { await api("doc_rinomina", { id: d.id, nome: n }); toast("Documento rinominato.", "ok"); ricarica(); } catch (e) { toast(e.message, "warn"); } }
@@ -8988,11 +9096,11 @@ function creaDocumenti(G) {
 
   /* ================= editor a tutta pagina */
   function editor(doc, bytes, aggiunta, daSalvare) {
-    if (ED) return; const puoi = D ? D.puoi : false;
+    if (ED) return; const puoi = doc.esterno || (D ? D.puoi : false);
     const st = el("span", { class: "dcw-st", role: "status" }, "Avvio dell'editor…"), sal = el("button", { type: "button", class: "btn primary", id: "dcw-salva", disabled: true, onclick: () => chiediSalva() }, "Salva nell'archivio");
-    const nome = el("input", { type: "text", class: "dcw-nome", id: "dcw-nome", value: doc.nome, maxlength: "120", "aria-label": "Nome del documento", readonly: !puoi, oninput: () => segna() });
+    const nome = el("input", { type: "text", class: "dcw-nome", id: "dcw-nome", value: doc.nome, maxlength: "120", "aria-label": "Nome del documento", readonly: !puoi || !!doc.esterno, oninput: () => segna() });
     const fr = el("iframe", { class: "dcw-f", id: "dcw-f", title: "WordCraft, editor del documento", src: "wordcraft/index.html?host=parent&author=" + encodeURIComponent(S.settings.operatore?.nome || ""), allow: "clipboard-read; clipboard-write; fullscreen" });
-    const o = el("div", { class: "dcw-ed", role: "dialog", "aria-modal": "true", "aria-label": "Documento " + doc.nome }, el("div", { class: "dcw-b" }, el("button", { type: "button", class: "btn", id: "dcw-chiudi", onclick: () => chiudi() }, "← Documenti"), nome,
+    const o = el("div", { class: "dcw-ed", role: "dialog", "aria-modal": "true", "aria-label": "Documento " + doc.nome }, el("div", { class: "dcw-b" }, el("button", { type: "button", class: "btn", id: "dcw-chiudi", onclick: () => chiudi() }, doc.esterno ? "← Regolamenti" : "← Documenti"), nome,
       el("span", { class: "dcw-ci", title: "Intestazione e piè di pagina del Comitato" }, "✓ Carta intestata"), st, el("span", { style: "flex:1" }), puoi ? null : el("span", { class: "dcw-st" }, "Sola lettura"), el("button", { type: "button", class: "btn", id: "dcw-giu", disabled: true, onclick: () => scarica(nomeFile(), ED.bytes) }, "Scarica .docx"), puoi ? sal : null), fr);
     ED = { o, fr, doc, bytes, daSalvare, sporco: false, salvando: false, chiudere: false, pronto: false }; document.body.append(o); document.body.classList.add("dcw-on");
     const nomeFile = () => (nome.value.trim() || "Documento") + ".docx";
@@ -9021,13 +9129,13 @@ function creaDocumenti(G) {
     async function salva(b) {
       ED.attesa = false; ED.salvando = true; sal.disabled = true; st.classList.remove("ko"); st.textContent = "Salvataggio nell'archivio…"; const me = ED;
       try {
-        const c = await CARTAINT.applica(b, doc.tipo), r = await api("doc_salva", { id: doc.id, tipo: doc.tipo, ver: doc.ver, nome: nome.value.trim() || doc.nome, b64: UI.bytesToB64(c.bytes) }, 240000);
+        const c = await CARTAINT.applica(b, doc.tipo), dati = { id: doc.id, tipo: doc.tipo, ver: doc.ver, nome: nome.value.trim() || doc.nome, b64: UI.bytesToB64(c.bytes) }, r = await (doc.salva ? doc.salva(dati) : api("doc_salva", dati, 240000));
         Object.assign(doc, r.documento); if (ED !== me) return; ED.bytes = c.bytes; ED.daSalvare = false; ED.salvato = true;
         if (c.aggiunta) { toast("Ho rimesso la carta intestata che era stata tolta.", "ok"); apriIn(c.bytes); ED.sporco = false; }
         ED.salvando = false; segna(); toast("Salvato nell'archivio: " + doc.id + ".", "ok"); if (ED.chiudere) fine();
       } catch (e) { if (ED !== me) return; ED.salvando = false; ED.chiudere = false; sal.disabled = false; ED.bytes = b; ED.daSalvare = true; st.textContent = "Non salvato: " + e.message; st.classList.add("ko"); toast(e.message, "warn"); }
     }
-    function fine() { window.removeEventListener("message", ED.msg); window.removeEventListener("beforeunload", ED.via); clearTimeout(ED.t); const s = ED.salvato; o.remove(); document.body.classList.remove("dcw-on"); ED = null; if (s) ricarica(); }
+    function fine() { window.removeEventListener("message", ED.msg); window.removeEventListener("beforeunload", ED.via); clearTimeout(ED.t); const s = ED.salvato; o.remove(); document.body.classList.remove("dcw-on"); ED = null; if (s) (doc.dopo || ricarica)(); }
     function chiudi() {
       if (ED.salvando || ED.attesa) { ED.chiudere = true; st.textContent = "Salvo e poi chiudo…"; return; }
       if (!puoi || !(ED.sporco || ED.daSalvare || nome.value.trim() !== doc.nome) || ED.st.textContent.startsWith("L'editor non")) return fine();
@@ -9056,10 +9164,16 @@ function creaDocumenti(G) {
     } catch (e) { throw new Error("PDF non creato: " + e.message + ". Aprilo in Word, salvalo in PDF e usa «+ Documento»."); }
     finally { fr.remove(); w.remove(); }
   }
-  return { render, aperto: () => !!ED, puoPdf, pdf };
+  /* 2.25 regolamento interno: stesso editor, ma si salva tra i regolamenti */
+  async function esterno(x, b64, salvaIn, dopo) {
+    if (ED) return; const w = attesa("Apro «" + x.titolo + "»…"); let c, tipo = x.carta;
+    try { await modelli(); const b = b64B(b64); if (!tipo) { w.remove(); tipo = await chiediTipo(x.titolo); if (!tipo) return; } c = await CARTAINT.applica(b, tipo); } finally { w.remove(); }
+    editor({ nome: x.titolo, tipo, ver: x.ver, esterno: true, dopo, salva: async (d) => { const r = await salvaIn(d); return { documento: { id: r.id, ver: r.ver } }; } }, c.bytes, c.aggiunta, false);
+  }
+  return { render, aperto: () => !!ED, puoPdf, pdf, esterno };
 }
 </script>
-<script>window.APP_VER = "2.24.4";</script>
+<script>window.APP_VER = "2.25.0";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -9394,12 +9508,13 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   function apriMsg(id) { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; cur = null; MSG.apri(id); S.view = "messaggi"; S.lastTab = "messaggi"; renderHome(); window.scrollTo(0, 0); }
   /* 2.19 una notifica di un progetto apre la sua pagina nel Tavolo */
   async function apriPrg(id) { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; if (await TAV.apriProgetto(id)) { cur = null; S.view = "tavoli"; S.lastTab = "tavoli"; renderHome(); window.scrollTo(0, 0); } else openRecord(id); }
+  function apriReg() { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; cur = null; S.view = "interni"; S.lastTab = "interni"; renderHome(); window.scrollTo(0, 0); }
   function openNotifiche() {
     const close = () => sh.remove(), prima = S.notifSeen || "";
     const list = el("div", { class: "nt-list" });
     const its = S.notifiche || [];
     if (!its.length) list.append(el("p", { class: "muted" }, connected() ? "Nessuna novità per ora." : "Collegati all'archivio per ricevere le novità."));
-    its.forEach(n => list.append(el("button", { type: "button", class: "nt-row" + (n.t > prima ? " new" : ""), onclick: () => { close(); if (n.tipo === "cittadino") apriMsg(n.id); else if (n.tipo === "progetto") apriPrg(n.id); else if (n.id && (S.items.some(i => i.id === n.id))) openRecord(n.id); } },
+    its.forEach(n => list.append(el("button", { type: "button", class: "nt-row" + (n.t > prima ? " new" : ""), onclick: () => { close(); if (n.tipo === "cittadino") apriMsg(n.id); else if (n.tipo === "progetto") apriPrg(n.id); else if (n.tipo === "regolamento") apriReg(); else if (n.id && (S.items.some(i => i.id === n.id))) openRecord(n.id); } },
       el("span", { class: "nt-ic" }, NIC[n.tipo] || "🔔"), el("span", { class: "nt-b" }, el("span", { class: "nt-t" }, n.testo), el("span", { class: "muted small" }, quandoBreve(n.t) + (n.id ? " · " + n.id : ""))))));
     const sh = el("div", { class: "sheet-bg", onclick: e => { if (e.target === sh) close(); } }, el("div", { class: "sheet msheet wide-sheet", role: "dialog", "aria-label": "Notifiche" },
       el("div", { class: "msheet-h" }, el("b", {}, "🔔 Notifiche"), el("button", { type: "button", class: "mic-btn", "aria-label": "Chiudi", onclick: close }, ic("close"))),
@@ -10062,7 +10177,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
     sideNav();
     const PH = { cittadini: ["Pratiche dei cittadini", "Segnalazioni, proposte, rifiuti, adesioni e Albo volontari ricevuti dall'app dei cittadini, dal link pubblico e dai punti di ascolto."],
       direttivo: ["Consiglio Direttivo", "Comunicazioni ufficiali, comunicazioni dei Coordinatori al Direttivo, riunioni, componenti e referenti di zona."],
-      interni: ["Documenti interni", "Verbali dell'Assemblea e del Direttivo, resoconti dei Tavoli tematici, schede progetto e patti di collaborazione."],
+      interni: ["Documenti interni", "Regolamenti, verbali dell'Assemblea e del Direttivo, resoconti dei Tavoli tematici, schede progetto e patti di collaborazione."],
       mappa: ["Mappa", "Pratiche con il punto indicato sulla mappa."],
       avvisi: ["Avvisi ai cittadini", "Avvisi del Comitato che compaiono nella pagina «Avvisi» dell'App Cittadino."],
       eventi: ["Eventi e criticità", ""],
@@ -10500,7 +10615,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
       el("button", { type: "button", class: "btn primary", onclick: () => { S.view = "eventi"; S.lastTab = "eventi"; renderHome(); } }, "Apri il cruscotto evento", svgI("freccia", 16))) : null;
     return el("aside", { class: "rcol", "aria-label": "Avvisi" }, evBox, ev ? null : bannerSportello(),
       el("section", { class: "rbox" }, el("h3", {}, "Avvisi"),
-        ns.length ? ns.map(n => { const [a, c] = icn(n.tipo); return el("button", { type: "button", class: "avv", onclick: () => n.tipo === "cittadino" ? apriMsg(n.id) : n.tipo === "progetto" ? apriPrg(n.id) : n.id ? openRecord(n.id) : openNotifiche() }, el("span", { class: "avv-i " + c }, svgI(a, 16)), el("span", { class: "avv-b" }, el("span", {}, n.testo || ""), el("small", {}, [n.id, n.quando].filter(Boolean).join(" · ")))); })
+        ns.length ? ns.map(n => { const [a, c] = icn(n.tipo); return el("button", { type: "button", class: "avv", onclick: () => n.tipo === "cittadino" ? apriMsg(n.id) : n.tipo === "progetto" ? apriPrg(n.id) : n.tipo === "regolamento" ? apriReg() : n.id ? openRecord(n.id) : openNotifiche() }, el("span", { class: "avv-i " + c }, svgI(a, 16)), el("span", { class: "avv-b" }, el("span", {}, n.testo || ""), el("small", {}, [n.id, n.quando].filter(Boolean).join(" · ")))); })
           : el("p", { class: "hint" }, "Nessun avviso recente."),
         ns.length ? el("button", { type: "button", class: "btn small", onclick: () => openNotifiche() }, "Tutti gli avvisi") : null),
       privBox());
@@ -10657,7 +10772,10 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   const isEnte = () => !!permessi()?.ente;
   const statiOf = (F) => STATI[F.stati || F.group];
 
+  /* 2.25 regolamenti: in cima ai Documenti interni */
+  function regolamenti(main) { if (!connected()) return; const b = el("section", { id: "regolamenti" }); main.append(b); REGOL.render(b); }
   async function renderInterni(main) {
+    regolamenti(main);
     const ok = ORDER.interno.filter(puoInterno);
     main.append(el("div", { class: "new-docs" }, ORDER.interno.map(k => puoInterno(k)
       ? el("button", { class: "btn primary", onclick: () => openNew(k) }, "+ " + FORMS[k].name)
@@ -11514,7 +11632,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         voce("nuova", "piu", "Nuova pratica", "Anche da modulo cartaceo", () => mNuova()), pieno ? voce("carta", "pen", "Moduli vuoti", "Da stampare e compilare a penna", () => fogliVuoti()) : null]),
       pieno ? gruppo("Consiglio Direttivo", [voce("uff", "send", "Comunicazioni ufficiali", "Lettere, firme e PEC", vai("direttivo", "uff"), nUsc), voce("mdir", "megafono", "Al Direttivo", "Messaggi dei Coordinatori", vai("direttivo", "mdir")),
         voce("riunioni", "firma", "Riunioni", "Convocazioni e presenze", vai("direttivo", "riunioni")), voce("componenti", MARCHIO.logoDirettivo || "persone", "Componenti e zone", "Referenti di zona e incarichi", vai("direttivo", "componenti")),
-        voce("tavoli", MARCHIO.logoTavoli || "persone", "Tavoli tematici", "Progetti, riunioni, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Verbali, resoconti, schede, patti", vai("interni"), nInt)]) : null,
+        voce("tavoli", MARCHIO.logoTavoli || "persone", "Tavoli tematici", "Progetti, riunioni, resoconti", vai("tavoli")), voce("appunti", "nota", "Appunti", "Personali e del Direttivo", () => { S.appId = null; vai("appunti")(); }), voce("interni", "file", "Documenti interni", "Regolamenti, verbali, schede, patti", vai("interni"), nInt)]) : null,
       gruppo("Cittadini e territorio", [pieno ? voce("messaggi", "mail", "Messaggi dai cittadini", "Scritti a te dall'App Cittadino", vai("messaggi"), MSG ? MSG.nuovi() : 0) : null, pieno ? voce("avvisi", "megafono", "Avvisi ai cittadini", "Pagina «Avvisi» dell'App Cittadino", vai("avvisi")) : null, voce("volontari", "cuore", "Attività dei volontari", "Riepilogo, referenti e risposte", vai("volontari")), voce("eventi", "allerta", "Eventi e criticità", "Allerta, presidio, esercitazioni", vai("eventi"), nEv),
         pieno ? voce("tessere", "tessera", "Aderenti, Albo e Direttivo", "Elenchi e tessere", vai("tessere")) : null]),
       gruppo("Il mio profilo", [pieno ? voce("mia", "tessera", "La mia tessera", "QR per farti riconoscere", () => TES && TES.mia()) : null, voce("set", "impostazioni", "Impostazioni", "Archivio, chiave, conservazione", () => renderSettings()),
@@ -11586,6 +11704,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   async function mInterni(main) {
     const f = S.filters;
     main.append(el("div", { class: "mtitle" }, el("h2", {}, "Documenti interni"), el("span", {}, "Verbali dell'Assemblea e del Direttivo, resoconti e schede progetto")));
+    regolamenti(main);
     main.append(el("div", { class: "mlab" }, "Crea nuovo"), el("div", { class: "mrows" }, ORDER.interno.map(k => puoInterno(k)
       ? el("button", { type: "button", class: "mrow", onclick: () => openNew(k) }, el("span", { class: "mrow-ic" }, ic("add")), el("span", { class: "mrow-t" }, FORMS[k].name), ic("chevron_right"))
       : el("div", { class: "mrow off" }, el("span", { class: "mrow-ic" }, ic("lock")), el("span", { class: "mrow-t" }, FORMS[k].name, el("small", {}, "Solo Coordinatori o autorizzati")))),
@@ -11791,6 +11910,8 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   MSG = creaMessaggi({ el, toast, api, svgI, S, connected, conta: () => { sideNav(); if (isM()) mChrome(); }, segnala: () => openNew("segnalazione", "Direttivo") });
   TAV = creaTavoli({ apriAppunto: (id) => { S.appId = id; S.view = "appunti"; S.lastTab = "appunti"; renderHome(); window.scrollTo(0, 0); }, relazioneModelli: async () => { await modelliDocumenti(); return { modello: CARTAINT.relazione(), font: LETTERA_DOCX, img: LETTERA_IMG, marchio: MARCHIO }; }, el, toast, api, apiC, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), attSeduta, ic });
   TES = creaTessere({ el, toast, api, apiC, vaiComponenti: () => { S.dirTab = "componenti"; S.view = "direttivo"; S.lastTab = "direttivo"; renderHome(); }, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), stampaVuoto: (t) => stampaVuoto(t), ic, CREST: LOGO_CREST });
+  REGOL.init({ gest: true, scrive: () => DOCW.puoPdf(), api: (a, x, ms) => api(a, x, ms || 60000), toast: (t) => toast(t, "ok"), editor: (x, b, salva, dopo) => DOCW.esterno(x, b, salva, dopo),
+    verbali: (o) => S.items.filter(i => i.type === (o === "assemblea" ? "verbale_assemblea" : "verbale_direttivo")).map(i => [i.id, i.oggetto || ""]) });
   DOCW = creaDocumenti({ el, toast, api, apiC, isM, svgI, S, connected, modelli: modelliDocumenti });
   APPUNTI.init({ call: api, toast, puoInoltrare: () => ["coordinatore", "segretario"].includes(livello()) || isCoord(), inoltrato: () => svuotaMC(), fissa: (id) => { S.appId = id; },
     vai: (id) => { S.appId = id; S.view = "appunti"; S.lastTab = "appunti"; renderHome(); window.scrollTo(0, 0); } });

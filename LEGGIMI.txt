@@ -20,6 +20,10 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.24.2
+- Pagina di accesso: logo bianco direttamente sul bordeaux.
+- Icone rifatte. Se nel sito c'è la cartella facoltativa «comitato», icone e pagina di accesso mostrano il logo del Comitato.
+
 NOVITÀ 2.24 (serve l'archivio Code.gs 2.24)
 - Archivio del progetto: Coordinatori, Referente o vice del Tavolo collegano a un progetto cartelle o file di Google Drive con il link.
   I componenti del Tavolo aprono «Archivio del progetto» e sfogliano cartelle, foto, PDF e documenti dall'app, senza account Google.

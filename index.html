@@ -10,8 +10,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Gestionale">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<script>
+/* icone con il logo del Comitato: solo se nel sito c'è la cartella facoltativa «comitato»; altrimenti restano quelle neutre */
+(function () {
+  var K = "icone_gest", D = "comitato/", nota = false; try { nota = localStorage.getItem(K) === "1"; } catch (e) { }
+  function metti() { var h = document.head, c = function (s) { return h.querySelectorAll(s); };
+    c('link[rel="manifest"]').forEach(function (l) { l.href = D + "manifest.webmanifest"; });
+    c('link[rel="apple-touch-icon"]').forEach(function (l) { l.href = D + "apple-touch-icon.png"; });
+    c('link[rel="icon"]').forEach(function (l) { l.href = D + (l.getAttribute("sizes") === "48x48" ? "favicon-48.png" : "icona-192.png"); });
+    window.LOGO_COMITATO = D + "logo.png"; }
+  if (nota) metti();
+  if (location.protocol === "file:") return;
+  window.LOGO_COMITATO_PRONTO = fetch(D + "manifest.webmanifest", { cache: "no-cache" }).then(function (r) {
+    if (r.ok) { if (!nota) metti(); try { localStorage.setItem(K, "1"); } catch (e) { } return D + "logo.png"; }
+    if (r.status === 404 && nota) { try { localStorage.removeItem(K); } catch (e) { } } return ""; }).catch(function () { return nota ? D + "logo.png" : ""; });
+})();
+</script>
 <script>window.APP_PWA = true;</script>
 
 <style>/* required styles */
@@ -2016,10 +2033,12 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 
 /* 2.11.6 logo dell'app sulla pagina di accesso (tela protetta) e loghi non selezionabili né trascinabili */
 .pga-logoapp{display:block;width:max-content}.pga-logoapp .logo-prot{display:none}
-.pga-logoapp.on{background:#fff;border-radius:24px;padding:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}.pga-logoapp.on .logo-prot{display:block}.pga-logoapp.on .pga-neutro{display:none}
+.pga-logoapp.on{background:#fff;border-radius:24px;padding:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}.pga-logoapp.on .logo-prot{display:block}.pga-logoapp:not(.bi) .logo-prot{width:220px!important;height:220px!important}.pga-logoapp.on .pga-neutro{display:none}
 .logo-prot{display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 #slogo,#logo,#foot-logo,#mlogo,.welcome-logo,.int-tav img,.tes-h img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:none}
-@media (max-width:760px){.pga-logoapp{padding:10px;border-radius:18px}.pga-logoapp .logo-prot{width:150px!important;height:150px!important}}
+.pga-logoapp.on.bi{background:none;padding:0;box-shadow:none;border-radius:0;margin:-20px 0 -14px -31px}.pga-logoapp.bi .logo-prot{width:250px!important;height:250px!important}
+@media (max-width:760px){.pga-logoapp.bi .logo-prot{width:180px!important;height:180px!important}.pga-logoapp.on.bi{margin:-12px 0 -8px -22px}}
+@media (max-width:760px){.pga-logoapp:not(.bi){padding:10px;border-radius:18px}.pga-logoapp:not(.bi) .logo-prot{width:150px!important;height:150px!important}}
 /* 2.12 risposte dei volontari sotto l'avviso */
 .avv-risp{display:flex;flex-direction:column;gap:6px;background:#f3faf5;border:1px solid #cde9d6;border-radius:10px;padding:10px 12px;margin:6px 0}
 .avv-risp-n{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
@@ -9032,7 +9051,7 @@ function creaDocumenti(G) {
   return { render, aperto: () => !!ED, puoPdf, pdf };
 }
 </script>
-<script>window.APP_VER = "2.24.0";</script>
+<script>window.APP_VER = "2.24.2";</script>
 <script>/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */
@@ -9079,7 +9098,7 @@ creaAccesso.logoProtetto = (src, w, h) => {
 /* chiede all'archivio solo il logo dell'app (nessuna chiave) e lo conserva sul dispositivo per gli accessi successivi */
 creaAccesso.caricaLogo = async (api, app, chiave) => {
   if (!/^https:\/\/\S+\/exec$|^http:\/\/localhost[:\/]\S*\/exec$/.test(String(api || "").trim())) return null;
-  try { const r = await fetch(api.trim() + "?logo=" + app, { cache: "no-store" }); const j = await r.json(); if (j && j.logo) { try { localStorage.setItem(chiave, j.logo); } catch (e) { } return j.logo; } } catch (e) { }
+  try { const r = await fetch(api.trim() + "?logo=" + app, { cache: "no-store" }); const j = await r.json(); if (j && j.logo) { try { localStorage.setItem(chiave, j.logo); if (j.bianco) localStorage.setItem(chiave + "_b", j.bianco); else localStorage.removeItem(chiave + "_b"); } catch (e) { } return { logo: j.logo, bianco: j.bianco || "" }; } } catch (e) { }
   return null;
 };
 </script>
@@ -9438,13 +9457,14 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
         await DB.set("settings", S.settings); box.chiudi(); EVT.reset(); renderHome(); toast("Lavori solo su questo dispositivo. Per collegarti all'archivio vai in Impostazioni.", "ok");
       } }, "Lavora solo su questo dispositivo, senza archivio"));
     /* 2.11.6 logo «App Gestionale»: dall'archivio (anche prima di entrare), disegnato su tela e protetto */
-    const LK = "gest_logo_acc", lg0 = MARCHIO.logoAppGestionale || (() => { try { return localStorage.getItem(LK); } catch (e) { return null; } })();
-    const tela = creaAccesso.logoProtetto(lg0, 220, 220), neutro = el("span", { class: "pga-neutro", "aria-hidden": "true" }), cornice = el("div", { class: "pga-logoapp" + (lg0 ? " on" : "") }, tela, neutro);
+    const LK = "gest_logo_acc", lgB = MARCHIO.logoAppGestionaleBianco || (!MARCHIO.logoAppGestionale && (() => { try { return localStorage.getItem(LK + "_b"); } catch (e) { return null; } })()) || "", lg0 = lgB || MARCHIO.logoAppGestionale || (() => { try { return localStorage.getItem(LK); } catch (e) { return null; } })();
+    const tela = creaAccesso.logoProtetto(lg0, 250, 250), neutro = el("span", { class: "pga-neutro", "aria-hidden": "true" }), cornice = el("div", { class: "pga-logoapp" + (lg0 ? " on" : "") + (lgB ? " bi" : "") }, tela, neutro);
     neutro.innerHTML = '<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>';
-    const prendiLogo = async () => { const du = await creaAccesso.caricaLogo(apiIn.value, "gestionale", LK); if (du) { tela.disegna(du); cornice.classList.add("on"); } };
+    const prendiLogo = async () => { const du = await creaAccesso.caricaLogo(apiIn.value, "gestionale", LK); if (du) { tela.disegna(du.bianco || du.logo); cornice.classList.add("on"); cornice.classList.toggle("bi", !!du.bianco); } };
     apiIn.addEventListener("change", prendiLogo); apiIn.addEventListener("blur", prendiLogo);
     { const h = location.hash.match(/^#collega\??(.*)$/); if (h) { const q = new URLSearchParams(h[1]); if (q.get("a")) apiIn.value = q.get("a"); history.replaceState(null, "", location.pathname + location.search); } }
     if (apiIn.value) prendiLogo();
+    if (!lg0 && window.LOGO_COMITATO_PRONTO) window.LOGO_COMITATO_PRONTO.then(u => { if (!u || cornice.classList.contains("on")) return; const w = u.replace("logo.png", "logo-bianco.png"), im = new Image(), usa = (x, b) => { if (cornice.classList.contains("on")) return; tela.disegna(x); cornice.classList.add("on"); cornice.classList.toggle("bi", b); }; im.onload = () => usa(w, true); im.onerror = () => usa(u, false); im.src = w; });
     box = creaAccesso({ el, logo: null, logoEl: cornice, etichetta: null, titolo: "Gestionale del Comitato",
       intro: "Accesso riservato al Direttivo e ai referenti autorizzati" + (marchioPresente() ? " del " + MARCHIO.nomeEsteso : " del Comitato") + ". Serve la chiave personale che ti hanno dato i Coordinatori.",
       punti: ["Pratiche dei cittadini: segnalazioni, proposte, rifiuti, adesioni e Albo volontari", "Avvisi ai cittadini, documenti interni e comunicazioni del Direttivo", "Modalità criticità: eventi, esercitazioni e rapporti con l'ente"],

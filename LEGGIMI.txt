@@ -20,6 +20,10 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.25.1 (serve l'archivio Code.gs 2.25.1)
+- Tavoli tematici: i componenti comprendono i partecipanti esterni, con ente e stato della tessera. Si cercano nel registro, si registrano dalla scheda del Tavolo
+  e si spostano da un Tavolo all'altro con «Cambia i Tavoli» (Aderenti, Albo e Direttivo › Partecipanti esterni).
+
 NOVITÀ 2.25 (serve l'archivio Code.gs 2.25)
 - Regolamenti in «Documenti interni»: quelli del Comune si leggono; il Regolamento interno si carica e si modifica solo dal Gestionale,
   anche su carta intestata. Ogni modifica passa dal voto del Direttivo e poi da quello dell'Assemblea.

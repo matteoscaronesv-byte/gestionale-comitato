@@ -802,7 +802,7 @@ button.tv-row{cursor:pointer}button.tv-row:hover{background:#f9fafb}
 .cons-av{width:42px;height:42px;border-radius:50%;background:#254edb;color:#fff;display:grid;place-items:center;font:700 14px "Inter",sans-serif}.cons-av.co{background:var(--acc)}
 .cons-k{display:flex;flex-direction:column;gap:4px;font-size:13.5px}.cons-k>span{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}.cons-k p{margin:0}.cons-k em{color:#9ca3af}
 .cons-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}.cons-chips .chipx{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}.cons-k{min-width:0}.cons-c{min-width:0;overflow:hidden}.cons-c .btn{align-self:flex-start}
-.tv-mem{display:flex;flex-direction:column;gap:6px}
+.tv-mem{display:flex;flex-direction:column;gap:6px}.tv-h4{margin:14px 0 8px;font-size:13px;font-weight:700}#tv-esterni .tv-mem-r{flex-wrap:wrap}#tv-esterni .tv-mem-n{min-width:140px}
 .tv-mem-r,.tv-ris-r{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}
 .tv-ris-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer}.tv-ris-r:hover{border-color:var(--acc)}.tv-ris-r:disabled{opacity:.6;cursor:default}
 .tv-mem-n{flex:1;display:flex;flex-direction:column;min-width:0}.tv-mem-n small{color:var(--mute);font-size:12px}.tv-mem-ru{color:var(--mute);font-size:12px}
@@ -6236,8 +6236,16 @@ function creaTessere(G) {
         (x.allegati || []).length ? el("div", {}, ...x.allegati.map((a, i) => el("button", { type: "button", class: "link small", onclick: () => vediFoglio(a) }, "Foglio firmato" + (x.allegati.length > 1 ? " " + (i + 1) : "")))) : null),
       (x.tavoli || []).map(nomeTav).join(", ") || "Nessuna preferenza", x.tessera ? cellaTessera(x.tessera) : "",
       !D.puoi ? null : el("div", { class: "tes-az" }, at ? el("button", { type: "button", class: "btn small primary", "data-est": x.id, onclick: () => decidiEst(x) }, "Esamina la richiesta") : null,
-        x.tessera && x.tessera.stato === "Attiva" ? [el("button", { type: "button", class: "btn small", onclick: () => invia(x.tessera, x.email) }, svgI("mail", 15), x.tessera.inviata ? "Invia di nuovo" : "Invia il codice"), el("button", { type: "button", class: "btn small", onclick: () => mostra(x.tessera) }, "Vedi"), el("button", { type: "button", class: "link small", onclick: () => revoca(x.tessera) }, "Revoca")]
+        x.tessera && x.tessera.stato === "Attiva" ? [el("button", { type: "button", class: "btn small", onclick: () => invia(x.tessera, x.email) }, svgI("mail", 15), x.tessera.inviata ? "Invia di nuovo" : "Invia il codice"), el("button", { type: "button", class: "btn small", onclick: () => mostra(x.tessera) }, "Vedi"), el("button", { type: "button", class: "btn small", "data-est-tav": x.id, onclick: () => cambiaTavoli(x) }, "Cambia i Tavoli"), el("button", { type: "button", class: "link small", onclick: () => revoca(x.tessera) }, "Revoca")]
           : x.stato === "Accettata" && !x.tessera ? el("button", { type: "button", class: "btn small", onclick: () => rilascia("esterno", x.id, x) }, "Rilascia di nuovo la tessera") : null)];
+  }
+  async function cambiaTavoli(x) {
+    let T = []; try { T = (await apiC("tavoli_list")).tavoli.filter(t => t.stato !== "Chiuso"); } catch (e) { toast(e.message, "warn"); return; }
+    const ck = T.map(t => el("label", { class: "opt single" }, el("input", { type: "checkbox", value: t.id, checked: (x.tavoli || []).includes(t.id) ? "checked" : null }), " " + t.nome + (t.referente ? " (Referente " + t.referente + ")" : "")));
+    const f = foglio("Tavoli di " + x.nome, el("p", { class: "hint" }, "Entra nei Tavoli scelti ed esce dagli altri. Il Referente e i componenti lo vedono subito nell'elenco del Tavolo."), el("div", { class: "field" }, ...ck),
+      el("div", { class: "inrow" }, el("button", { type: "button", class: "btn primary", id: "est-tav-ok", onclick: async (e) => { const b = e.currentTarget, N = ck.map(l => l.querySelector("input")).filter(i => i.checked).map(i => i.value);
+        if (!N.length) { toast("Scegli almeno un Tavolo. Per toglierlo da tutti revoca la tessera.", "warn"); return; } b.disabled = true;
+        try { await api("esterno_tavoli", { id: x.id, tavoli: N }); f.close(); toast("Tavoli aggiornati.", "ok"); ricarica(); } catch (y) { b.disabled = false; toast(y.message, "warn"); } } }, "Salva"), el("button", { type: "button", class: "btn", onclick: () => f.close() }, "Annulla")));
   }
   /* ---------------- 2.14 aggiungere persone: da zero o riprendendo i dati da un altro elenco ---------------- */
   const AGG = { aderenti: "Aggiungi un aderente", albo: "Aggiungi un volontario", esterni: "Aggiungi un partecipante esterno" };
@@ -6290,9 +6298,9 @@ function creaTessere(G) {
       const r0 = { nome: g("nome"), cognome: g("cognome"), email: g("email"), telefono: g("telefono"), ente: g("ente"), qualifica: g("qualifica"), motivo: mot.value.trim(), tavoli: tav, consenso: true };
       const b = e.currentTarget; b.disabled = true; b.textContent = "Salvataggio…";
       try {
-        const r = coord ? await api("esterno_nuovo", { richiesta: r0, accetta: subito, rif, atts: A, token }, 180000) : await api("create", { payload: { type: "esterno", values: r0, atts: A, token }, origine: CARTACEO }, 180000);
+        const r = coord ? await api("esterno_nuovo", { richiesta: r0, accetta: subito, rif, atts: A, token, al_posto: opz.da ? { tavolo: opz.da.tavolo, nome: opz.da.nome } : undefined }, 180000) : await api("create", { payload: { type: "esterno", values: r0, atts: A, token }, origine: CARTACEO }, 180000);
         f.close(); if (r.tessera) consegna(r, r0.email); else toast("Registrato: " + r.id + (coord ? ". Lo trovi tra i partecipanti esterni." : ". Decidono i Coordinatori."), "ok");
-        if (box && box.isConnected) { tab = "esterni"; ricarica(); }
+        if (box && box.isConnected) { tab = "esterni"; ricarica(); } else D = null; if (opz.dopo) opz.dopo();
       } catch (x) { b.disabled = false; b.textContent = etich(); toast(x.message, "warn"); } };
     const etich = () => coord ? (sub.checked ? "Aggiungi e rilascia la tessera" : "Aggiungi tra le richieste") : "Invia ai Coordinatori", ok = el("button", { type: "button", class: "btn primary", id: "ne-ok", onclick: manda }, etich()); sub.onchange = () => { ok.textContent = etich(); };
     daElenco();
@@ -6301,6 +6309,9 @@ function creaTessere(G) {
       el("div", { class: "field" }, el("span", { class: "lab" }, "A quali Tavoli partecipa"), ...(ck.length ? ck : [el("p", { class: "hint" }, "Nessun Tavolo attivo.")])), el("div", { class: "field" }, el("label", { class: "lab", for: "ne-motivo" }, "Perché partecipa"), mot),
       el("div", { class: "field" }, el("span", { class: "lab" }, "Modulo firmato", coord ? " (consigliato)" : el("span", { class: "req" }, " *")), fl, el("div", { class: "inrow" }, el("button", { type: "button", class: "btn small", onclick: () => fi.click() }, svgI("upload", 15), "Allega foto o PDF"), el("button", { type: "button", class: "link", onclick: () => G.stampaVuoto("esterno") }, "Stampa il modulo vuoto")), fi),
       el("label", { class: "opt single" }, inf, " La persona ha letto l'informativa sui dati personali e ha accettato di partecipare"), coord ? el("label", { class: "opt single" }, sub, " Accogli subito e rilascia la tessera (sentito il Referente)") : null, ok);
+    if (opz.da) { const d = opz.da, p = String(d.nome || "").trim().split(/\s+/), c = String(d.contatto || "").trim(); da.innerHTML = ""; da.append(el("p", { class: "box" }, "Dati ripresi dal Tavolo: controllali e completa quelli che mancano."));
+      V("nome").value = p.length > 1 ? p.slice(0, -1).join(" ") : p[0] || ""; V("cognome").value = p.length > 1 ? p[p.length - 1] : ""; V("ente").value = d.ente || ""; if (/@/.test(c)) V("email").value = c; else if (/\d{5}/.test(c.replace(/\D/g, ""))) V("telefono").value = c;
+      ck.forEach(l => { const i = l.querySelector("input"); i.checked = i.value === d.tavolo; }); }
   }
   function consegna(r, email) {
     const g = foglio("Tessera rilasciata", carta(r.tessera, false), el("div", { class: "tes-att" }, el("span", {}, "Codice di attivazione"), el("b", {}, r.attivazione), el("small", {}, "Si vede solo ora. Vale una volta e collega la tessera a un solo telefono.")),
@@ -6707,7 +6718,7 @@ function creaTessere(G) {
    in seduta si registrano presenze e numero legale e si prepara il verbale; un terzo dei componenti può chiedere la convocazione.
    Aderenti e volontari del nucleo non hanno accesso: tutto qui è riservato al Direttivo (i controlli veri sono nell'archivio). */
 function creaTavoli(G) {
-  const { el, toast, api, isCoord, isM, svgI, S, connected, openRecord, openNew, ic, relazioneModelli } = G, apiC = G.apiC || api;
+  const { el, toast, api, isCoord, isM, svgI, S, connected, openRecord, openNew, ic, relazioneModelli, registraEsterno } = G, apiC = G.apiC || api;
   /* 2.10 logo del Tavolo, ricerca senza accenti */
   const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`.,;:_\-\/]+/g, " ").replace(/\s+/g, " ").trim();
   const iniziali = (n) => String(n || "").split(/[\s,]+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "T";
@@ -6801,14 +6812,24 @@ function creaTavoli(G) {
     return s;
   }
   const kv = (rows) => el("dl", { class: "tv-kv" }, ...rows.filter(r => r[1]).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
+  /* 2.25.1 prima Direttivo, aderenti e volontari; poi i partecipanti esterni, con lo stato della tessera */
+  function elencoMembri(t, box) {
+    const M = t.membri || [], dentro = M.filter(m => m.tipo !== "Esterno"), fuori = M.filter(m => m.tipo === "Esterno"), out = [];
+    const riga = (m, ...x) => el("div", { class: "tv-mem-r", "data-membro": m.nome }, el("span", { class: "tv-mem-t t-" + m.tipo.toLowerCase() }, m.tipo === "Volontario" ? "Albo" : m.tipo),
+      el("span", { class: "tv-mem-n" }, el("b", {}, m.nome), m.ente || m.contatto ? el("small", {}, [m.ente, m.contatto].filter(Boolean).join(" · ")) : null), ...x);
+    if (dentro.length) out.push(el("div", { class: "tv-mem" }, ...dentro.map(m => riga(m, el("small", { class: "tv-mem-ru" }, m.ruolo)))));
+    else out.push(t.nucleo ? kv([["Nucleo stabile", t.nucleo]]) : el("p", { class: "hint" }, "Nessun altro componente del Comitato."));
+    if (fuori.length) out.push(el("h4", { class: "tv-h4" }, "Partecipanti esterni · " + fuori.length), el("div", { class: "tv-mem", id: "tv-esterni" }, ...fuori.map(m => riga(m, m.tessera ? null : chip("Senza tessera", "warn"),
+      !m.tessera && !m.registrato && D.coordinatore && t.stato === "Attivo" && registraEsterno ? el("button", { type: "button", class: "btn small", "data-registra": m.nome, onclick: () => registraEsterno({ da: { nome: m.nome, ente: m.ente, contatto: m.contatto, tavolo: t.id }, dopo: () => rifai(box, disegna) }) }, "Registra e dai la tessera") : null))),
+      fuori.some(m => !m.tessera) ? el("p", { class: "hint" }, "Senza tessera il nome resta solo in questo elenco: la persona non vede il Tavolo nell'App Cittadino." + (D.coordinatore ? "" : " La tessera la rilasciano i Coordinatori.")) : null);
+    return out;
+  }
   function tabInfo(t, box) {
     return [richiesteBox(t, box),
       el("div", { class: "tv-grid" },
         el("div", { class: "tv-box" }, el("h3", {}, "Delibera istitutiva"), kv([["Delibera", t.delibera], ["Materia", t.materia], ["Obiettivi", t.obiettivi], ["Durata", t.durata || "Fino a revoca"], ["Istituito", t.istituito ? t.istituito.slice(0, 10) + (t.istituito_da ? " da " + t.istituito_da : "") : ""]])),
-        el("div", { class: "tv-box", id: "tv-persone" }, el("h3", {}, "Componenti del Tavolo"), kv([["Referente", (t.referente || "—") + " (Direttivo)"], ["Vice", t.vice ? t.vice + " (Direttivo)" : ""]]),
-          (t.membri || []).length ? el("div", { class: "tv-mem" }, ...t.membri.map(m => el("div", { class: "tv-mem-r" }, el("span", { class: "tv-mem-t t-" + m.tipo.toLowerCase() }, m.tipo === "Volontario" ? "Albo" : m.tipo),
-            el("span", { class: "tv-mem-n" }, el("b", {}, m.nome), m.ente || m.contatto ? el("small", {}, [m.ente, m.contatto].filter(Boolean).join(" · ")) : null), el("small", { class: "tv-mem-ru" }, m.ruolo))))
-            : t.nucleo ? kv([["Nucleo stabile", t.nucleo]]) : el("p", { class: "hint" }, "Nessun altro componente."),
+        el("div", { class: "tv-box", id: "tv-persone" }, el("h3", {}, "Componenti del Tavolo · " + ((t.referente ? 1 : 0) + (t.vice ? 1 : 0) + (t.membri || []).length)), kv([["Referente", (t.referente || "—") + " (Direttivo)"], ["Vice", t.vice ? t.vice + " (Direttivo)" : ""]]),
+          ...elencoMembri(t, box),
           (t.guida || D.coordinatore) && t.stato !== "Chiuso" ? el("button", { type: "button", class: "btn small", id: "tv-membri", onclick: () => membri(t, box) }, "Gestisci i componenti") : null,
           el("p", { class: "hint" }, "Aderenti, volontari ed esterni partecipano alle riunioni e lavorano ai progetti del Tavolo dall'App Cittadino, con la loro tessera. Non entrano nel Gestionale."))),
       el("div", { class: "tv-box" }, el("h3", {}, "Relazione al Direttivo"), semaforo(t.relazione),
@@ -6819,7 +6840,7 @@ function creaTavoli(G) {
   }
   /* 2.9.8 componenti del Tavolo: altri componenti del Direttivo, aderenti e volontari cercati nell'archivio, esterni a mano */
   function membri(t, box) {
-    const L = (t.membri || []).map(m => Object.assign({}, m));
+    const L = (t.membri || []).map(m => Object.assign({}, m)), base = L.map(m => m.tipo + "|" + String(m.nome).trim().toLowerCase());
     const RU = { Direttivo: ["Nucleo stabile", "Partecipante"], Aderente: ["Nucleo stabile", "Partecipante"], Volontario: ["Partecipante"], Esterno: ["Esperto invitato"] };
     const elenco = el("div", { class: "tv-mem tv-mem-ed" });
     const ridisegna = () => { elenco.innerHTML = "";
@@ -6835,7 +6856,7 @@ function creaTavoli(G) {
     let tipo = "";
     const q = el("input", { type: "search", id: "tm-q", placeholder: "Cerca per nome e cognome nell'archivio", autocomplete: "off" });
     const ris = el("div", { class: "tv-ris" });
-    const fl = el("div", { class: "tv-tabs" }, ...[["", "Tutti"], ["Direttivo", "Direttivo"], ["Aderente", "Aderenti"], ["Volontario", "Albo volontari"]].map(([k, l]) => el("button", { type: "button", class: "chipb" + (k === tipo ? " on" : ""), "data-tmt": k, onclick: (e) => { tipo = k; fl.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.currentTarget)); cerca(); } }, l)));
+    const fl = el("div", { class: "tv-tabs" }, ...[["", "Tutti"], ["Direttivo", "Direttivo"], ["Aderente", "Aderenti"], ["Volontario", "Albo volontari"], ["Esterno", "Esterni"]].map(([k, l]) => el("button", { type: "button", class: "chipb" + (k === tipo ? " on" : ""), "data-tmt": k, onclick: (e) => { tipo = k; fl.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.currentTarget)); cerca(); } }, l)));
     let tm = null, seq = 0;
     const cerca = () => { clearTimeout(tm); tm = setTimeout(async () => { const v = q.value.trim(), my = ++seq; ris.innerHTML = "";
       if (v.length < 2) { ris.append(el("p", { class: "hint" }, "Scrivi almeno due lettere.")); return; }
@@ -6843,24 +6864,25 @@ function creaTavoli(G) {
       try { const r = await api("tavolo_cerca", { q: v, tipo }); if (my !== seq) return; ris.innerHTML = "";
         const R = (r.risultati || []).filter(x => !(x.tipo === "Direttivo" && (x.nome === t.referente || x.nome === t.vice)));
         if ((r.totale || 0) > R.length + 2) ris.append(el("p", { class: "hint" }, "Ne mostro " + R.length + " su " + r.totale + ": scrivi anche il cognome per restringere."));
-        if (!R.length) ris.append(el("p", { class: "hint" }, "Nessuno trovato. Se non è nell'archivio, aggiungilo come esterno."));
-        R.forEach(x => { const gia = L.some(m => m.tipo === x.tipo && m.nome.toLowerCase() === x.nome.toLowerCase());
-          ris.append(el("button", { type: "button", class: "tv-ris-r", disabled: gia, "data-add": x.nome, onclick: () => { L.push({ tipo: x.tipo, nome: x.nome, rif: x.rif || "", zona: x.zona || "", ruolo: x.tipo === "Volontario" ? "Partecipante" : "Nucleo stabile" }); ridisegna(); cerca(); } },
-            el("span", { class: "tv-mem-t t-" + x.tipo.toLowerCase() }, x.tipo === "Volontario" ? "Albo" : x.tipo), el("span", { class: "tv-mem-n" }, el("b", {}, x.nome), el("small", {}, [x.info, x.zona].filter(Boolean).join(" · "))), x.attesa && !gia ? chip("Da confermare", "warn") : null, el("span", { class: "chipx " + (gia ? "" : "info") }, gia ? "Già nel Tavolo" : "+ Aggiungi"))); }); }
+        if (!R.length) ris.append(el("p", { class: "hint" }, "Nessuno trovato. Se non è nell'archivio, scrivilo qui sotto come esterno."));
+        R.forEach(x => { const gia = L.some(m => m.tipo === x.tipo && (m.nome.toLowerCase() === x.nome.toLowerCase() || (!!x.rif && m.rif === x.rif)));
+          ris.append(el("button", { type: "button", class: "tv-ris-r", disabled: gia || !!x.decidere, "data-add": x.nome, onclick: () => { L.push({ tipo: x.tipo, nome: x.nome, rif: x.rif || "", ente: x.ente || "", zona: x.zona || "", tessera: !!x.tessera, registrato: x.tipo === "Esterno", ruolo: x.tipo === "Esterno" ? "Esperto invitato" : x.tipo === "Volontario" ? "Partecipante" : "Nucleo stabile" }); ridisegna(); cerca(); } },
+            el("span", { class: "tv-mem-t t-" + x.tipo.toLowerCase() }, x.tipo === "Volontario" ? "Albo" : x.tipo), el("span", { class: "tv-mem-n" }, el("b", {}, x.nome), el("small", {}, [x.info, x.zona].filter(Boolean).join(" · "))), x.attesa && !gia ? chip("Da confermare", "warn") : null, el("span", { class: "chipx " + (gia || x.decidere ? "" : "info") }, gia ? "Già nel Tavolo" : x.decidere ? "Prima va accolto" : "+ Aggiungi"))); }); }
       catch (e) { ris.innerHTML = ""; ris.append(el("p", { class: "hint" }, e.message)); } }, 250); };
     q.oninput = cerca;
     const en = el("input", { type: "text", id: "tm-en", placeholder: "Nome e cognome" }), ee = el("input", { type: "text", id: "tm-ee", placeholder: "Ente, associazione o qualifica (es. agronomo)" }), ec = el("input", { type: "text", id: "tm-ec", placeholder: "Telefono o e-mail (facoltativo)" });
     const est = el("div", { class: "tv-est" }, el("div", { class: "tv-2" }, en, ee), ec,
       el("button", { type: "button", class: "btn", id: "tm-eadd", onclick: () => { if (!en.value.trim()) { toast("Scrivi nome e cognome dell'esterno.", "warn"); en.focus(); return; }
+        const nm = en.value.trim().toLowerCase(); if (L.some(m => m.tipo === "Esterno" && m.nome.toLowerCase() === nm)) { toast(en.value.trim() + " è già nel Tavolo.", "warn"); return; }
         L.push({ tipo: "Esterno", nome: en.value.trim(), ente: ee.value.trim(), contatto: ec.value.trim(), ruolo: "Esperto invitato" }); en.value = ee.value = ec.value = ""; ridisegna(); } }, "+ Aggiungi l'esterno"));
     const f = foglio("Componenti del Tavolo «" + t.nome + "»",
       el("p", { class: "hint" }, "Referente " + (t.referente || "—") + (t.vice ? " e vice " + t.vice : "") + " ci sono già."),
       el("h3", { class: "tv-h3" }, "Componenti"), elenco, conta,
       el("h3", { class: "tv-h3" }, "Aggiungi dall'archivio"), fl, q, ris,
-      el("h3", { class: "tv-h3" }, "Aggiungi un esterno al Comitato"), el("p", { class: "hint" }, "Esperti o rappresentanti di enti e associazioni invitati dal Referente, con funzione consultiva."), est,
+      el("h3", { class: "tv-h3" }, "Oppure scrivi un esterno non registrato"), el("p", { class: "hint" }, "Esperti o rappresentanti di enti e associazioni invitati dal Referente, con funzione consultiva. Scritto qui è solo un nome: per usare l'App Cittadino gli serve la tessera, che i Coordinatori rilasciano dalla scheda del Tavolo."), est,
       el("p", { class: "hint" }, "I contatti degli esterni li vedono solo Coordinatori, Referente e vice. I dati di aderenti e volontari restano nell'archivio."),
       el("div", { class: "inrow" }, el("button", { type: "button", class: "btn primary", id: "tm-ok", onclick: async (e) => { e.target.disabled = true;
-        try { await api("tavolo_membri", { id: t.id, membri: L }); f.close(); toast("Componenti del Tavolo aggiornati.", "ok"); tabT = "info"; rifai(box, disegna); }
+        try { await api("tavolo_membri", { id: t.id, membri: L, base }); f.close(); toast("Componenti del Tavolo aggiornati.", "ok"); tabT = "info"; rifai(box, disegna); }
         catch (x) { e.target.disabled = false; toast(x.message, "warn"); } } }, "Salva i componenti")));
     ridisegna();
   }
@@ -11908,7 +11930,7 @@ creaAccesso.caricaLogo = async (api, app, chiave) => {
   EVT = creaEventi({ el, toast, api, isM, svgI, S, connected, GEO: UI.GEO, renderHome: () => renderHome(), dopo: () => { sideNav(); mChrome(); }, vai: () => { if (S.view === "record" && cur && cur.dirty && !confirmLeave()) return; S.view = "eventi"; S.lastTab = "eventi"; renderHome(); } });
   CONS = creaConsiglio({ el, toast, api, apiC, tes: () => TES, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), ic, renderHome: () => renderHome(), riunioni: (c) => TAV.renderRiunioni(c), ufficiali: (c) => renderDirettivo(c) });
   MSG = creaMessaggi({ el, toast, api, svgI, S, connected, conta: () => { sideNav(); if (isM()) mChrome(); }, segnala: () => openNew("segnalazione", "Direttivo") });
-  TAV = creaTavoli({ apriAppunto: (id) => { S.appId = id; S.view = "appunti"; S.lastTab = "appunti"; renderHome(); window.scrollTo(0, 0); }, relazioneModelli: async () => { await modelliDocumenti(); return { modello: CARTAINT.relazione(), font: LETTERA_DOCX, img: LETTERA_IMG, marchio: MARCHIO }; }, el, toast, api, apiC, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), attSeduta, ic });
+  TAV = creaTavoli({ apriAppunto: (id) => { S.appId = id; S.view = "appunti"; S.lastTab = "appunti"; renderHome(); window.scrollTo(0, 0); }, relazioneModelli: async () => { await modelliDocumenti(); return { modello: CARTAINT.relazione(), font: LETTERA_DOCX, img: LETTERA_IMG, marchio: MARCHIO }; }, el, toast, api, apiC, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), attSeduta, ic, registraEsterno: (o) => TES && TES.nuovoEsterno(o) });
   TES = creaTessere({ el, toast, api, apiC, vaiComponenti: () => { S.dirTab = "componenti"; S.view = "direttivo"; S.lastTab = "direttivo"; renderHome(); }, isCoord, isM, svgI, S, connected, openRecord: (id) => openRecord(id), openNew: (...a) => openNew(...a), stampaVuoto: (t) => stampaVuoto(t), ic, CREST: LOGO_CREST });
   REGOL.init({ gest: true, scrive: () => DOCW.puoPdf(), api: (a, x, ms) => api(a, x, ms || 60000), toast: (t) => toast(t, "ok"), editor: (x, b, salva, dopo) => DOCW.esterno(x, b, salva, dopo),
     verbali: (o) => S.items.filter(i => i.type === (o === "assemblea" ? "verbale_assemblea" : "verbale_direttivo")).map(i => [i.id, i.oggetto || ""]) });

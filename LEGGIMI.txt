@@ -20,6 +20,13 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.26 (serve l'archivio Code.gs 2.26)
+- ATTENZIONE: il programma ora sta anche nella cartella «js». Carica su GitHub tutto il contenuto dello zip, cartella compresa.
+- Scanner dei moduli cartacei: bordi riconosciuti, scatto automatico, ombre tolte, filtri, più pagine, lettura del testo con voci da controllare.
+- Tavoli tematici: pagina rivista. Regolamento interno: si modifica il Word caricato, senza carta intestata.
+- Apertura immediata dalla copia sul dispositivo; la versione nuova si scarica in sottofondo e si applica da sola.
+- Icone dell'app uguali su Mac, Windows, iPhone e Android, dall'archivio (Marchio_loghi.gs).
+
 NOVITÀ 2.25.1 (serve l'archivio Code.gs 2.25.1)
 - Tavoli tematici: i componenti comprendono i partecipanti esterni, con ente e stato della tessera. Si cercano nel registro, si registrano dalla scheda del Tavolo
   e si spostano da un Tavolo all'altro con «Cambia i Tavoli» (Aderenti, Albo e Direttivo › Partecipanti esterni).

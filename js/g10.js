@@ -1,5 +1,5 @@
-/*! ver-app:202612311200 */
-window.APP_VER = "2.27.0";
+/*! ver-app:202612311400 */
+window.APP_VER = "2.28.0";
 ;/* Pagina di accesso (2.5.1) comune al Gestionale del Comitato e al Portale dell'ente.
    A sinistra il pannello bordeaux con il logo bianco del Comitato, a destra la scheda di accesso.
    creaAccesso({ el, logo, etichetta, titolo, intro, punti, privacy, scheda, piede }) -> elemento da aggiungere a <body>. */

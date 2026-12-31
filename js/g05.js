@@ -1,4 +1,4 @@
-/*! ver-app:202612311200 */
+/*! ver-app:202612311400 */
 /* Comunicazioni ufficiali del Direttivo: lettera in PDF e in Word sul modello del Comitato, messaggio .eml per la PEC,
    lettura delle ricevute PEC (daticert.xml). Usa pdf-lib (PDFLib) e lo zip di XLSX. */
 "use strict";

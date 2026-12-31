@@ -1,4 +1,4 @@
-/*! ver-app:202612311200 */
+/*! ver-app:202612311400 */
 /* Gestionale 2.3 – Gestione dei dati personali (solo Coordinatori) e istruzioni da accettare.
    Schermate Figma D-PC 03/04 e D-APP 02/03. Ogni permesso è comunque controllato dall'archivio. */
 function creaPrivacy(G) {

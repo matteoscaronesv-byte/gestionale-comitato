@@ -20,6 +20,12 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.28 (serve l'archivio Code.gs 2.28)
+- Progetti › Archivio del progetto: oltre a consultare i file di Google Drive si aggiungono dall'app, nella cartella aperta (pulsante «Aggiungi file»
+  o trascinando). Non si sovrascrive e non si elimina nulla. Per aggiungere, la cartella va condivisa come «Editor» con l'account dell'archivio.
+- Progetti › Allegati da presentare: elenco numerato dei documenti che accompagnano il progetto, dal dispositivo o dall'archivio Drive.
+  Si bloccano mentre decide il Direttivo; l'elenco entra nella relazione in Word e PDF; «Scarica tutto insieme» crea un file ZIP.
+
 NOVITÀ 2.27 (serve l'archivio Code.gs 2.27)
 - Associazioni: in «Aderenti, Albo e Direttivo» un profilo per ogni associazione, con le sue persone; intera in un Tavolo o in un progetto.
 - Progetti: «Esterni» invita singoli e associazioni in quel solo progetto; il Referente decide che cosa vedono in più.

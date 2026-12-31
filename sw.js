@@ -2,8 +2,8 @@
    Quando nel sito c'è una versione nuova (questo file cambia) si scarica tutta in sottofondo e si usa solo se è completa:
    se il caricamento su GitHub è a metà resta la versione di prima e si riprova più tardi.
    Le richieste all'archivio (Google) e i dati meteo non passano mai da qui. */
-const VER = "202612311200", CACHE = "gestionale-comitato-" + VER, PRE = "gestionale-";
-const FILES = ["./", "js/g01.js?v=202612311200", "js/g02.js?v=202612311200", "js/g03.js?v=202612311200", "js/g04.js?v=202612311200", "js/g05.js?v=202612311200", "js/g06.js?v=202612311200", "js/g07.js?v=202612311200", "js/g08.js?v=202612311200", "js/g09.js?v=202612311200", "js/g10.js?v=202612311200", "js/g11.js?v=202612311200", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const VER = "202612311400", CACHE = "gestionale-comitato-" + VER, PRE = "gestionale-";
+const FILES = ["./", "js/g01.js?v=202612311400", "js/g02.js?v=202612311400", "js/g03.js?v=202612311400", "js/g04.js?v=202612311400", "js/g05.js?v=202612311400", "js/g06.js?v=202612311400", "js/g07.js?v=202612311400", "js/g08.js?v=202612311400", "js/g09.js?v=202612311400", "js/g10.js?v=202612311400", "js/g11.js?v=202612311400", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const VIVI = [];      // si usano dalla copia e si ricontrollano ogni volta
 const TIENI = ["gestionale-editor-0.22.0", "gestionale-font", "gestionale-icone"];
 const dallaRete = async (f) => { const r = await fetch(new Request(f, { cache: "no-cache" })); if (!r.ok) throw new Error(f + " " + r.status); 

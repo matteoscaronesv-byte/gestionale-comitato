@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gestionale del Comitato</title>
-<meta name="theme-color" content="#8b1e1e"><!-- ver-app:202612311200 -->
+<meta name="theme-color" content="#8b1e1e"><!-- ver-app:202612311400 -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2599,6 +2599,11 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
 @media (prefers-reduced-motion:reduce){.arc-sk,.arc-mi img{animation:none}}
 /* 2.27 esterni del progetto */
 .prj-osl{max-height:340px}.prj-os{border-bottom:1px solid #efeeeb}.prj-os:last-child{border:0}.prj-os>label{border:0!important}.prj-ov2{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:0 12px 10px 53px}.prj-ov2>small{grid-column:1/-1;color:#6b6a66}.prj .prj-ov2 label{display:flex;align-items:center;gap:8px;border:0;padding:0;min-height:36px;font-size:14px;cursor:pointer}.prj .prj-ov2 input{width:18px;height:18px}@media (max-width:480px){.prj-ov2{grid-template-columns:1fr;padding-left:14px}.prj .prj-ov2 label{min-height:42px}}
+/* 2.28 allegati da presentare, file aggiunti nell'archivio */
+.prj .prj-cd li.ok{text-align:left;background:none;color:inherit;font-weight:inherit}
+.prj-aa{list-style:none;padding:0}.prj-an{flex:none;width:28px;height:28px;border-radius:8px;background:#eef3fa;color:#1d4f8c;display:grid;place-items:center;font-size:14px;font-weight:600}.prj-aa .man .prj-an{background:#f4f1ea;color:#7a5a14}.prj-aa small .nt{display:block}.prj-aa small{overflow-wrap:anywhere}.prj .prj-dp{font-style:normal;font-size:13px;font-weight:500;color:#7a5a14;background:#fbf3de;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.prj-als{border:1px solid var(--prj-l);border-radius:9px;padding:10px 12px;margin:6px 0 9px;background:#fafaf8}.prj-als b,.prj-als small{display:block;overflow-wrap:anywhere}.prj-alf{display:block;max-width:100%;max-height:78vh;margin:0 auto;object-fit:contain}
+.arc-st{flex-basis:500px}@media (max-width:430px){.prj-aa .prj-dp{margin-left:39px}}.prj .arc-up{margin-left:6px;white-space:nowrap;min-height:42px}.arc-co.arc-dr{outline:2px dashed var(--prj-a);outline-offset:-6px;border-radius:10px}.arc-er{margin:0 0 10px}@media (max-width:760px){.arc-st{flex-wrap:wrap}.prj .arc-up{flex:1 1 100%;margin:6px 0 0;justify-content:center}}@media (max-width:430px){.prj .arc-az{flex-wrap:wrap}.prj .arc-az #arc-al{flex:1 1 100%}.prj .prj-aa li{flex-wrap:wrap}.prj-aa .t{flex:1 1 60%}}
 
 /* 2.25 regolamenti */
 .rgl{display:flex;flex-direction:column;gap:12px;margin:0 0 22px;min-width:0}.rgl-t{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rgl .rgl-h{font-size:19px;line-height:1.3;margin:0;font-weight:700}.rgl h4{font-size:14px;margin:8px 0 0;color:var(--prj-m);font-weight:600}
@@ -2680,17 +2685,17 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
   <button type="button" data-v="menu"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg><span class="mnav-b" id="mnav-badge2" hidden></span></span>Menu</button>
 </nav>
 <footer class="foot"><img id="foot-logo" alt="" aria-hidden="true">Uso riservato al Consiglio Direttivo. Funziona anche senza connessione: le modifiche vengono inviate all'archivio alla prima sincronizzazione.</footer>
-<script src="js/g01.js?v=202612311200" defer></script>
-<script src="js/g02.js?v=202612311200" defer></script>
-<script src="js/g03.js?v=202612311200" defer></script>
-<script src="js/g04.js?v=202612311200" defer></script>
-<script src="js/g05.js?v=202612311200" defer></script>
-<script src="js/g06.js?v=202612311200" defer></script>
-<script src="js/g07.js?v=202612311200" defer></script>
-<script src="js/g08.js?v=202612311200" defer></script>
-<script src="js/g09.js?v=202612311200" defer></script>
-<script src="js/g10.js?v=202612311200" defer></script>
-<script src="js/g11.js?v=202612311200" defer></script>
+<script src="js/g01.js?v=202612311400" defer></script>
+<script src="js/g02.js?v=202612311400" defer></script>
+<script src="js/g03.js?v=202612311400" defer></script>
+<script src="js/g04.js?v=202612311400" defer></script>
+<script src="js/g05.js?v=202612311400" defer></script>
+<script src="js/g06.js?v=202612311400" defer></script>
+<script src="js/g07.js?v=202612311400" defer></script>
+<script src="js/g08.js?v=202612311400" defer></script>
+<script src="js/g09.js?v=202612311400" defer></script>
+<script src="js/g10.js?v=202612311400" defer></script>
+<script src="js/g11.js?v=202612311400" defer></script>
 
 
 

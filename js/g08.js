@@ -1,4 +1,4 @@
-/*! ver-app:202612311200 */
+/*! ver-app:202612311400 */
 /* Gestionale 2.9.0 – Aderenti, Albo dei Volontari e Consiglio Direttivo, con le tessere.
    Tutti i componenti vedono gli elenchi; rilascio, invio del codice e revoca solo ai Coordinatori (controllati anche dall'archivio).
    «La mia tessera»: la tessera del Consiglio Direttivo di chi usa il Gestionale, con il QR. */
@@ -1214,7 +1214,7 @@ function creaTavoli(G) {
   const TP = (t) => ({ id: t.id, nome: t.nome, nuovo: t.stato === "Attivo" && dentroT(t) });
   PROGETTI.init({ appunto: (id) => G.apriAppunto(id), relazione: async (tav) => { const t = (D.tavoli || []).find(x => x.id === tav) || {}; return Object.assign(await relazioneModelli(), { logo: t.logo || gen() || "" }); }, toast, zone: () => ZONE_BREVI, modulo: (id) => openRecord(id),
     lista: async (tavolo) => (await api("prg_list", { tavolo })).progetti, leggi: async (id) => (await api("prg_leggi", { id })).progetto,
-    arch: (d) => api("prg_arch", d, 60000), archFile: (d) => api("prg_arch_f", d, 120000), rel: (dati) => api("prg_rel", dati, 90000), fai: async (azione, dati) => { const r = await api("prg_fai", Object.assign({ azione }, dati)); if (azione === "nuovo") carica(true).then(() => { const t = D && (D.tavoli || []).find(x => x.id === dati.tavolo), b = document.querySelector("[data-tab=schede]"); if (t && b) b.textContent = "Progetti " + (t.schede || []).length; }); return r; }, file: async (id, file, tav, ante) => (await api("prg_file", { id, file, anteprima: !!ante })).file,
+    arch: (d) => api("prg_arch", d, d.fa === "carica" ? 240000 : 60000), archFile: (d) => api("prg_arch_f", d, 120000), rel: (dati) => api("prg_rel", dati, 90000), fai: async (azione, dati) => { const r = await api("prg_fai", Object.assign({ azione }, dati), azione === "allegato" ? 180000 : undefined); if (azione === "nuovo") carica(true).then(() => { const t = D && (D.tavoli || []).find(x => x.id === dati.tavolo), b = document.querySelector("[data-tab=schede]"); if (t && b) b.textContent = "Progetti " + (t.schede || []).length; }); return r; }, file: async (id, file, tav, ante) => (await api("prg_file", { id, file, anteprima: !!ante })).file,
     vai: async (tav, id) => { prgId = id; const b = document.querySelector("#tv-prj"); if (!b) return; const t = (D.tavoli || []).find(x => x.id === tav); b.closest(".tv-det").classList.toggle("prj-su", !!id); await PROGETTI.render(b, TP(t), id); } });
   function tabSchede(t, box) {
     const guida = (t.guida || D.coordinatore) && t.stato === "Attivo", C = (t.schede || []).filter(x => x.collegata);

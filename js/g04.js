@@ -1,4 +1,4 @@
-/*! ver-app:202612291800 */
+/*! ver-app:202612311200 */
 /* Scrittura di file Excel (.xlsx) direttamente nel browser, senza librerie esterne.
    XLSX.build([{ name, rows: [[...], ...], widths: [...] }]) restituisce i byte del file:
    prima riga in grassetto con filtro, riga bloccata, testo a capo. */

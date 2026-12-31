@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gestionale del Comitato</title>
-<meta name="theme-color" content="#8b1e1e"><!-- ver-app:202612291800 -->
+<meta name="theme-color" content="#8b1e1e"><!-- ver-app:202612311200 -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2130,6 +2130,9 @@ body.m .mnav .fab.on{background:none;color:var(--acc)}
 
 /* 2.12.1 Attività dei volontari (riepilogo) */
 .vr{display:flex;flex-direction:column;gap:14px}
+/* 2.27 associazioni e patti */
+.ass-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}.ass-c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}.ass-c header{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.ass-c h3{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.ass-c header p{margin:3px 0 0;font-size:14px;color:#4b5563;line-height:1.4}.ass-d{display:grid;grid-template-columns:86px minmax(0,1fr);gap:5px 10px;margin:0;font-size:14px}.ass-d dt{color:#6b7280}.ass-d dd{margin:0;overflow-wrap:anywhere}.ass-p ul{list-style:none;margin:6px 0 0;padding:0}.ass-p li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #efebe6;min-height:32px}.ass-p li>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.ass-p li small{display:block;color:#6b7280;font-size:12.5px}.ass-v{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center}
+.vr-pt h3{margin:0 0 2px}.vr-pt>p{margin:0 0 10px}.vr-ptg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;align-items:start}.vr-ptc{background:#fff;border:1px solid var(--line,#e6e1da);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}.vr-ptd{margin:0;font-size:14px;line-height:1.45;color:#4b5563}.vr-ptn{display:flex;flex-wrap:wrap;gap:6px 18px}.vr-ptn span{font-size:13px;color:#4b5563}.vr-ptn b{font-size:18px;color:#101623;margin-right:5px}.vr-ptv{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.vr-ptv li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #efebe6}.vr-ptv li span{min-width:0;overflow-wrap:anywhere}.vr-ptv li.ok span::before{content:"✓ ";color:#1f7a4d;font-weight:700}.vr-ptv small{color:#6b7280;flex:none}.avv-pw{color:#8a5200;font-weight:600}#avv_patto_box{display:grid;gap:6px}#avv_patto_box select{max-width:100%}
 .vr-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .vr-k{background:#fff;border:1px solid var(--line,#e6e1da);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 .vr-k b{font:600 26px/1.1 Inter,system-ui,sans-serif}.vr-k span{font-weight:600;font-size:13px}.vr-k small{color:#6b6b6b;font-size:12px}
@@ -2594,6 +2597,9 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
 .arc-az{display:flex;gap:9px;justify-content:flex-end;padding:9px 0 3px}
 @media (max-width:760px){.arc-ov .arc-dl{height:100dvh;max-height:100dvh;border-radius:0;padding:10px 12px calc(6px + env(safe-area-inset-bottom))}.arc-st{flex:1 1 100%}.arc-br{flex:1 1 100%}.arc-gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.arc-az .prj-b{flex:1}.prj-arr .prj-b{padding:0 11px}}
 @media (prefers-reduced-motion:reduce){.arc-sk,.arc-mi img{animation:none}}
+/* 2.27 esterni del progetto */
+.prj-osl{max-height:340px}.prj-os{border-bottom:1px solid #efeeeb}.prj-os:last-child{border:0}.prj-os>label{border:0!important}.prj-ov2{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:0 12px 10px 53px}.prj-ov2>small{grid-column:1/-1;color:#6b6a66}.prj .prj-ov2 label{display:flex;align-items:center;gap:8px;border:0;padding:0;min-height:36px;font-size:14px;cursor:pointer}.prj .prj-ov2 input{width:18px;height:18px}@media (max-width:480px){.prj-ov2{grid-template-columns:1fr;padding-left:14px}.prj .prj-ov2 label{min-height:42px}}
+
 /* 2.25 regolamenti */
 .rgl{display:flex;flex-direction:column;gap:12px;margin:0 0 22px;min-width:0}.rgl-t{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rgl .rgl-h{font-size:19px;line-height:1.3;margin:0;font-weight:700}.rgl h4{font-size:14px;margin:8px 0 0;color:var(--prj-m);font-weight:600}
 .rgl-n,.rgl-m,.rgl-v{margin:0;font-size:14px;color:var(--prj-m);overflow-wrap:anywhere}.rgl-v{color:var(--prj-t)}.rgl-c{border:1px solid var(--prj-l);border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:9px;min-width:0}.rgl-c.ap{border-color:#d9c48a;background:#fffdf6}.rgl-ct{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.rgl-ct>b{font-size:16px;min-width:0;overflow-wrap:anywhere}
@@ -2674,17 +2680,17 @@ body.m .mchip.on .mchip-n{background:rgba(255,255,255,.22);color:#fff}
   <button type="button" data-v="menu"><span class="mnav-i"><svg class="si" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg><span class="mnav-b" id="mnav-badge2" hidden></span></span>Menu</button>
 </nav>
 <footer class="foot"><img id="foot-logo" alt="" aria-hidden="true">Uso riservato al Consiglio Direttivo. Funziona anche senza connessione: le modifiche vengono inviate all'archivio alla prima sincronizzazione.</footer>
-<script src="js/g01.js?v=202612291800" defer></script>
-<script src="js/g02.js?v=202612291800" defer></script>
-<script src="js/g03.js?v=202612291800" defer></script>
-<script src="js/g04.js?v=202612291800" defer></script>
-<script src="js/g05.js?v=202612291800" defer></script>
-<script src="js/g06.js?v=202612291800" defer></script>
-<script src="js/g07.js?v=202612291800" defer></script>
-<script src="js/g08.js?v=202612291800" defer></script>
-<script src="js/g09.js?v=202612291800" defer></script>
-<script src="js/g10.js?v=202612291800" defer></script>
-<script src="js/g11.js?v=202612291800" defer></script>
+<script src="js/g01.js?v=202612311200" defer></script>
+<script src="js/g02.js?v=202612311200" defer></script>
+<script src="js/g03.js?v=202612311200" defer></script>
+<script src="js/g04.js?v=202612311200" defer></script>
+<script src="js/g05.js?v=202612311200" defer></script>
+<script src="js/g06.js?v=202612311200" defer></script>
+<script src="js/g07.js?v=202612311200" defer></script>
+<script src="js/g08.js?v=202612311200" defer></script>
+<script src="js/g09.js?v=202612311200" defer></script>
+<script src="js/g10.js?v=202612311200" defer></script>
+<script src="js/g11.js?v=202612311200" defer></script>
 
 
 

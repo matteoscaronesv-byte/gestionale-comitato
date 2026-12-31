@@ -1,4 +1,4 @@
-/*! ver-app:202612291800 */
+/*! ver-app:202612311200 */
 /* 2.11: territorio, recapiti e nomi arrivano dall'archivio (marchio.js); qui solo segnaposto «…» ed elenchi vuoti */
 var COMITATI_SV = [];
 /* Schemi dei moduli: stessi contenuti dei moduli LibreOffice compilabili */

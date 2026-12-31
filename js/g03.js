@@ -1,4 +1,4 @@
-/*! ver-app:202612291800 */
+/*! ver-app:202612311200 */
 /* Componenti comuni a Portale e Gestionale: campi, elenchi ripetibili, firma, allegati, validazione */
 "use strict";
 const UI = (function () {

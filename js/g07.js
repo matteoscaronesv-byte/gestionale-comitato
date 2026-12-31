@@ -1,4 +1,4 @@
-/*! ver-app:202612291800 */
+/*! ver-app:202612311200 */
 /* Gestionale 2.9.1 – lettura di elenchi di aderenti e volontari per l'importazione.
    - Excel (.xlsx) e CSV letti nel browser, senza librerie esterne (gli .xls vecchi vanno salvati come .xlsx);
    - testo di PDF scansionati e foto letto dall'OCR di Google Drive (azione «ocr_testo» dell'archivio) e

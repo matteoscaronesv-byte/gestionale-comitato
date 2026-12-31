@@ -1,4 +1,4 @@
-/*! ver-app:202612291800 */
+/*! ver-app:202612311200 */
 "use strict";
 (function () {
   const { $, el, toast, fmtDate, slug, b64ToBytes } = UI;
@@ -119,7 +119,7 @@
   /* 2.10 – apertura veloce delle pagine Consiglio Direttivo, Tavoli tematici, Albo-aderenti-tessere e Avvisi.
      La risposta resta in memoria (e nel dispositivo) finché l'archivio non cambia: stessa revisione → la pagina si apre subito,
      senza chiedere nulla all'archivio. Ogni scrittura svuota la memoria; dopo la sincronizzazione le pagine si preparano in sottofondo. */
-  const LETTURE = new Set(["list", "get", "file", "whoami", "notifiche", "tavoli_list", "dir_componenti", "mdir_list", "tessere_elenco", "avvisi_list", "prg_rel", "msg_citt_list", "tavolo_cerca", "ops", "firma_info", "tessera_mia", "tessera_verifica", "rubrica", "dump", "appunti_list", "appunto_leggi", "appunto_pdf", "doc_elenco", "doc_apri", "ocr_testo", "com_esporta", "avvisi_config", "insieme", "evt_stato", "marchio", "marchio_file", "privacy_istruzioni", "privacy_stato", "cestino", "vol_riepilogo", "vol_attivita", "avviso_foto", "cr_foto", "cr_fonti", "pc_list", "pc_file", "prg_list", "prg_leggi", "prg_file", "prg_arch", "reg_elenco", "reg_file"]);
+  const LETTURE = new Set(["list", "get", "file", "whoami", "notifiche", "ass_elenco", "vol_patti", "tavoli_list", "dir_componenti", "mdir_list", "tessere_elenco", "avvisi_list", "prg_rel", "msg_citt_list", "tavolo_cerca", "ops", "firma_info", "tessera_mia", "tessera_verifica", "rubrica", "dump", "appunti_list", "appunto_leggi", "appunto_pdf", "doc_elenco", "doc_apri", "ocr_testo", "com_esporta", "avvisi_config", "insieme", "evt_stato", "marchio", "marchio_file", "privacy_istruzioni", "privacy_stato", "cestino", "vol_riepilogo", "vol_attivita", "avviso_foto", "cr_foto", "cr_fonti", "pc_list", "pc_file", "prg_list", "prg_leggi", "prg_file", "prg_arch", "reg_elenco", "reg_file"]);
   let MC = null, mcT = 0;
   const mcChiave = (a, b) => a + (b && Object.keys(b).length ? JSON.stringify(b) : "");
   async function mcCarica() { if (!MC) { try { MC = (await DB.get("apiCache")) || {}; } catch (e) { MC = {}; } } return MC; }
@@ -1124,13 +1124,42 @@
   }
   /* 2.12.1 Cittadini e territorio › Attività dei volontari: riepilogo (in programma, concluse, comunicazioni e bozze) */
   let volFiltro = "programma";
+  /* 2.27 attività dei volontari in base ai patti di collaborazione */
+  const PATTO_ST = { "In vigore": "ok", "Da sottoscrivere": "warn", "Scaduto": "off", "Non accolto": "off" };
+  function pattiBox(P, puoi) {
+    if (!P.length) return el("section", { class: "vr-pt" }, el("h3", {}, "Patti di collaborazione"), el("p", { class: "muted" }, "Nessun patto in archivio. Quando ne registri uno nei documenti interni, da qui crei le attività dei volontari che prevede."));
+    const d = (s) => s ? s.split("-").reverse().join("/") : "";
+    return el("section", { class: "vr-pt" }, el("h3", {}, "Patti di collaborazione"), el("p", { class: "muted" }, "Parti dal patto per organizzare le attività: luogo e lavori previsti si compilano da soli e restano collegati."),
+      el("div", { class: "vr-ptg" }, P.map(p => { const prog = p.attivita.filter(a => a.fase === "programma"), n = p.voci.filter(v => p.fatte[v]).length, ok = p.stato === "In vigore";
+        return el("article", { class: "vr-ptc", "data-patto": p.id }, el("div", { class: "vr-h" }, el("div", {}, el("small", { class: "vr-d" }, [p.numero ? "Patto n. " + p.numero : p.id, p.zona].filter(Boolean).join(" · ")), el("b", {}, p.titolo)), el("span", { class: "avv-st " + PATTO_ST[p.stato] }, p.stato)),
+          el("p", { class: "vr-ptd" }, p.stato === "Da sottoscrivere" ? "Le attività si preparano in bozza e si pubblicano dopo la firma con il Comune, che attiva l'assicurazione." : [p.firma ? "Firmato il " + d(p.firma) : "", p.scadenza ? (p.stato === "Scaduto" ? "scaduto il " : "scade il ") + d(p.scadenza) : p.durata ? "durata: " + p.durata : ""].filter(Boolean).join(", ")),
+          el("div", { class: "vr-ptn" }, ...[[prog.length, "in programma"], [p.svolte, p.svolte === 1 ? "svolta" : "svolte"], [p.persone, p.persone === 1 ? "persona" : "persone"], [String(p.ore).replace(".", ","), "ore dichiarate"]].map(([x, l]) => el("span", {}, el("b", {}, String(x)), l))),
+          p.voci.length ? el("details", { class: "vr-det" }, el("summary", {}, "Lavori previsti: " + n + " su " + p.voci.length + " già organizzati"), el("ul", { class: "vr-ptv" }, p.voci.map(v => el("li", { class: p.fatte[v] ? "ok" : "" }, el("span", {}, v), p.fatte[v] ? el("small", {}, p.fatte[v] + (p.fatte[v] === 1 ? " attività" : " attività")) : puoi && (ok || p.stato === "Da sottoscrivere") ? el("button", { type: "button", class: "link small", onclick: () => daPatto(p, v) }, "Organizza") : null)))) : null,
+          el("div", { class: "inrow" }, puoi && (ok || p.stato === "Da sottoscrivere") ? el("button", { type: "button", class: "btn small primary", "data-da-patto": p.id, onclick: () => daPatto(p) }, svgI("piu", 15), "Nuova attività") : null, el("button", { type: "button", class: "btn small", onclick: () => openRecord(p.id) }, "Apri il patto"))); })));
+  }
+  function daPatto(p, voce) {
+    S.patti = S.patti || [p]; const l = p.luogo.split("\n")[0].slice(0, 140);
+    avvEd = { tipo: "Comitato", titolo: (voce || p.titolo).slice(0, 80), testo: voce ? "Attività del patto di collaborazione «" + p.titolo + "»." : "", dal: UI.today(), al: "", per: "volontari", stato: "Bozza", att: { patto: p.id, pattoTitolo: p.titolo, voce: voce || "", ritrovo: l } }; S.view = "avvisi"; S.lastTab = "avvisi"; renderHome(); window.scrollTo(0, 0);
+  }
+  /* nel modulo dell'attività: scelta del patto e del lavoro previsto, con le regole del patto */
+  function pattoCampo(v, ridisegna, tit) {
+    const b = el("div", { class: "avv-campo", id: "avv_patto_box" });
+    const dis = () => { b.innerHTML = ""; const P = S.patti || [], p = P.find(x => x.id === v.att.patto), d = (s) => s.split("-").reverse().join("/");
+      const sel = el("select", { id: "avv_patto", onchange: e => { const n = P.find(x => x.id === e.target.value); v.att.patto = n ? n.id : ""; v.att.pattoTitolo = n ? n.titolo : ""; v.att.voce = ""; if (n && !v.att.ritrovo) { v.att.ritrovo = n.luogo.split("\n")[0].slice(0, 140); const r = $("#avv_att_ritrovo"); if (r) r.value = v.att.ritrovo; } dis(); ridisegna(); } }, el("option", { value: "" }, "Nessun patto"), P.filter(x => x.stato !== "Non accolto" || x.id === v.att.patto).map(x => el("option", { value: x.id, selected: x.id === v.att.patto ? "selected" : null }, x.titolo + (x.stato === "In vigore" ? "" : " (" + x.stato.toLowerCase() + ")"))));
+      if (v.att.patto && !p) sel.append(el("option", { value: v.att.patto, selected: "selected" }, v.att.pattoTitolo || v.att.patto));
+      b.append(el("label", { class: "lab", for: "avv_patto" }, "Patto di collaborazione"), sel);
+      if (p && p.voci.length) b.append(el("label", { class: "lab", for: "avv_voce" }, "Lavoro previsto dal patto"), el("select", { id: "avv_voce", onchange: e => { v.att.voce = e.target.value; if (v.att.voce && (!v.titolo || v.titolo === p.titolo.slice(0, 80) || p.voci.some(x => x.slice(0, 80) === v.titolo))) { v.titolo = v.att.voce.slice(0, 80); tit.value = v.titolo; } ridisegna(); } }, el("option", { value: "" }, "Non specificato"), p.voci.map(x => el("option", { value: x, selected: x === v.att.voce ? "selected" : null }, x.length > 90 ? x.slice(0, 88) + "…" : x))));
+      if (p) b.append(el("small", { class: p.stato === "In vigore" ? "muted" : "avv-pw" }, p.stato === "In vigore" ? "Patto in vigore dal " + d(p.firma) + (p.scadenza ? " al " + d(p.scadenza) + ": il giorno deve cadere in questo periodo" : "") + ". Controlla che l'assicurazione prevista copra questa attività." : p.stato === "Da sottoscrivere" ? "Il patto non è ancora sottoscritto con il Comune: salva in bozza e pubblica dopo la firma." : "Il patto è scaduto: rinnovalo prima di pubblicare."), p.risorse || p.sostegno ? el("small", { class: "muted" }, [p.risorse ? "Risorse del patto: " + p.risorse.slice(0, 240) : "", p.sostegno ? "Dal Comune: " + p.sostegno : ""].filter(Boolean).join(" · ")) : null);
+      else b.append(el("small", { class: "muted" }, "Facoltativo. Se l'attività rientra in un patto, scegli quale: si controllano firma e scadenza e l'attività entra nel suo riepilogo.")); };
+    dis(); api("vol_patti").then(r => { const era = JSON.stringify(S.patti); S.patti = r.patti; if (b.isConnected || !era) { if (JSON.stringify(r.patti) !== era && !b.contains(document.activeElement)) dis(); } }).catch(() => { }); return b;
+  }
   async function renderMessaggi(box) { const b = el("div", {}); box.append(b); await MSG.render(b); }
   async function renderVolontari(box) {
     if (isM()) box.append(el("div", { class: "mtitle" }, el("h2", {}, "Attività dei volontari"), el("span", {}, "Riepilogo, referenti e risposte")));
     if (!connected()) { box.append(el("p", { class: "box" }, "Le attività stanno nell'archivio: per vederle serve il collegamento. ", el("button", { class: "link", onclick: () => renderSettings() }, "Collegati"))); return; }
     const w = el("div", { class: "vr" }); box.append(w); w.append(el("p", { class: "muted" }, "Caricamento…"));
     let r; try { r = await apiC("vol_riepilogo"); } catch (e) { w.innerHTML = ""; w.append(el("p", { class: "box warnbox" }, "Riepilogo non disponibile: " + (e.message || e))); return; }
-    const A = r.attivita || [], V = r.volontari;
+    const A = r.attivita || [], V = r.volontari; let PT = null; try { PT = await apiC("vol_patti"); S.patti = PT.patti; } catch (e) { }
     const disegna = () => {
       w.innerHTML = "";
       const n = (f) => A.filter(a => a.fase === f).length, rispTot = A.reduce((t, a) => t + a.conta.si + a.conta.forse + a.conta.no + a.conta.msg, 0);
@@ -1139,6 +1168,7 @@
       w.append(el("div", { class: "vr-kpi" }, kpi(n("programma"), "In programma", scoperte ? scoperte + " con posti ancora da coprire" : "posti coperti", scoperte ? "warn" : ""),
         kpi(n("conclusa"), "Concluse", ""), kpi(rispTot, "Risposte dei volontari", "dall'App Cittadino con la tessera"), V ? kpi(V.length, "Volontari che hanno risposto", "") : kpi(n("comunicazione"), "Comunicazioni", "")));
       if (senzaRef) w.append(el("p", { class: "box warnbox" }, senzaRef === 1 ? "Un'attività in programma non ha referenti: aprila in «Avvisi ai cittadini» e scegline almeno uno." : senzaRef + " attività in programma non hanno referenti."));
+      if (PT) w.append(pattiBox(PT.patti, PT.puoi && S.avvisiPuoi !== false && isCoord()));
       const F = [["programma", "In programma"], ["conclusa", "Concluse"], ["comunicazione", "Comunicazioni"], ["bozza", "Bozze"], ["tutte", "Tutte"]];
       w.append(el("div", { class: "vr-bar" }, el("div", { class: "avv-tipi", role: "group", "aria-label": "Filtro" }, F.map(([k, l]) => el("button", { type: "button", class: "avv-f" + (volFiltro === k ? " on" : ""), "aria-pressed": volFiltro === k ? "true" : "false",
         onclick: () => { volFiltro = k; disegna(); } }, l + (k === "tutte" ? "" : " (" + n(k) + ")")))),
@@ -1153,6 +1183,7 @@
         const card = el("article", { class: "vr-c" },
           el("div", { class: "vr-h" }, el("div", {}, el("small", { class: "vr-d" }, gg(a) + (a.ambito ? " · " + a.ambito : "")), el("b", {}, a.titolo)), pill(...FASE[a.fase])),
           el("div", { class: "vr-r" }, el("span", { class: "lab" }, "Referenti"), a.referenti.length ? el("span", {}, a.referenti.join(" e ")) : el("span", { class: "vr-no" }, "nessun referente")),
+          a.patto ? el("div", { class: "vr-r" }, el("span", { class: "lab" }, "Patto"), el("span", {}, el("button", { type: "button", class: "link", onclick: () => openRecord(a.patto) }, a.pattoTitolo || a.patto), a.voce ? el("small", { class: "muted", style: "display:block" }, a.voce) : null)) : null,
           a.ritrovo ? el("div", { class: "vr-r" }, el("span", { class: "lab" }, "Ritrovo"), el("span", {}, a.ritrovo)) : null,
           a.data ? el("div", { class: "vr-r" }, el("span", { class: "lab" }, a.fase === "conclusa" ? "Presenti (dichiarati)" : "Partecipano"),
             el("span", { class: "vr-pres" }, el("b", {}, String(pres)), a.posti ? el("span", { class: "muted" }, " su " + a.posti + " che servono") : null,
@@ -1224,11 +1255,11 @@
   }
   function attRighe(t) {
     const g = t.data ? new Date(t.data + "T12:00").toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) : "";
-    return [["Quando", [g, t.inizio ? "dalle " + t.inizio + (t.fine ? " alle " + t.fine : "") : ""].filter(Boolean).join(", ")], ["Ritrovo", t.ritrovo], ["Cosa portare", t.portare], ["Referenti", (t.referenti && t.referenti.length ? t.referenti.join(" e ") : t.referente)], ["Servono", +t.posti ? t.posti + " volontari" : ""], ["Ambito", t.ambito]].filter(x => x[1]);
+    return [["Quando", [g, t.inizio ? "dalle " + t.inizio + (t.fine ? " alle " + t.fine : "") : ""].filter(Boolean).join(", ")], ["Ritrovo", t.ritrovo], ["Cosa portare", t.portare], ["Referenti", (t.referenti && t.referenti.length ? t.referenti.join(" e ") : t.referente)], ["Servono", +t.posti ? t.posti + " volontari" : ""], ["Ambito", t.ambito], ["Patto", t.patto ? t.pattoTitolo : ""]].filter(x => x[1]);
   }
   function editorAvviso(w, a) {
     const v = { tipo: "Comitato", titolo: "", testo: "", link: "", dal: UI.today(), al: "", evidenza: false, chiuso: "", spostato: "", ora: "", per: "tutti", ...a }; v.foto = avvFotoNorm(v.foto);
-    v.att = { data: "", inizio: "", fine: "", ritrovo: "", portare: "", referente: "", posti: "", ambito: "", ...(a.att || {}) };
+    v.att = { data: "", inizio: "", fine: "", ritrovo: "", portare: "", referente: "", posti: "", ambito: "", patto: "", pattoTitolo: "", voce: "", ...(a.att || {}) };
     v.att.referenti = (v.att.referenti || []).slice();
     let modoSpo = v._modo || (v.spostato ? "sposta" : "chiudi"); delete v._modo;
     const anteprima = el("div", { class: "avv-prev" });
@@ -1296,6 +1327,7 @@
         el("small", { class: "muted" }, D.length ? "Il nome dei referenti compare nell'avviso ai volontari. Dall'App Direttivo i componenti possono aggiungersi (fino a 2) o togliersi se resta un altro referente." : "Nessun componente del Direttivo trovato: controlla il foglio Operatori.")); };
     disegnaRef();
     const boxAtt = el("div", { class: "avv-campo avv-chbox", id: "avv_attbox" }, el("span", { class: "lab" }, "Attività dei volontari (facoltativo: per un avviso generico ai volontari lascia vuoto)"),
+      pattoCampo(v, ridisegna, tit),
       el("div", { class: "avv-date" }, campo("Giorno", ai("data", { type: "date", min: UI.today() })), campo("Dalle", ai("inizio", { type: "time" })), campo("Alle", ai("fine", { type: "time" }))),
       campo("Ritrovo", ai("ritrovo", { type: "text", maxlength: 140, placeholder: "es. " + (MARCHIO.esempioLuogo || "piazza della chiesa") })),
       campo("Cosa portare", ai("portare", { type: "text", maxlength: 200, placeholder: "es. guanti, scarpe chiuse, acqua" })),

@@ -20,6 +20,11 @@ INSTALLARE
 - PC: Chrome o Edge › icona «Installa» nella barra dell'indirizzo.
 - iPhone: Safari › Condividi › Aggiungi alla schermata Home. Android: Chrome › Installa app.
 
+NOVITÀ 2.27 (serve l'archivio Code.gs 2.27)
+- Associazioni: in «Aderenti, Albo e Direttivo» un profilo per ogni associazione, con le sue persone; intera in un Tavolo o in un progetto.
+- Progetti: «Esterni» invita singoli e associazioni in quel solo progetto; il Referente decide che cosa vedono in più.
+- Attività dei volontari: si parte da un patto di collaborazione, con controllo di firma e scadenza e riepilogo per patto.
+
 NOVITÀ 2.26 (serve l'archivio Code.gs 2.26)
 - ATTENZIONE: il programma ora sta anche nella cartella «js». Carica su GitHub tutto il contenuto dello zip, cartella compresa.
 - Scanner dei moduli cartacei: bordi riconosciuti, scatto automatico, ombre tolte, filtri, più pagine, lettura del testo con voci da controllare.
